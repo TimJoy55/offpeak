@@ -8,6 +8,13 @@ export async function passwordHash(password:string,salt:string){const key=await 
 export function field(v:unknown,min=1,max=200){if(typeof v!=='string'||v.trim().length<min||v.trim().length>max)throw new Error('Please complete all fields with valid values.');return v.trim();}
 export async function session(req:Request){const raw=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('offpeak_session='))?.slice(16);if(!raw)return null;return database().prepare('SELECT u.id,u.name,u.phone,u.role FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.id=? AND s.expires>?').bind(await hash(raw),Date.now()).first<any>();}
 export async function balances(uid:string){const d=database();const a=await d.prepare('SELECT COALESCE(SUM(points),0) AS points,COALESCE(SUM(credit),0) AS used FROM transactions WHERE user_id=?').bind(uid).first<any>();const b=await d.prepare('SELECT COUNT(*) AS count FROM redemptions WHERE user_id=?').bind(uid).first<any>();return {points:a.points-b.count*500,credit:b.count*1000-a.used};}
+export async function withUserLock<T>(uid:string,key:string,work:()=>Promise<T>){
+ const d=database();const lockId=`${key}:${uid}`;const expires=Date.now()+10000;
+ await d.prepare('DELETE FROM sessions WHERE id=? AND expires<=?').bind(lockId,Date.now()).run();
+ try{await d.prepare('INSERT INTO sessions(id,user_id,expires) VALUES(?,?,?)').bind(lockId,uid,expires).run();}
+ catch(e){if(/UNIQUE constraint/i.test(e instanceof Error?e.message:String(e)))throw new Error('Another wallet action is already in progress. Please retry.');throw e;}
+ try{return await work();}finally{await d.prepare('DELETE FROM sessions WHERE id=?').bind(lockId).run();}
+}
 export async function seed(){
  const d=database();if(await d.prepare("SELECT id FROM users WHERE id='demo-owner'").first())return;
  const pw=await passwordHash('OffpeakDemo26!','demo-owner');const apw=await passwordHash('OffpeakAdmin26!','demo-admin');

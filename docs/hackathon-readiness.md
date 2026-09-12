@@ -4,71 +4,81 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 
 ## Scope and sources
 
-- Organiser requirements used here:
-  The attached Challenge & Participant Guide outline was partially accessible in this environment and matched the confirmed core requirements for diner auth, discovery, restaurant portal, admin portal, transactions, and loyalty.
-- Submission-phase organiser requirements kept separate from this stage:
-  private GitHub repo setup, organiser collaborator access, deployment, final commit hash, and form submission are later submission tasks, not part of the code changes below.
-- User instructions for this stage:
-  inspect the existing repo, preserve local data and architecture, verify/fix core functionality, record evidence here, avoid deployment/publication/commit/push.
+- Organiser material considered:
+  the attached challenge guide plus the user-supplied requirement summary for this verification stage.
+- Submission-phase tasks intentionally excluded from this stage:
+  deployment, private repository sharing, organiser invitation, final push, and form submission.
+- Data-preservation rule followed:
+  verification used isolated local D1 state instead of the existing default `.wrangler/state` database.
 - Limitation:
-  the Final Submission Instructions PDF was not cleanly machine-extractable here, so this audit uses the confirmed requirement summary from the user request plus the accessible guide outline.
+  browser automation was not available in this Codex session, so browser claims below are separated from API evidence.
 
-## Verification summary
+## Test environment used
 
-Legend: `verified working`, `implemented but unverified`, `missing`, `failing`.
+- Build: `npm run build`
+- Isolated local D1 path: `.wrangler/state-readiness-20260913`
+- Migration applied once to isolated state:
+  `drizzle/0000_careful_major_mapleleaf.sql`
+- Local verification worker:
+  `http://127.0.0.1:8788`
+- Integration test target:
+  `OFFPEAK_BASE_URL=http://127.0.0.1:8788`
+- Data preservation outcome:
+  the existing default local database was not reset or deleted
+- Residual sample data:
+  the isolated readiness database now contains seeded demo data plus test-created restaurants, offers, claims, payments, and redemptions
+
+## What is API-verified
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Diner sign up/sign in with phone and verification-code style flow | `verified working` | UI and API flows exist in `app/page.tsx` and `app/api/offpeak/route.ts` (`sendCode`, `verifyCode`). Runtime verified by `tests/offpeak.integration.test.mjs` in the core-journey and role-misuse tests. |
-| Diner profile / loyalty balance visibility | `verified working` | Wallet UI in `app/page.tsx`; balance calculation in `lib/server.ts` and API response in `app/api/offpeak/route.ts`. Runtime verified after successful payments and redemption in the core integration test. |
-| Discovery of restaurants, discounts, validity times, and claims | `verified working` | Discovery UI in `app/page.tsx`; approved-offer query and `claim` action in `app/api/offpeak/route.ts`. Runtime verified by discovering and claiming a newly approved offer in the core integration test. |
-| Restaurant portal login, registration, offer creation/management, claimed-offer activity, bill confirmation | `verified working` | Restaurant UI in `app/page.tsx`; `portalLogin`, `registerRestaurant`, `createOffer`, `toggleOffer`, and `bill` in `app/api/offpeak/route.ts`. Runtime verified across the core journey, including pending-registration rejection before approval. |
-| Admin portal authorised access, application review, partner visibility, platform activity | `verified working` | Admin UI in `app/page.tsx`; `reviewRestaurant` and admin-scoped reads in `app/api/offpeak/route.ts`. Runtime verified by approving newly registered restaurants and by unauthenticated rejection coverage in the negative-path test. |
-| Payment flow with 10% platform commission and 90% restaurant net | `verified working` | Money logic in `lib/business.ts`; `pay` action in `app/api/offpeak/route.ts`. Runtime verified in the core integration test with assertions on `commission` and `restaurant_net`. |
-| Loyalty earning, 500-point redemption, and applying $10 credit on a later transaction | `verified working` | `balances` in `lib/server.ts`; `redeem` and `pay` in `app/api/offpeak/route.ts`; wallet UI in `app/page.tsx`. Runtime verified in the core integration test across earn -> redeem -> spend-credit-later. |
-| Admin/restaurant editing of restaurant information | `implemented but unverified` | `editRestaurant` exists in `app/api/offpeak/route.ts` and modal editing exists in `app/page.tsx`, but this specific action was not exercised in runtime tests today. |
-| Pending/rejected visibility rules | `implemented but partially verified` | Pending restaurants cannot create offers: verified in the core integration test. Discovery/query filters for approved restaurants are implemented in `app/api/offpeak/route.ts`. Rejected-state runtime behavior was not exercised today. |
-| Paused offers and expired offers | `implemented but unverified` | `toggleOffer` and expiry guards exist in `app/api/offpeak/route.ts`, and time display exists in `app/page.tsx`, but these branches were not explicitly run today. |
-| Duplicate/repeated payments | `implemented but partially verified` | The `transactions_claim` unique index in `db/schema.ts` and the `NOT EXISTS` guard in `app/api/offpeak/route.ts` protect against repeats. Failed payment then successful retry was verified; a second successful pay attempt on the same claim was not explicitly tested. |
-| Concurrent over-capacity claims / credit overspend / payment races | `implemented but unverified` | SQL guard clauses and unique indexes exist in `app/api/offpeak/route.ts` and `db/schema.ts`, but I did not run true concurrent stress tests against the local D1 database today. |
-| Offer-time interpretation and timezone clarity | `implemented but partially verified` | Times are stored as UTC ISO strings and displayed in Melbourne time in `app/page.tsx`. API behavior was exercised with active windows; visual clarity in the browser was not tested today. |
-| Restaurant phone-number handling from the user observation | `implemented but unverified / follow-up needed` | Diner phone numbers are treated as strings and preserve `+` plus leading zeroes after normalization in `sendCode`. Restaurant/admin logins still overload `users.phone` as an email identifier and there is no dedicated restaurant contact-phone field, so the reported restaurant phone-format issue could not be directly reproduced or safely fixed without a schema/UI change. |
-| Restaurant image upload option | `missing but optional` | No upload UI exists in `app/page.tsx`. This is outside the confirmed core requirements and was not prioritised. |
+| Diner code-login flow | `API verified` | `tests/offpeak.integration.test.mjs` signs diners in through `sendCode` and `verifyCode` against the live worker. |
+| Restaurant registration, admin approval, and offer creation | `API verified` | Integration tests register new restaurants, approve them as admin, reject pending offer creation before approval, and create approved offers. |
+| Offer discovery, claim, sold-out enforcement, pause/resume, and expiry guards | `API verified` | Integration tests verify public discovery, successful claim, sold-out rejection, paused-offer rejection, resume recovery, and expired-offer rejection. |
+| Bill preparation and stale-bill protection | `API verified` | Integration tests verify staff bill preparation, diner review state, and stale `expectedBill` rejection when the restaurant updates the amount. |
+| Payment failure retry, duplicate-payment guard, and persisted financial totals | `API verified` | The ready-bill payment test simulates a declined payment before charging, retries successfully, then confirms a later duplicate pay attempt creates no extra receipt and no extra financial effects. |
+| Loyalty earning, single 500-point redemption, later credit spend, and contested credit use | `API verified` | Integration tests assert persisted balances and transaction totals after earn, redeem, later credit use, and concurrent attempts to spend one available credit balance. |
+| Restaurant/admin editing and protected-data scoping | `API verified` | Integration tests verify owner edit, admin edit, restaurant-to-restaurant access denial, diner-to-restaurant access denial, foreign billing denial, and diner isolation on claims and payments. |
+| Parallel-request guards | `API verified` | Integration tests run parallel claim, pay, and redeem requests and assert final stored counts and totals rather than relying on response status alone. |
 
-## Runtime evidence
+## What is implemented but not browser-verified here
 
-Commands run in this workspace:
+| Area | Status | Notes |
+| --- | --- | --- |
+| Restaurant application UI -> admin approval UI -> offer creation UI | `Not browser-verified` | API flow is verified, but no browser session confirmed field labels, validation copy, navigation, or visual success states. |
+| Diner discovery/claim/review/payment/rewards UI | `Not browser-verified` | API flow is verified, but not the rendered user journey or mobile layout. |
+| Sold-out display, offer-time clarity, pause/resume indicators, rejection messaging | `Not browser-verified` | Logic is present and API guards were exercised, but UI wording and state presentation were not validated in-browser. |
+| Restaurant phone screenshot issue | `Not reproduced` | No browser evidence confirmed the reported issue. Restaurant/admin auth still uses `users.phone` as an email identifier; this is documented here, not treated as a justification for an auth/schema rewrite. |
 
-- `npm.cmd run typecheck`
-  Result: passed.
-- `npm.cmd run lint`
-  Result: passed with two `@next/next/no-img-element` warnings for the intentional remote demo images in `app/page.tsx`.
-- `npm.cmd run build`
-  Result: passed.
-- `npm.cmd run start`
-  Result: local Wrangler worker started successfully on `http://127.0.0.1:8787`.
-- `npm.cmd test`
-  Result: passed. The new integration suite verifies:
-  restaurant registration -> admin approval -> offer creation -> diner verification-code login -> discovery -> claim -> bill preparation -> simulated payment failure path -> successful payment -> commission + restaurant earnings -> 500 points earned -> redemption -> later credit usage.
+## What remains untested or only code-inspected
 
-## Changes made
+| Area | Status | Notes |
+| --- | --- | --- |
+| Full browser journey across desktop and restaurant-phone layouts | `Untested in this environment` | No automation tool or installed local browser runner was available to execute it here. |
+| Visual polish and accessibility details | `Untested in this environment` | Requires manual browser review. |
+| Remote image licensing and fit review | `Untested in this environment` | Source links are documented, but assets were not downloaded or visually rechecked here. |
 
-- Rewrote `app/api/offpeak/route.ts` into a typed, equivalent version so `req.json()` payload handling passes strict TypeScript checks without changing the core architecture.
-- Added `typecheck` and `test` scripts to `package.json`.
-- Added `tests/offpeak.integration.test.mjs` to cover the core organiser journey plus high-value edge cases:
-  cross-site rejection, unauthorised role misuse, duplicate/sold-out claims, stale bill confirmation, loyalty redemption, and later credit application.
-- Updated `app/page.tsx` to use `next/link` for root navigation so lint passes cleanly apart from the intentional image warnings.
-- Updated `README.md` to replace stale “build/install not working” claims with today’s verified local results and remaining limitations.
+## Browser-automation limitation
 
-## Remaining blockers and follow-ups
+- No browser automation tool was exposed to this Codex session.
+- `@playwright/test` was referenced in the lockfile but not resolvable from the installed workspace packages.
+- No local `msedge` or `chrome` command was available from this shell session.
 
-- Browser QA is still outstanding. I verified the live API flow through the running local worker, not through browser automation.
-- The restaurant phone-number observation remains unresolved because restaurant/admin accounts still use `users.phone` as an email login identifier and there is no dedicated restaurant contact-phone field yet.
-- True concurrent race testing for claim capacity and credit/payment overspend is still unverified.
-- The app is still not deployed and submission-phase tasks remain undone.
+Because of that limitation, this audit does not claim browser verification.
 
-## Suggested next manual steps
+## Manual browser checklist
 
-- Open the local app in a browser and manually confirm the main UI states, especially offer time display, admin edit flows, and paused/rejected offer behavior.
-- Decide whether restaurant applications need a real contact-phone field before final submission; if yes, add it as a separate schema field rather than reusing `users.phone`.
-- If you want stronger confidence on concurrency, run parallel clients against the `claim`, `pay`, and `redeem` endpoints.
+- Restaurant applies with a fresh email/password and sees a pending state.
+- Admin approves that restaurant and the restaurant can then create, edit, pause, and resume an offer.
+- Admin rejects a different restaurant and its offer disappears from public discovery.
+- Diner signs in, finds the approved offer, claims it, and sees sold-out messaging when capacity is reached.
+- Restaurant prepares a bill, diner reviews it, simulated payment failure leaves balances unchanged, retry succeeds, and a further pay attempt does not create a second receipt.
+- Diner earns 500 points, redeems once, spends the resulting $10 credit on a later payment, and sees updated wallet totals.
+- Offer cards and detail views clearly show start/end timing in Melbourne time and make expiry obvious.
+- One restaurant cannot view or act on another restaurant's protected records, and diners cannot view another diner's claims or receipts.
+
+## Remaining blockers before deployment
+
+- Browser verification is still outstanding.
+- The restaurant-phone screenshot issue is documented but not reproduced.
+- Remote image provenance and fit still need a final human check before submission packaging.

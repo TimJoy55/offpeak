@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { balances, database, field, hash, id, now, passwordHash, seed, session } from "@/lib/server";
+import { balances, database, field, hash, id, now, passwordHash, seed, session, withUserLock } from "@/lib/server";
 import { totals } from "@/lib/business";
 
 export const dynamic = "force-dynamic";
@@ -340,10 +340,6 @@ export async function POST(req: Request) {
         .run();
     } else if (body.action === "pay") {
       requireRole("diner");
-      if (body.fail) {
-        return json({ error: "Simulated payment declined. Nothing was charged; you can retry." }, 402);
-      }
-
       const claim = await d
         .prepare("SELECT * FROM claims WHERE id=? AND user_id=? AND status='ready' AND expires>?")
         .bind(field(body.id), user.id, now())
@@ -351,49 +347,58 @@ export async function POST(req: Request) {
 
       if (!claim) throw new Error("This bill is no longer ready for payment.");
       if (claim.bill !== body.expectedBill) throw new Error("The bill changed. Refresh and review it again.");
+      if (body.fail) {
+        return json({ error: "Simulated payment declined. Nothing was charged; you can retry." }, 402);
+      }
 
-      const balance = await balances(user.id);
-      const summary = totals(claim.bill, claim.percent, balance.credit, !!body.useCredit);
-      const creditSql =
-        "((SELECT COUNT(*)*1000 FROM redemptions WHERE user_id=?)-(SELECT COALESCE(SUM(credit),0) FROM transactions WHERE user_id=?))";
+      await withUserLock(user.id, "wallet", async () => {
+        const balance = await balances(user.id);
+        if (!!body.useCredit && balance.credit !== Number(body.expectedCredit ?? balance.credit)) {
+          throw new Error("Payment already processed or credit changed. Refresh before retrying.");
+        }
+        const summary = totals(claim.bill, claim.percent, balance.credit, !!body.useCredit);
+        const creditSql =
+          "((SELECT COUNT(*)*1000 FROM redemptions WHERE user_id=?)-(SELECT COALESCE(SUM(credit),0) FROM transactions WHERE user_id=?))";
 
-      const result = await d
-        .prepare(
-          `INSERT INTO transactions(id,claim_id,user_id,subtotal,discounted,credit,paid,commission,restaurant_net,points,created) SELECT ?,c.id,?,?,?,?,?,?,?,?,? FROM claims c WHERE c.id=? AND c.user_id=? AND c.status='ready' AND c.bill=? AND c.expires>? AND ${creditSql}>=? AND NOT EXISTS(SELECT 1 FROM transactions WHERE claim_id=c.id)`,
-        )
-        .bind(
-          id(),
-          user.id,
-          summary.subtotal,
-          summary.discounted,
-          summary.credit,
-          summary.paid,
-          summary.commission,
-          summary.restaurantNet,
-          summary.points,
-          now(),
-          claim.id,
-          user.id,
-          claim.bill,
-          now(),
-          user.id,
-          user.id,
-          summary.credit,
-        )
-        .run();
+        const result = await d
+          .prepare(
+            `INSERT INTO transactions(id,claim_id,user_id,subtotal,discounted,credit,paid,commission,restaurant_net,points,created) SELECT ?,c.id,?,?,?,?,?,?,?,?,? FROM claims c WHERE c.id=? AND c.user_id=? AND c.status='ready' AND c.bill=? AND c.expires>? AND ${creditSql}>=? AND NOT EXISTS(SELECT 1 FROM transactions WHERE claim_id=c.id)`,
+          )
+          .bind(
+            id(),
+            user.id,
+            summary.subtotal,
+            summary.discounted,
+            summary.credit,
+            summary.paid,
+            summary.commission,
+            summary.restaurantNet,
+            summary.points,
+            now(),
+            claim.id,
+            user.id,
+            claim.bill,
+            now(),
+            user.id,
+            user.id,
+            summary.credit,
+          )
+          .run();
 
-      if (!result.meta.changes) throw new Error("Payment already processed or credit changed. Refresh before retrying.");
+        if (!result.meta.changes) throw new Error("Payment already processed or credit changed. Refresh before retrying.");
+      });
     } else if (body.action === "redeem") {
       requireRole("diner");
+      await withUserLock(user.id, "wallet", async () => {
+        const result = await d
+          .prepare(
+            "INSERT INTO redemptions(id,user_id,created) SELECT ?,?,? WHERE (SELECT COALESCE(SUM(points),0) FROM transactions WHERE user_id=?)-(SELECT COUNT(*)*500 FROM redemptions WHERE user_id=?)>=500",
+          )
+          .bind(id(), user.id, now(), user.id, user.id)
+          .run();
 
-      const result = await d
-        .prepare(
-          "INSERT INTO redemptions(id,user_id,created) SELECT ?,?,? WHERE (SELECT COALESCE(SUM(points),0) FROM transactions WHERE user_id=?)-(SELECT COUNT(*)*500 FROM redemptions WHERE user_id=?)>=500",
-        )
-        .bind(id(), user.id, now(), user.id, user.id)
-        .run();
-
-      if (!result.meta.changes) throw new Error("You need 500 points to redeem $10 credit.");
+        if (!result.meta.changes) throw new Error("You need 500 points to redeem $10 credit.");
+      });
     } else {
       throw new Error("Unknown action.");
     }
