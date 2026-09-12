@@ -4,7 +4,7 @@ A Melbourne Hackathon 2026 prototype connecting restaurant capacity with diners 
 
 ## Status
 
-Application source is written. **Not deployment-ready yet.** The build environment denied a required package download (HTTP 403); dependencies, Drizzle migrations and a successful application build are still outstanding. Pricing calculations were checked with Node, but the app has not been browser-tested or deployed. Do not describe this revision as a completed submission.
+Application source is written. **Not deployment-ready yet.** Local `npm run build`, `npm run typecheck`, `npm run lint`, `npm test` and `npm start` now succeed in this workspace, and the API-backed diner/admin/restaurant flow is covered by integration tests. The app has still not been browser-tested end to end or deployed, so do not describe this revision as a completed submission.
 
 ## Team
 
@@ -27,14 +27,15 @@ React 19, TypeScript, Vinext, Vite, Tailwind CSS, shadcn/Radix UI, Lucide, Cloud
 
 ## Run locally
 
-Use Node.js 24 (minimum 22.13). The initial installation has not succeeded in this environment and npm remains the starter's declared manager.
+Use Node.js 24 (minimum 22.13). npm remains the starter's declared manager.
 
-1. Install dependencies on a network that permits the package registry: `npm ci`.
-2. Generate the schema migrations: `npm run db:generate`. Inspect the generated SQL and commit `drizzle/` including its metadata.
+1. If you are cloning fresh, install dependencies: `npm ci`.
+2. Verify the checked-in code: `npm run typecheck`, `npm run lint`, `npm test`.
 3. Build: `npm run build`.
 4. Apply each generated migration once, in order, to the local D1 database:
    `npx wrangler d1 execute DB --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/YOUR_GENERATED_MIGRATION.sql`
 5. Start: `npm start`. Open the printed local address.
+6. When schema changes are made, regenerate migrations with `npm run db:generate` and commit `drizzle/` including its metadata.
 
 Do not apply the same migration repeatedly. `.openai/hosting.json` declares the logical `DB` binding; production hosting must provision and migrate it. For continued development inside Sites use its documented installation/build helpers; do not substitute the standalone commands for an unfinished managed install.
 
@@ -75,12 +76,13 @@ Restaurants are fictional sample data, not affiliated with the photographs or re
 
 ## Known limitations / remaining work
 
-- Resolve package installation; generate and inspect migrations; build and execute the whole application.
-- Runtime and browser QA, including role access and concurrent payment/credit tests, still required.
+- Browser QA is still required; this workspace only verified the API journey and local worker startup.
+- True concurrent claim/payment/credit overspend behavior still relies on SQL guards and has not been stress-tested with parallel clients.
 - Remote photography was found but could not be downloaded or visually verified here.
 - No real SMS, money movement, payouts, refunds, reservations, geolocation, fraud service or production rate limiting.
 - Demo admin credentials are publicly documented; this is a judging prototype only.
 - One owner login manages restaurant activity; granular staff invitations are not implemented.
+- Restaurant/admin accounts currently use the `users.phone` field as an email login identifier, and there is no separate restaurant contact-phone field yet.
 - No deployed URL, GitHub organiser invitation, final submission commit or form submission yet.
 - Optional WebMCP offer filtering is feature-detected; no supported validation context was available.
 

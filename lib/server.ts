@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { env } from 'cloudflare:workers';
 export function database(){if(!env.DB)throw new Error('Database unavailable');return env.DB;}
 export const id=()=>crypto.randomUUID();
