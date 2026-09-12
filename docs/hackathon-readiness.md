@@ -43,6 +43,15 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 | Offer-time submission and display basis | `API verified` | A focused regression runs device-local conversion in `America/New_York`, verifies the resulting UTC instant, confirms Melbourne display time, and rejects timezone-less API timestamps. |
 | Wallet-lock replacement release | `API verified` | A focused regression confirms an expired holder's release cannot remove a replacement lock; database-level conditional balance and duplicate-payment writes remain the correctness guards if a lease expires. |
 
+## User-reported manual verification
+
+The following was reported as manually tested by the project user. It is recorded separately from automated evidence and was not re-executed in this environment:
+
+- Sold-out display.
+- Simulated payment failure followed by a successful retry.
+- A 40% discount with the correct 10% platform commission.
+- Points redemption followed by use of the resulting dining credit.
+
 ## What is implemented but not browser-verified here
 
 | Area | Status | Notes |
@@ -51,6 +60,7 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 | Diner discovery/claim/review/payment/rewards UI | `Not browser-verified` | API flow is verified, but not the rendered user journey or mobile layout. |
 | Sold-out display, offer-time clarity, pause/resume indicators, rejection messaging | `Not browser-verified` | Logic is present and API guards were exercised, but UI wording and state presentation were not validated in-browser. |
 | Restaurant phone screenshot issue | `Not reproduced` | No browser evidence confirmed the reported issue. Restaurant/admin auth still uses `users.phone` as an email identifier; this is documented here, not treated as a justification for an auth/schema rewrite. |
+| Role-specific navigation, URL views, toast close controls, and transaction labels | `Not browser-verified` | Implemented in the client, but browser refresh, direct-link, Back/Forward, and role-specific presentation still require manual validation. |
 
 ## What remains untested or only code-inspected
 
@@ -79,6 +89,7 @@ Because of that limitation, this audit does not claim browser verification.
 - Diner earns 500 points, redeems once, spends the resulting $10 credit on a later payment, and sees updated wallet totals.
 - Offer cards and detail views clearly show start/end timing in Melbourne time and make expiry obvious.
 - One restaurant cannot view or act on another restaurant's protected records, and diners cannot view another diner's claims or receipts.
+- As each role, confirm the URL uses `?view=...`, refresh retains its authorized dashboard, Back/Forward restores views, direct protected links resolve after authentication, logout returns to Discover, and toast close buttons work.
 
 ## Remaining blockers before deployment
 
