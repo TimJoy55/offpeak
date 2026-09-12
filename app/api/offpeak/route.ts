@@ -339,7 +339,14 @@ export async function POST(req: Request) {
         .bind(bill, field(body.code).toUpperCase(), now(), user.id, now())
         .run();
 
-      if (!result.meta.changes) throw new Error("Code unavailable, expired, paid, or outside the dining window.");
+      if (!result.meta.changes) {
+        const claim = await d
+          .prepare("SELECT r.owner_id FROM claims c JOIN offers o ON o.id=c.offer_id JOIN restaurants r ON r.id=o.restaurant_id WHERE c.code=?")
+          .bind(field(body.code).toUpperCase())
+          .first<any>();
+        if (claim && claim.owner_id !== user.id) throw new Error("This claim belongs to another restaurant account.");
+        throw new Error("Code unavailable, expired, paid, or outside the dining window.");
+      }
     } else if (body.action === "dispute") {
       requireRole("diner");
       await d

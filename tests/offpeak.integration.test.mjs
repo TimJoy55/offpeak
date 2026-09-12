@@ -579,7 +579,7 @@ test("API-level authorization, editing, rejection, pause/resume, expiry, and pro
     bill: "44.00",
   });
   assert.equal(foreignBill.status, 400);
-  assert.equal(foreignBill.data.error, "Code unavailable, expired, paid, or outside the dining window.");
+  assert.equal(foreignBill.data.error, "This claim belongs to another restaurant account.");
 
   const ownerBill = await restaurantA.restaurant.post("bill", {
     code: claimA.code,
