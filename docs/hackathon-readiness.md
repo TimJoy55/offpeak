@@ -51,6 +51,17 @@ The following was reported as manually tested by the project user. It is recorde
 - Simulated payment failure followed by a successful retry.
 - A 40% discount with the correct 10% platform commission.
 - Points redemption followed by use of the resulting dining credit.
+- Role-specific navigation, dashboard refresh, Back/Forward, logout, and toast dismissal.
+
+## Deployment preparation
+
+- Supported hosting route: Cloudflare Workers using the Vinext output in `dist/server` and static assets in `dist/client`, with Cloudflare D1 bound as `DB`.
+- Production configuration: `wrangler.production.jsonc` is a credential-free template. Creating the separate remote D1 database with Wrangler updates that file with the real binding ID.
+- Production data: the remote database must be newly created and migrated from `drizzle/0000_careful_major_mapleleaf.sql`; do not import `.wrangler/state` or isolated test state.
+- Runtime configuration: no application environment variables or secrets are required. Wrangler deployment requires authenticated Cloudflare account access or a scoped secret CI token; do not commit or print token values.
+- Demo initialization: the first deployed request calls the existing idempotent seed routine, creating demo restaurant/admin accounts and three temporary offers. The offers expire 24 hours after that first initialization.
+- Judge access: share the deployed `workers.dev` URL. Diners use a test phone number and displayed demo code; restaurant and admin judges use the documented demo credentials. The restaurant demo account creates fresh future offers after seeded offers expire.
+- Visibility: the Worker URL is public for judge access; repository visibility remains private. Cloudflare Access is not configured.
 
 ## What is implemented but not browser-verified here
 
@@ -96,3 +107,4 @@ Because of that limitation, this audit does not claim browser verification.
 - Browser verification is still outstanding.
 - The restaurant-phone screenshot issue is documented but not reproduced.
 - Remote image provenance and fit still need a final human check before submission packaging.
+- Deployment still requires a Cloudflare account with Workers and D1 access, approval to create the new remote D1 database, and approval to publish a public `workers.dev` URL.

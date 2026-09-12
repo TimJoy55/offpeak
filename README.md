@@ -44,7 +44,23 @@ The integration tests require the running API from step 5; they are not a pure u
 
 Do not apply the same migration repeatedly to the same local state directory. For isolated verification, use a different `--persist-to` path such as `.wrangler/state-readiness-20260913` so your existing development database remains untouched. When schema changes are made, regenerate migrations with `npm run db:generate` and commit the updated `drizzle/` SQL and metadata.
 
-`.openai/hosting.json` declares the logical `DB` binding; production hosting must provision and migrate it. For continued development inside Sites use its documented installation/build helpers; do not substitute the standalone commands for an unfinished managed install.
+`.openai/hosting.json` declares the logical `DB` binding for the reserved Sites project. The built app is a Cloudflare Worker with a D1 binding, so a generic static or Next.js host is not supported. Use the production Worker template, `wrangler.production.jsonc`, after creating a separate remote D1 database.
+
+## Deployment preparation
+
+Do not use `.wrangler/state` or either isolated test state for production. A new remote D1 database starts empty, so no automated-test records are copied.
+
+1. Authenticate Wrangler with a Cloudflare account that can manage Workers and D1, using an interactive login or a secret CI token with only the required account permissions. The app itself has no runtime environment variables or secrets.
+2. Build: `npm run build`
+3. Create a new Oceania-hosted D1 database and add its binding to the production template. Choose a unique database name if the example is already taken:
+   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 create offpeak-production --location oc --binding DB --update-config --config wrangler.production.jsonc`
+4. Apply the checked-in migration to that new remote database exactly once:
+   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute offpeak-production --remote --file drizzle/0000_careful_major_mapleleaf.sql`
+5. Deploy the built Worker and static assets:
+   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js deploy --config wrangler.production.jsonc`
+6. Open the `workers.dev` URL printed by Wrangler. Its first request initializes the demo accounts, three fictional restaurants, and temporary offers in the new remote D1 database.
+
+The default Worker URL is public. The GitHub repository can remain private; a public app URL is appropriate for judge access. Do not add Cloudflare Access unless judges are separately provisioned, because it would block unauthenticated diner sign-in.
 
 ## Live application
 
@@ -56,7 +72,7 @@ Not deployed. A private Site identity has been reserved; its source repository i
 - Restaurant: `owner@offpeak.demo` / `OffpeakDemo26!`
 - Administrator: `admin@offpeak.demo` / `OffpeakAdmin26!`
 
-The initial database seeds three fictional restaurants with temporary offers. They expire 24 hours after initialization. For judging, the restaurant account can create new offers with valid windows. All timestamps are stored as UTC ISO strings and displayed in Melbourne time; offer form inputs explicitly use the device timezone.
+The initial database seeds three fictional restaurants with temporary offers. They expire 24 hours after the first request initializes the hosted database. For judging after expiry, sign in as the restaurant demo account, open Restaurant dashboard, and create an approved restaurant's new offer with a future device-local start/end window. All timestamps are stored as UTC ISO strings and displayed in Melbourne time; offer form inputs explicitly use the device timezone.
 
 These are intentionally disclosed demo accounts, not production credentials. They must not be reused for a real service. New restaurant passwords use salted PBKDF2. Server sessions use random tokens with only hashes persisted, `HttpOnly` cookies, and expiry. Simulated diner verification intentionally does not establish ownership of a real phone number.
 
