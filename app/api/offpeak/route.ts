@@ -4,6 +4,16 @@ import { totals } from "@/lib/business";
 
 export const dynamic = "force-dynamic";
 
+function utcTimestamp(value: unknown) {
+  const timestamp = typeof value === "string" ? value.trim() : "";
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(timestamp)) {
+    throw new Error("Offer times must include an explicit UTC timezone.");
+  }
+  const parsed = new Date(timestamp);
+  if (!Number.isFinite(+parsed) || parsed.toISOString() !== timestamp) throw new Error("Choose valid offer times.");
+  return parsed;
+}
+
 type ActionBody = { action?: string; [key: string]: unknown };
 
 const json = (data: unknown, status = 200, headers = {}) =>
@@ -287,8 +297,8 @@ export async function POST(req: Request) {
         throw new Error("Use a 1–80% discount and 1–1,000 claims.");
       }
 
-      const start = new Date(field(body.start));
-      const end = new Date(field(body.end));
+      const start = utcTimestamp(body.start);
+      const end = utcTimestamp(body.end);
       if (!Number.isFinite(+start) || !Number.isFinite(+end) || end <= start || +end < Date.now()) {
         throw new Error("Choose a valid future offer window.");
       }

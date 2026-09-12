@@ -40,6 +40,8 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 | Loyalty earning, single 500-point redemption, later credit spend, and contested credit use | `API verified` | Integration tests assert persisted balances and transaction totals after earn, redeem, later credit use, and concurrent attempts to spend one available credit balance. |
 | Restaurant/admin editing and protected-data scoping | `API verified` | Integration tests verify owner edit, admin edit, restaurant-to-restaurant access denial, diner-to-restaurant access denial, foreign billing denial, and diner isolation on claims and payments. |
 | Parallel-request guards | `API verified` | Integration tests run parallel claim, pay, and redeem requests and assert final stored counts and totals rather than relying on response status alone. |
+| Offer-time submission and display basis | `API verified` | A focused regression runs device-local conversion in `America/New_York`, verifies the resulting UTC instant, confirms Melbourne display time, and rejects timezone-less API timestamps. |
+| Wallet-lock replacement release | `API verified` | A focused regression confirms an expired holder's release cannot remove a replacement lock; database-level conditional balance and duplicate-payment writes remain the correctness guards if a lease expires. |
 
 ## What is implemented but not browser-verified here
 
@@ -55,6 +57,7 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 | Area | Status | Notes |
 | --- | --- | --- |
 | Full browser journey across desktop and restaurant-phone layouts | `Untested in this environment` | No automation tool or installed local browser runner was available to execute it here. |
+| Device-local DST transition UI | `Untested in this environment` | The form rejects skipped/repeated local times in code, but its browser copy and behaviour across real device timezones still need manual review. |
 | Visual polish and accessibility details | `Untested in this environment` | Requires manual browser review. |
 | Remote image licensing and fit review | `Untested in this environment` | Source links are documented, but assets were not downloaded or visually rechecked here. |
 

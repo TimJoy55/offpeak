@@ -1,9 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setTimeout as delay } from "node:timers/promises";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { releaseUserLock } from "../lib/wallet-lock.js";
 
 const baseUrl = process.env.OFFPEAK_BASE_URL ?? "http://127.0.0.1:8787";
 const baseOrigin = new URL(baseUrl).origin;
+const execFileAsync = promisify(execFile);
 
 class Session {
   cookie = "";
@@ -193,6 +197,40 @@ async function createOffer(session, restaurantId, { percent, capacity, startOffs
   });
   return response;
 }
+
+test("device-local offer times become explicit UTC and retain their Melbourne display instant", async () => {
+  const { stdout } = await execFileAsync(process.execPath, ["-e", "import('./lib/offer-time.js').then(({localDateTimeToUtcIso}) => console.log(localDateTimeToUtcIso('2027-06-15T09:30')))"], {
+    cwd: process.cwd(),
+    env: { ...process.env, TZ: "America/New_York" },
+  });
+  const start = stdout.trim();
+  assert.equal(start, "2027-06-15T13:30:00.000Z");
+  assert.equal(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", hour: "numeric", minute: "2-digit", hour12: false }).format(new Date(start)), "23:30");
+
+  const admin = await signInDemoAdmin();
+  const { restaurant, record } = await registerAndApproveRestaurant(admin, { name: `Timezone ${uniqueSuffix()}` });
+  const end = "2027-06-16T13:30:00.000Z";
+  const created = await restaurant.post("createOffer", { restaurantId: record.id, percent: 20, capacity: 1, start, end, terms: "Timezone regression offer." });
+  assert.equal(created.status, 200);
+  const stored = await findOfferForRestaurant(restaurant, record.name, (offer) => offer.start === start);
+  assert.equal(stored.end, end);
+  assert.equal(new Intl.DateTimeFormat("en-AU", { timeZone: "Australia/Melbourne", hour: "numeric", minute: "2-digit", hour12: false }).format(new Date(stored.start)), "23:30");
+  const ambiguous = await restaurant.post("createOffer", { restaurantId: record.id, percent: 20, capacity: 1, start: "2027-11-01T01:30", end, terms: "Timezone regression offer." });
+  assert.equal(ambiguous.status, 400);
+  assert.equal(ambiguous.data.error, "Offer times must include an explicit UTC timezone.");
+});
+
+test("an expired wallet-lock holder cannot release its replacement lock", async () => {
+  const rows = new Map([["wallet:diner", { expires: 20_000 }]]);
+  const database = { prepare(sql) { return { bind(lockId, expires) { return { run: async () => {
+    if (sql === "DELETE FROM sessions WHERE id=? AND expires=?" && rows.get(lockId)?.expires === expires) rows.delete(lockId);
+  } }; } }; } };
+
+  await releaseUserLock(database, "wallet:diner", 10_000);
+  assert.deepEqual(rows.get("wallet:diner"), { expires: 20_000 });
+  await releaseUserLock(database, "wallet:diner", 20_000);
+  assert.equal(rows.has("wallet:diner"), false);
+});
 
 async function findOfferForRestaurant(session, restaurantName, predicate) {
   const data = await getData(session);
