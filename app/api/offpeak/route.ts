@@ -166,6 +166,21 @@ export async function POST(req: Request) {
       const phone = field(body.phone, 8, 20).replace(/[\s()-]/g, "");
       if (!/^\+?\d{8,15}$/.test(phone)) throw new Error("Enter a valid phone number.");
 
+      // Requests from older clients omitted intent and historically created a diner,
+      // so preserve that behaviour while the current UI sends an explicit mode.
+      const intent = body.intent === "login" ? "login" : "signup";
+      const existingDiner = await d
+        .prepare("SELECT id FROM users WHERE phone=? AND role='diner'")
+        .bind(phone)
+        .first();
+
+      if (intent === "signup" && existingDiner) {
+        throw new Error("An account already exists for this number. Choose Log in instead.");
+      }
+      if (intent === "login" && !existingDiner) {
+        throw new Error("We couldn't find a diner account for this number. Choose Sign up instead.");
+      }
+
       const name = field(body.name || "Diner", 1, 80);
       const challengeId = id();
       const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");

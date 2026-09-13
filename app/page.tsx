@@ -453,7 +453,7 @@ export default function Home() {
     setClaimSuccessOfferId("");
 
     if (nextModal.type === "login") {
-      setModalForm({ name: "", phone: "" });
+      setModalForm(nextModal.mode === "signup" ? { name: "", phone: "" } : { phone: "" });
       return;
     }
     if (nextModal.type === "portal") {
@@ -785,9 +785,14 @@ export default function Home() {
               </button>
             </>
           ) : (
-            <button className="primary small" onClick={() => open({ type: "login" })}>
-              Sign in <ArrowUpRight size={16} />
-            </button>
+            <div className="account-actions">
+              <button className="secondary small" onClick={() => open({ type: "login", mode: "signup" })}>
+                Sign up
+              </button>
+              <button className="primary small" onClick={() => open({ type: "login", mode: "login" })}>
+                Log in <ArrowUpRight size={16} />
+              </button>
+            </div>
           )}
         </div>
       </header>
@@ -1707,7 +1712,9 @@ export default function Home() {
         <DialogContent className="offpeak-dialog">
           <DialogTitle>
             {modal?.type === "login"
-              ? "A better table starts here"
+              ? modal.mode === "signup"
+                ? "Create your diner account"
+                : "Welcome back"
               : modal?.type === "portal"
                 ? modal.role === "admin"
                   ? "Admin sign in"
@@ -1722,7 +1729,9 @@ export default function Home() {
           </DialogTitle>
           <DialogDescription>
             {modal?.type === "login"
-              ? "Sign in or create your diner account."
+              ? modal.mode === "signup"
+                ? "Sign up with your phone number to start claiming dining offers."
+                : "Log in with the phone number linked to your diner account."
               : modal?.type === "pay"
                 ? "Check the amount with restaurant staff before paying."
                 : modal?.type === "offer"
@@ -1740,12 +1749,12 @@ export default function Home() {
                   }
                   return;
                 }
-                await act("sendCode", modalForm, false);
+                await act("sendCode", { ...modalForm, intent: modal.mode ?? "login" }, false);
               }}
             >
               {!challenge ? (
                 <>
-                  {modalInput("Your name", "name", "text", "Vikas")}
+                  {modal?.mode === "signup" ? modalInput("Your name", "name", "text", "Vikas") : null}
                   {modalInput("Phone number", "phone", "tel", "+61 400 000 001")}
                   <p className="notice">Demo verification: your code is shown here; no SMS is sent.</p>
                 </>
@@ -1767,7 +1776,7 @@ export default function Home() {
                 </>
               )}
               <button className="primary full" disabled={busy || (!!challenge && code.length !== 6)}>
-                {challenge ? "Verify & continue" : "Get verification code"}
+                {challenge ? "Verify & continue" : modal?.mode === "signup" ? "Get sign-up code" : "Get login code"}
               </button>
             </form>
           ) : null}

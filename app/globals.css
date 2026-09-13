@@ -452,6 +452,12 @@ p {
   color: #d4d2c7;
 }
 
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .avatar {
   display: grid;
   place-items: center;
