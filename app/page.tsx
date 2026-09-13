@@ -11,8 +11,6 @@ import {
   Gift,
   LogOut,
   MapPin,
-  Pause,
-  Play,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -60,8 +58,11 @@ import {
   money,
   totals,
 } from "@/lib/business";
+import {
+  discoveryWindowMatches,
+  pickFeaturedDiscoveryOffer,
+} from "@/lib/discovery-core.js";
 import { localDateTimeToUtcIso } from "@/lib/offer-time";
-import { DiscoveryCanvas } from "@/components/discovery-canvas";
 
 type ApiResult = { error?: string; [key: string]: unknown };
 
@@ -256,13 +257,13 @@ export default function Home() {
   const [view, setView] = useState("discover");
   const [query, setQuery] = useState("");
   const [cuisine, setCuisine] = useState("All food");
+  const [serviceWindow, setServiceWindow] = useState<"all" | "available-now" | "later-today">("all");
   const [modal, setModal] = useState<any>(null);
   const [modalForm, setModalForm] = useState<Record<string, string>>({});
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState<any>(null);
   const [credit, setCredit] = useState(false);
   const [publishDrawerOpen, setPublishDrawerOpen] = useState(false);
-  const [discoveryAnimationPaused, setDiscoveryAnimationPaused] = useState(false);
   const [billForm, setBillForm] = useState({ code: "", bill: "" });
   const [offerForm, setOfferForm] = useState({
     restaurantId: "",
@@ -579,14 +580,14 @@ export default function Home() {
   const dinerClaimsByOfferId = new Map(
     role === "diner" ? data.claims.map((claim: any) => [claim.offer_id, claim]) : [],
   );
-  const results = data.restaurants
+  const discoveryResults = (data.restaurants
     .filter(
       (restaurant: any) =>
         restaurant.offer_id &&
-      (cuisine === "All food" || restaurant.cuisine === cuisine) &&
-      `${restaurant.name} ${restaurant.cuisine} ${restaurant.suburb}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
+        (cuisine === "All food" || restaurant.cuisine === cuisine) &&
+        `${restaurant.name} ${restaurant.cuisine} ${restaurant.suburb}`
+          .toLowerCase()
+          .includes(query.toLowerCase()),
     )
     .map((restaurant: any) => ({
       ...restaurant,
@@ -597,6 +598,7 @@ export default function Home() {
       ),
     }))
     .filter((restaurant: any) => restaurant.discoveryState.visible)
+    .filter((restaurant: any) => discoveryWindowMatches(restaurant, effectiveNowMs, serviceWindow))
     .sort((left: any, right: any) => {
       const priority: Record<string, number> = {
         claimed: 0,
@@ -607,7 +609,8 @@ export default function Home() {
       const stateDiff = priority[left.discoveryState.key] - priority[right.discoveryState.key];
       if (stateDiff !== 0) return stateDiff;
       return new Date(left.start).getTime() - new Date(right.start).getTime();
-    });
+    })) as any[];
+  const featuredOffer = pickFeaturedDiscoveryOffer(discoveryResults) as any;
   const activeOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "active");
   const upcomingOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "upcoming");
   const pausedOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "paused");
@@ -719,6 +722,7 @@ export default function Home() {
     <>
       <Toaster position="top-center" richColors closeButton />
       <header className="topbar">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/?view=discover" className="brand">
           <span className="brand-icon">
             <Utensils size={21} />
@@ -806,52 +810,144 @@ export default function Home() {
                   </span>
                 </div>
 
-                <Tabs value={cuisine} onValueChange={setCuisine}>
-                  <TabsList className="cuisine-list">
-                    {["All food", "Italian", "Indian", "Asian"].map((item) => (
-                      <TabsTrigger key={item} value={item}>
-                        {item}
-                      </TabsTrigger>
-                    ))}
-                  </TabsList>
-                </Tabs>
+                <div className="discovery-filter-stack">
+                  <div className="filter-group">
+                    <span className="filter-label">Cuisine</span>
+                    <Tabs value={cuisine} onValueChange={setCuisine}>
+                      <TabsList className="cuisine-list">
+                        {["All food", "Italian", "Indian", "Asian"].map((item) => (
+                          <TabsTrigger key={item} value={item}>
+                            {item}
+                          </TabsTrigger>
+                        ))}
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                  <div className="filter-group">
+                    <span className="filter-label">Timing</span>
+                    <Tabs
+                      value={serviceWindow}
+                      onValueChange={(value) =>
+                        setServiceWindow(value as "all" | "available-now" | "later-today")
+                      }
+                    >
+                      <TabsList className="cuisine-list service-window-list">
+                        <TabsTrigger value="all">All windows</TabsTrigger>
+                        <TabsTrigger value="available-now">Available now</TabsTrigger>
+                        <TabsTrigger value="later-today">Later today</TabsTrigger>
+                      </TabsList>
+                    </Tabs>
+                  </div>
+                </div>
+                <p className="muted discovery-filter-note">
+                  Filters use Melbourne time. Available now means the dining window is currently open. Later today
+                  means it starts later on the same Melbourne calendar day.
+                </p>
               </div>
 
-              <div className="discovery-visual-panel">
-                <DiscoveryCanvas paused={discoveryAnimationPaused} />
-                <div className="visual-panel-copy">
-                  <div>
-                    <p className="visual-label">Atmosphere</p>
+              <aside className="featured-offer-panel" aria-labelledby="featured-offer-title">
+                {featuredOffer ? (
+                  <>
+                    <button
+                      className="featured-offer-media"
+                      onClick={() => open({ type: "offer", offer: featuredOffer })}
+                      aria-label={`View featured offer at ${featuredOffer.name}`}
+                    >
+                      <img
+                        src={images[featuredOffer.image]}
+                        alt={`${featuredOffer.cuisine} food at demo restaurant ${featuredOffer.name}`}
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                      <span className="discount">
+                        {featuredOffer.percent}% <small>off food</small>
+                      </span>
+                      <span className="photo-label">{featuredOffer.cuisine}</span>
+                    </button>
+                    <div className="featured-offer-body">
+                      <div className="row">
+                        <div>
+                          <p className="eyebrow">Featured offer</p>
+                          <h2 id="featured-offer-title">{featuredOffer.name}</h2>
+                          <p className="muted location">
+                            <MapPin size={14} />
+                            {featuredOffer.suburb} <Dot size={14} /> {featuredOffer.cuisine}
+                          </p>
+                        </div>
+                        <span className={`pill offer-pill ${featuredOffer.discoveryState.key}`}>
+                          {featuredOffer.discoveryState.label}
+                        </span>
+                      </div>
+                      <p className="featured-offer-lede">{featuredOffer.description}</p>
+                      <div className="featured-offer-stats">
+                        <div>
+                          <span>Dining window</span>
+                          <strong>
+                            {date(featuredOffer.start)} - {date(featuredOffer.end)}
+                          </strong>
+                        </div>
+                        <div>
+                          <span>Remaining claims</span>
+                          <strong>{Math.max(0, Number(featuredOffer.capacity) - Number(featuredOffer.claimed))}</strong>
+                        </div>
+                        <div>
+                          <span>Terms</span>
+                          <strong>{featuredOffer.terms}</strong>
+                        </div>
+                      </div>
+                      <div className="card-bottom">
+                        <div>
+                          <span>{featuredOffer.discoveryState.detail}</span>
+                          <small>One claim maps to one diner in this prototype.</small>
+                        </div>
+                        {featuredOffer.discoveryState.ctaMode === "claims" ? (
+                          <button onClick={() => navigate("claims")}>
+                            View my offer <ArrowRight size={16} />
+                          </button>
+                        ) : (
+                          <button onClick={() => open({ type: "offer", offer: featuredOffer })}>
+                            {featuredOffer.discoveryState.cta} <ArrowRight size={16} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="featured-offer-empty">
+                    <p className="eyebrow">Featured offer</p>
+                    <h2 id="featured-offer-title">No matching offers right now</h2>
                     <p className="muted">
-                      Warm table lights gathering before service. Decorative only, with reduced-motion and pause
-                      controls built in.
+                      Try another cuisine or timing filter, or check back when more Melbourne dining windows go live.
                     </p>
+                    <button
+                      className="secondary small"
+                      onClick={() => {
+                        setQuery("");
+                        setCuisine("All food");
+                        setServiceWindow("all");
+                      }}
+                    >
+                      Clear filters
+                    </button>
                   </div>
-                  <button
-                    className="secondary small"
-                    aria-pressed={discoveryAnimationPaused}
-                    onClick={() => setDiscoveryAnimationPaused((current) => !current)}
-                  >
-                    {discoveryAnimationPaused ? <Play size={15} /> : <Pause size={15} />}
-                    {discoveryAnimationPaused ? "Resume motion" : "Pause motion"}
-                  </button>
-                </div>
-              </div>
+                )}
+              </aside>
             </section>
 
             <div className="section-heading discovery-results-heading">
               <div>
-                <h2>Tonight&apos;s off-peak openings</h2>
-                <p className="muted">Real offer windows, real capacity, and state cues driven by live data.</p>
+                <h2>Melbourne dining windows</h2>
+                <p className="muted">Real offer windows, real remaining claim counts, and state cues driven by live data.</p>
               </div>
-              <span className="muted">{results.length} visible offers</span>
+              <span className="muted">{discoveryResults.length} matching offers</span>
             </div>
 
             {loading ? (
               <div className="empty-state">Finding your next table...</div>
-            ) : results.length ? (
+            ) : discoveryResults.length ? (
               <div className="restaurant-grid">
-                {results.map((restaurant: any) => (
+                {discoveryResults.map((restaurant: any) => (
                   <article className="restaurant-card" key={restaurant.offer_id}>
                     <button
                       className="photo-button"
@@ -926,6 +1022,7 @@ export default function Home() {
                   onClick={() => {
                     setQuery("");
                     setCuisine("All food");
+                    setServiceWindow("all");
                   }}
                 >
                   Clear filters
@@ -1514,6 +1611,7 @@ export default function Home() {
         ) : null}
 
         <footer>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="brand" href="/">
             offpeak.
           </a>

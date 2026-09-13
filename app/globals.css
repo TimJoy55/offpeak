@@ -380,14 +380,14 @@ p {
 
 .discovery-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
-  gap: 28px;
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+  gap: 24px;
   align-items: stretch;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .discovery-copy,
-.discovery-visual-panel,
+.featured-offer-panel,
 .panel,
 .restaurant-card,
 .wallet-main {
@@ -403,13 +403,12 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 36px;
-  min-height: 390px;
+  padding: 30px 32px;
 }
 
 .discovery-intro {
   max-width: 32rem;
-  margin: 18px 0 28px;
+  margin: 16px 0 22px;
   color: #d8d3c7;
   font-size: 1.02rem;
 }
@@ -446,10 +445,11 @@ p {
 
 .cuisine-list {
   height: auto !important;
-  margin: 18px 0 0;
   padding: 0 !important;
   gap: 8px;
   background: transparent !important;
+  flex-wrap: wrap;
+  justify-content: start;
 }
 
 .cuisine-list button {
@@ -468,47 +468,127 @@ p {
   color: #fff2dd !important;
 }
 
-.discovery-visual-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 18px;
-  overflow: hidden;
+.discovery-filter-stack {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
 }
 
-.discovery-canvas-shell {
+.filter-group {
+  display: grid;
+  gap: 10px;
+}
+
+.filter-label {
+  color: #f0dfba;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.service-window-list button {
+  min-width: 0;
+}
+
+.discovery-filter-note {
+  max-width: 34rem;
+  margin-top: 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.featured-offer-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.featured-offer-media {
   position: relative;
-  min-height: 280px;
-  border: 1px solid rgba(233, 222, 204, 0.08);
+  display: block;
+  height: 228px;
+  padding: 0;
+  border: 0;
   border-radius: 22px;
-  background:
-    radial-gradient(circle at center, rgba(231, 185, 117, 0.06), transparent 52%),
-    linear-gradient(180deg, rgba(12, 20, 17, 0.92), rgba(7, 12, 10, 0.96));
+  background: #17211c;
+  text-align: left;
   overflow: hidden;
 }
 
-.discovery-canvas {
-  display: block;
+.featured-offer-media img {
   width: 100%;
   height: 100%;
-  pointer-events: none;
+  object-fit: cover;
+  transition:
+    transform 280ms ease,
+    opacity 220ms ease;
 }
 
-.visual-panel-copy {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 16px 10px 6px;
+.featured-offer-media:hover img,
+.featured-offer-media:focus-visible img,
+.photo-button:hover img,
+.photo-button:focus-visible img {
+  transform: scale(1.04);
 }
 
-.visual-label {
-  margin-bottom: 4px;
-  color: #f0e0be;
-  font-size: 0.83rem;
+.featured-offer-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 22%, rgba(5, 9, 7, 0.22) 58%, rgba(5, 9, 7, 0.82) 100%);
+}
+
+.featured-offer-body {
+  display: grid;
+  gap: 16px;
+  padding: 2px 4px 4px;
+}
+
+.featured-offer-lede {
+  color: #d8d3c7;
+  font-size: 0.94rem;
+}
+
+.featured-offer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.featured-offer-stats div {
+  padding-top: 14px;
+  border-top: 1px solid rgba(233, 222, 204, 0.08);
+}
+
+.featured-offer-stats span {
+  display: block;
+  color: #90a59a;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.featured-offer-stats strong {
+  display: block;
+  margin-top: 6px;
+  color: #f4efe4;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.featured-offer-empty {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-height: 100%;
+  padding: 22px;
+  border: 1px dashed rgba(233, 222, 204, 0.14);
+  border-radius: 22px;
+  background: rgba(11, 18, 15, 0.78);
 }
 
 .section-heading {
@@ -559,11 +639,9 @@ p {
 }
 
 .photo-button img {
-  transition: transform 240ms ease;
-}
-
-.photo-button:hover img {
-  transform: scale(1.04);
+  transition:
+    transform 240ms ease,
+    opacity 220ms ease;
 }
 
 .photo-button::after,
@@ -629,7 +707,6 @@ p {
 
 .card-description {
   margin-top: 14px;
-  min-height: 50px;
   color: #d5d2c8;
   font-size: 0.92rem;
 }
@@ -1545,7 +1622,7 @@ footer div {
   }
 
   .discovery-copy,
-  .discovery-visual-panel,
+  .featured-offer-panel,
   .panel,
   .restaurant-card,
   .wallet-main,
@@ -1565,7 +1642,6 @@ footer div {
     padding: 22px;
   }
 
-  .visual-panel-copy,
   .dashboard-titlebar,
   .planner-footer,
   .drawer-actions,
@@ -1588,6 +1664,18 @@ footer div {
   }
 
   .planner-discount-row {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-offer-panel {
+    padding: 14px;
+  }
+
+  .featured-offer-media {
+    height: 198px;
+  }
+
+  .featured-offer-stats {
     grid-template-columns: 1fr;
   }
 
