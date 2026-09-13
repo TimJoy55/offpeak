@@ -55,6 +55,10 @@
   --ambient-scroll-y: 0px;
   --ambient-scroll-drift: 0px;
   --ambient-phase: 0;
+  --ambient-pointer-x: 50vw;
+  --ambient-pointer-y: 33vh;
+  --ambient-pointer-x-normalized: 0.5;
+  --ambient-pointer-y-normalized: 0.33;
 }
 
 @theme inline {
@@ -223,6 +227,7 @@ p {
 
 .ambient-vignette,
 .ambient-orb,
+.ambient-pointer-light,
 .ambient-rings,
 .ambient-grain {
   position: absolute;
@@ -292,6 +297,28 @@ p {
       0
     )
     scale(calc(1 + (var(--ambient-scroll-progress) * 0.1)));
+}
+
+.ambient-pointer-light {
+  width: min(48vw, 42rem);
+  height: min(48vw, 42rem);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 170, 0.2) 0%,
+    rgba(231, 185, 117, 0.1) 20%,
+    rgba(124, 156, 132, 0.045) 42%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  opacity: 0.78;
+  transform: translate3d(
+    calc(var(--ambient-pointer-x) - 50%),
+    calc(var(--ambient-pointer-y) - 50%),
+    0
+  );
+  transition: opacity 220ms ease;
+  will-change: transform;
 }
 
 .ambient-rings {
@@ -546,6 +573,11 @@ p {
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(
+      circle at calc(var(--ambient-pointer-x-normalized) * 100%) calc(var(--ambient-pointer-y-normalized) * 100%),
+      rgba(255, 231, 188, 0.16),
+      transparent 34%
+    ),
     radial-gradient(circle at 14% 14%, rgba(231, 185, 117, 0.14), transparent 28%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 34%);
   opacity: 0.85;
@@ -1339,6 +1371,12 @@ p {
   .restaurant-card:focus-within .photo-button img {
     transform: scale(1.04);
     filter: saturate(1.04);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ambient-pointer-light {
+    display: none;
   }
 }
 

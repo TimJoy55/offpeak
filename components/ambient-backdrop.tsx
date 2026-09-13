@@ -25,6 +25,9 @@ export function AmbientBackdrop() {
     const root = document.documentElement;
     let frame = 0;
     let rafLoop = 0;
+    let pointerFrame = 0;
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 3;
 
     const applyFromScroll = () => {
       frame = 0;
@@ -48,6 +51,31 @@ export function AmbientBackdrop() {
       root.style.setProperty("--ambient-scroll-drift", "0px");
     };
 
+    const applyPointer = () => {
+      pointerFrame = 0;
+      root.style.setProperty("--ambient-pointer-x", `${Math.round(pointerX)}px`);
+      root.style.setProperty("--ambient-pointer-y", `${Math.round(pointerY)}px`);
+      root.style.setProperty("--ambient-pointer-x-normalized", (pointerX / Math.max(1, window.innerWidth)).toFixed(3));
+      root.style.setProperty("--ambient-pointer-y-normalized", (pointerY / Math.max(1, window.innerHeight)).toFixed(3));
+    };
+
+    const requestPointerApply = () => {
+      if (!pointerFrame) pointerFrame = window.requestAnimationFrame(applyPointer);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      requestPointerApply();
+    };
+
+    const onPointerLeave = () => {
+      pointerX = window.innerWidth / 2;
+      pointerY = window.innerHeight / 3;
+      requestPointerApply();
+    };
+
     const tick = () => {
       const seconds = performance.now() / 1000;
       root.style.setProperty("--ambient-phase", prefersReducedMotion ? "0" : seconds.toFixed(3));
@@ -56,6 +84,12 @@ export function AmbientBackdrop() {
 
     applyStatic();
     requestApply();
+
+    if (!prefersReducedMotion) {
+      applyPointer();
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    }
 
     if (!prefersReducedMotion) {
       rafLoop = window.requestAnimationFrame(tick);
@@ -67,10 +101,15 @@ export function AmbientBackdrop() {
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       if (rafLoop) window.cancelAnimationFrame(rafLoop);
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
       window.removeEventListener("scroll", requestApply);
       window.removeEventListener("resize", requestApply);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       applyStatic();
       root.style.setProperty("--ambient-phase", "0");
+      root.style.setProperty("--ambient-pointer-x", "50vw");
+      root.style.setProperty("--ambient-pointer-y", "33vh");
     };
   }, [prefersReducedMotion]);
 
@@ -80,6 +119,7 @@ export function AmbientBackdrop() {
       <div className="ambient-orb ambient-orb-ember" />
       <div className="ambient-orb ambient-orb-sage" />
       <div className="ambient-orb ambient-orb-bloom" />
+      <div className="ambient-pointer-light" />
       <div className="ambient-rings" />
       <div className="ambient-grain" />
     </div>
