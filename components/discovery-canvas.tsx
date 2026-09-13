@@ -15,6 +15,12 @@ type Particle = {
   hue: number;
 };
 
+type CanvasSize = {
+  width: number;
+  height: number;
+  dpr: number;
+};
+
 function createParticles(count: number, width: number, height: number) {
   const maxRadius = Math.min(width, height) * 0.42;
 
@@ -34,6 +40,12 @@ export function DiscoveryCanvas({ paused }: DiscoveryCanvasProps) {
   const frameRef = useRef<number | null>(null);
   const particlesRef = useRef<Particle[]>([]);
   const visibilityRef = useRef({ inView: true, hidden: false });
+  const pausedRef = useRef(paused);
+  const reducedMotionRef = useRef(false);
+  const sizeRef = useRef<CanvasSize>({ width: 0, height: 0, dpr: 1 });
+  const activeTimeRef = useRef(0);
+  const lastTimestampRef = useRef<number | null>(null);
+  const syncAnimationRef = useRef<(() => void) | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -45,29 +57,14 @@ export function DiscoveryCanvas({ paused }: DiscoveryCanvasProps) {
   }, []);
 
   useEffect(() => {
-    const element = wrapperRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visibilityRef.current.inView = entry.isIntersecting;
-      },
-      { threshold: 0.12 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    pausedRef.current = paused;
+    syncAnimationRef.current?.();
+  }, [paused]);
 
   useEffect(() => {
-    const updateHidden = () => {
-      visibilityRef.current.hidden = document.hidden;
-    };
-
-    updateHidden();
-    document.addEventListener("visibilitychange", updateHidden);
-    return () => document.removeEventListener("visibilitychange", updateHidden);
-  }, []);
+    reducedMotionRef.current = reducedMotion;
+    syncAnimationRef.current?.();
+  }, [reducedMotion]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -77,15 +74,33 @@ export function DiscoveryCanvas({ paused }: DiscoveryCanvasProps) {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    const draw = (time: number) => {
-      const { width, height } = canvas;
+    const cancelFrame = () => {
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
+      lastTimestampRef.current = null;
+    };
+
+    const canAnimate = () =>
+      !pausedRef.current &&
+      !reducedMotionRef.current &&
+      visibilityRef.current.inView &&
+      !visibilityRef.current.hidden;
+
+    const renderFrame = (time: number) => {
+      const { width, height, dpr } = sizeRef.current;
+      if (!width || !height) return;
+
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#09120f";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       const centerX = width / 2;
       const centerY = height / 2;
       const maxRadius = Math.min(width, height) * 0.42;
-
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = "#09120f";
-      context.fillRect(0, 0, width, height);
 
       const ringStops = [0.26, 0.49, 0.72];
       ringStops.forEach((stop, index) => {
@@ -102,7 +117,7 @@ export function DiscoveryCanvas({ paused }: DiscoveryCanvasProps) {
       context.fill();
 
       for (const particle of particlesRef.current) {
-        const orbit = reducedMotion ? particle.angle : particle.angle + time * particle.speed;
+        const orbit = reducedMotionRef.current ? particle.angle : particle.angle + time * particle.speed;
         const radiusShift = Math.sin(time * 0.00045 + particle.radius) * particle.drift * 14;
         const radius = particle.radius + radiusShift;
         const x = centerX + Math.cos(orbit) * radius;
@@ -118,38 +133,96 @@ export function DiscoveryCanvas({ paused }: DiscoveryCanvasProps) {
         context.arc(x, y, particle.size * 5.5, 0, Math.PI * 2);
         context.fill();
       }
-
-      if (!reducedMotion && !paused && visibilityRef.current.inView && !visibilityRef.current.hidden) {
-        frameRef.current = window.requestAnimationFrame(draw);
-      } else {
-        frameRef.current = null;
-      }
     };
 
+    const loop = (timestamp: number) => {
+      frameRef.current = null;
+
+      if (!canAnimate()) {
+        lastTimestampRef.current = null;
+        renderFrame(activeTimeRef.current);
+        return;
+      }
+
+      if (lastTimestampRef.current !== null) {
+        activeTimeRef.current += timestamp - lastTimestampRef.current;
+      }
+      lastTimestampRef.current = timestamp;
+
+      renderFrame(activeTimeRef.current);
+      frameRef.current = window.requestAnimationFrame(loop);
+    };
+
+    const syncAnimation = () => {
+      if (canAnimate()) {
+        if (frameRef.current === null) {
+          lastTimestampRef.current = null;
+          frameRef.current = window.requestAnimationFrame(loop);
+        }
+        return;
+      }
+
+      cancelFrame();
+      renderFrame(activeTimeRef.current);
+    };
+
+    syncAnimationRef.current = syncAnimation;
+
     const resize = () => {
+      cancelFrame();
+
       const rect = wrapper.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(280, Math.floor(rect.width));
       const height = Math.max(240, Math.floor(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      sizeRef.current = { width, height, dpr };
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       particlesRef.current = createParticles(width < 700 ? 34 : 68, width, height);
-      draw(performance.now());
+      renderFrame(activeTimeRef.current);
+      syncAnimation();
     };
 
-    resize();
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        visibilityRef.current.inView = entry.isIntersecting;
+        syncAnimation();
+      },
+      { threshold: 0.12 },
+    );
+
+    intersectionObserver.observe(wrapper);
+
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+    });
+
+    resizeObserver.observe(wrapper);
+
+    const updateHidden = () => {
+      visibilityRef.current.hidden = document.hidden;
+      syncAnimation();
+    };
+
+    updateHidden();
+    document.addEventListener("visibilitychange", updateHidden);
     window.addEventListener("resize", resize);
 
+    resize();
+
     return () => {
+      cancelFrame();
+      intersectionObserver.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener("visibilitychange", updateHidden);
       window.removeEventListener("resize", resize);
-      if (frameRef.current) {
-        window.cancelAnimationFrame(frameRef.current);
-      }
+      syncAnimationRef.current = null;
     };
-  }, [paused, reducedMotion]);
+  }, []);
 
   return (
     <div ref={wrapperRef} className="discovery-canvas-shell" aria-hidden="true">
