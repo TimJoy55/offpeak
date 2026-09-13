@@ -16,13 +16,15 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 ## Test environment used
 
 - Build: `npm run build`
-- Isolated local D1 path: `.wrangler/state-readiness-20260913`
+- Isolated local D1 path: `.wrangler/state-planner-verify`
 - Migration applied once to isolated state:
   `drizzle/0000_careful_major_mapleleaf.sql`
 - Local verification worker:
   `http://127.0.0.1:8788`
 - Integration test target:
   `OFFPEAK_BASE_URL=http://127.0.0.1:8788`
+- Focused planner unit test:
+  `node --test tests/offer-planner.test.mjs`
 - Data preservation outcome:
   the existing default local database was not reset or deleted
 - Residual sample data:
@@ -43,6 +45,15 @@ Audit date: 13 September 2026 (Melbourne/Sydney time)
 | Offer-time submission and display basis | `API verified` | A focused regression runs device-local conversion in `America/New_York`, verifies the resulting UTC instant, confirms Melbourne display time, and rejects timezone-less API timestamps. |
 | Wallet-lock replacement release | `API verified` | A focused regression confirms an expired holder's release cannot remove a replacement lock; database-level conditional balance and duplicate-payment writes remain the correctness guards if a lease expires. |
 
+## What is unit-verified in local code
+
+| Feature | Status | Evidence |
+| --- | --- | --- |
+| Offer planner example economics | `Unit verified` | `tests/offer-planner.test.mjs` asserts the documented `$50` bill, `30%` discount, `$15` variable cost, `10` diners case produces `$35` discounted bill, `$3.50` commission, `$31.50` restaurant receipts, `$16.50` contribution per diner, and `$165` total contribution. |
+| Offer planner cent rounding | `Unit verified` | `tests/offer-planner.test.mjs` checks non-round dollar inputs and confirms the planner uses the same cent rounding as `totals()` for discounted bill, commission, and restaurant net. |
+| Offer planner invalid inputs and negative contribution | `Unit verified` | `tests/offer-planner.test.mjs` rejects invalid diner counts, invalid money values, invalid discounts, and confirms negative contribution is explicitly flagged rather than labelled profit. |
+| Planner-to-offer prefill mapping | `Unit verified` | `tests/offer-planner.test.mjs` verifies the planner's selected discount and target diner count map to the publish-form `percent` and `capacity` draft values without publishing anything. |
+
 ## User-reported manual verification
 
 The following was reported as manually tested by the project user. It is recorded separately from automated evidence and was not re-executed in this environment:
@@ -52,6 +63,7 @@ The following was reported as manually tested by the project user. It is recorde
 - A 40% discount with the correct 10% platform commission.
 - Points redemption followed by use of the resulting dining credit.
 - Role-specific navigation, dashboard refresh, Back/Forward, logout, and toast dismissal.
+- Restaurant planner usability and layout still need manual browser review; this audit does not claim that review happened.
 
 ## Deployment preparation
 
@@ -68,6 +80,7 @@ The following was reported as manually tested by the project user. It is recorde
 | Area | Status | Notes |
 | --- | --- | --- |
 | Restaurant application UI -> admin approval UI -> offer creation UI | `Not browser-verified` | API flow is verified, but no browser session confirmed field labels, validation copy, navigation, or visual success states. |
+| Restaurant planner UI -> publish-form prefill -> explicit publish flow | `Not browser-verified` | The local planner math and prefill helper are unit-tested, but no browser session confirmed the slider, numeric input sync, scroll/jump behaviour, or responsive layout. |
 | Diner discovery/claim/review/payment/rewards UI | `Not browser-verified` | API flow is verified, but not the rendered user journey or mobile layout. |
 | Sold-out display, offer-time clarity, pause/resume indicators, rejection messaging | `Not browser-verified` | Logic is present and API guards were exercised, but UI wording and state presentation were not validated in-browser. |
 | Restaurant phone screenshot issue | `Not reproduced` | No browser evidence confirmed the reported issue. Restaurant/admin auth still uses `users.phone` as an email identifier; this is documented here, not treated as a justification for an auth/schema rewrite. |
@@ -99,6 +112,9 @@ Because of that limitation, this audit does not claim browser verification.
 - Restaurant prepares a bill, diner reviews it, simulated payment failure leaves balances unchanged, retry succeeds, and a further pay attempt does not create a second receipt.
 - Diner earns 500 points, redeems once, spends the resulting $10 credit on a later payment, and sees updated wallet totals.
 - Offer cards and detail views clearly show start/end timing in Melbourne time and make expiry obvious.
+- Restaurant dashboard shows actual summary cards, planner estimates, discount comparison, offer-state buckets, claim queue, and reconciled transaction breakdowns on both desktop and mobile layouts.
+- Planner slider and numeric discount input stay aligned, negative contribution is visually distinct, and the copy still says these are estimates rather than forecasts or guaranteed profit.
+- "Create this offer" copies the selected discount and target diner count into the publish form, then the owner still has to choose the approved restaurant if needed, set timing, review terms, and publish manually.
 - One restaurant cannot view or act on another restaurant's protected records, and diners cannot view another diner's claims or receipts.
 - As each role, confirm the URL uses `?view=...`, refresh retains its authorized dashboard, Back/Forward restores views, direct protected links resolve after authentication, logout returns to Discover, and toast close buttons work.
 
