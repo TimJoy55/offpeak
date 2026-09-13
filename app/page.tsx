@@ -2,7 +2,6 @@
 "use client";
 
 import { startTransition, useEffect, useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -720,13 +719,13 @@ export default function Home() {
     <>
       <Toaster position="top-center" richColors closeButton />
       <header className="topbar">
-        <Link href="/?view=discover" className="brand">
+        <a href="/?view=discover" className="brand">
           <span className="brand-icon">
             <Utensils size={21} />
           </span>
           offpeak
           <span className="brand-dot">.</span>
-        </Link>
+        </a>
         <nav>{navItems.map(([key, label, Icon]: any) => nav(key, label, Icon))}</nav>
         <div className="account">
           {user ? (
@@ -1515,9 +1514,9 @@ export default function Home() {
         ) : null}
 
         <footer>
-          <Link className="brand" href="/">
+          <a className="brand" href="/">
             offpeak.
-          </Link>
+          </a>
           <span>Good food is better shared.</span>
           <div>
             <button onClick={() => open({ type: "portal", role: "restaurant" })}>Restaurant partners</button>
