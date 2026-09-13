@@ -72,12 +72,16 @@ type ApiResult = { error?: string; [key: string]: unknown };
 
 const images: Record<string, string> = {
   pizza:
-    "https://images.unsplash.com/photo-1651978595428-7c4f175219d0?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1726298882916-7a7213a97810?auto=format&fit=crop&w=1200&q=85",
   curry:
-    "https://images.unsplash.com/photo-1690915475414-9aaecfd3ba74?auto=format&fit=crop&w=1200&q=85",
+    "https://images.unsplash.com/photo-1691501946454-e1ecf6dea91c?auto=format&fit=crop&w=1200&q=85",
   dumplings:
     "https://images.unsplash.com/photo-1684252801327-7e7794c4dd7f?auto=format&fit=crop&w=1200&q=85",
 };
+
+function imageSource(image?: string) {
+  return image?.startsWith("data:image/") ? image : (images[image ?? ""] ?? images.pizza);
+}
 
 const empty = {
   user: null,
@@ -293,6 +297,7 @@ export default function Home() {
     start: "",
     end: "",
     terms: DEFAULT_OFFER_TERMS,
+    image: "",
   });
   const [plannerForm, setPlannerForm] = useState(examplePlannerInputs);
 
@@ -534,6 +539,75 @@ export default function Home() {
     );
   }
 
+  function offerDateTimeInput(label: string, key: "start" | "end", defaultTime: string) {
+    const [date = "", selectedTime = defaultTime] = offerForm[key].split("T");
+    const [hour = defaultTime.slice(0, 2), minute = defaultTime.slice(3, 5)] = selectedTime.split(":");
+    const setDateTime = (nextDate: string, nextHour = hour, nextMinute = minute) => {
+      setOfferForm({
+        ...offerForm,
+        [key]: nextDate ? `${nextDate}T${nextHour.padStart(2, "0")}:${nextMinute.padStart(2, "0")}` : "",
+      });
+    };
+
+    return (
+      <fieldset className="date-time-field" data-vaul-no-drag>
+        <legend>{label}</legend>
+        <div className="date-time-fields">
+          <label>
+            <span>Date</span>
+            <input type="date" required value={date} onChange={(event) => setDateTime(event.target.value)} />
+          </label>
+          <label>
+            <span>Hour</span>
+            <select disabled={!date} value={hour} onChange={(event) => setDateTime(date, event.target.value)}>
+              {Array.from({ length: 24 }, (_, value) => String(value).padStart(2, "0")).map((value) => (
+                <option key={value} value={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>Minute</span>
+            <select disabled={!date} value={minute} onChange={(event) => setDateTime(date, hour, event.target.value)}>
+              {Array.from({ length: 60 }, (_, value) => String(value).padStart(2, "0")).map((value) => (
+                <option key={value} value={value}>{value}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {!date ? <small className="field-note">Choose a date first to enable the hour and minute selectors.</small> : null}
+      </fieldset>
+    );
+  }
+
+  function attachOfferImage(file?: File) {
+    if (!file) {
+      setOfferForm({ ...offerForm, image: "" });
+      return;
+    }
+
+    const permittedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!permittedTypes.includes(file.type)) {
+      toast.error("Choose a JPEG, PNG or WebP image.");
+      return;
+    }
+    if (file.size > 500 * 1024) {
+      toast.error("Choose an image smaller than 500 KB.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result;
+      if (typeof result !== "string") {
+        toast.error("We could not read that image.");
+        return;
+      }
+      setOfferForm((current) => ({ ...current, image: result }));
+    };
+    reader.onerror = () => toast.error("We could not read that image.");
+    reader.readAsDataURL(file);
+  }
+
   function plannerInput(
     label: string,
     key: keyof typeof plannerForm,
@@ -613,6 +687,7 @@ export default function Home() {
     )
     .map((restaurant: any) => ({
       ...restaurant,
+      image: restaurant.offer_image || restaurant.image,
       discoveryState: discoverOfferState(
         restaurant,
         effectiveNowMs,
@@ -718,6 +793,7 @@ export default function Home() {
         start: "",
         end: "",
         terms: DEFAULT_OFFER_TERMS,
+        image: "",
       });
     } catch (caught) {
       toast.error((caught as Error).message);
@@ -963,7 +1039,7 @@ export default function Home() {
                       aria-label={`View ${restaurant.name}`}
                     >
                       <img
-                        src={images[restaurant.image]}
+                        src={imageSource(restaurant.image)}
                         alt={`${restaurant.cuisine} food at demo restaurant ${restaurant.name}`}
                         onError={(event) => {
                           event.currentTarget.style.display = "none";
@@ -1634,7 +1710,7 @@ export default function Home() {
         </footer>
       </main>
 
-      <Drawer direction="right" open={publishDrawerOpen} onOpenChange={setPublishDrawerOpen}>
+      <Drawer direction="right" handleOnly open={publishDrawerOpen} onOpenChange={setPublishDrawerOpen}>
         <DrawerContent className="publish-drawer">
           <div className="publish-drawer-inner">
             <DrawerTitle>Publish offer</DrawerTitle>
@@ -1669,8 +1745,24 @@ export default function Home() {
               </label>
               {offerInput("Discount percent (1-80)", "percent", "number", "30")}
               {offerInput("Maximum claims", "capacity", "number", "20")}
-              {offerInput("Starts (device-local time)", "start", "datetime-local")}
-              {offerInput("Ends (device-local time)", "end", "datetime-local")}
+              {offerDateTimeInput("Starts (device-local time)", "start", "18:00")}
+              {offerDateTimeInput("Ends (device-local time)", "end", "21:00")}
+              <label className="field">
+                <span>Offer image <small className="field-note">Optional · JPEG, PNG or WebP · max 500 KB</small></span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => attachOfferImage(event.target.files?.[0])}
+                />
+              </label>
+              {offerForm.image ? (
+                <div className="offer-image-preview">
+                  <img src={offerForm.image} alt="Selected offer preview" />
+                  <button type="button" className="secondary" onClick={() => attachOfferImage()}>
+                    Remove image
+                  </button>
+                </div>
+              ) : null}
               <label className="field">
                 <span>Offer terms</span>
                 <Textarea
@@ -1841,7 +1933,7 @@ export default function Home() {
           {modal?.type === "offer" ? (
             <>
               <div className="offer-modal-image">
-                <img src={images[modal.offer.image]} alt={`${modal.offer.cuisine} dining`} />
+                <img src={imageSource(modal.offer.image)} alt={`${modal.offer.cuisine} dining`} />
                 <span className="discount">
                   {modal.offer.percent}% <small>off food</small>
                 </span>

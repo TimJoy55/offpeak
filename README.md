@@ -15,7 +15,7 @@ Cloudflare Workers and a separate remote D1 database are provisioned, migrated, 
 - Interactive Melbourne restaurant discovery with search, cuisine filters, and Melbourne-time filters for available-now and later-today offers.
 - A compact featured-offer carousel that ranks a small set of relevant offers; the catalogue below it retains all matching offers.
 - Time-bounded offers, claim capacity, unique claim codes, claim status, and duplicate-claim protection.
-- Restaurant application, administrator approval/rejection, venue editing, offer creation, and pause/resume controls.
+- Restaurant application, administrator approval/rejection, venue editing, offer creation with an optional image attachment, and pause/resume controls.
 - Staff bill preparation, diner bill review/correction, simulated declined-payment and successful-payment paths, receipts, and transaction history.
 - Restaurant and administrator dashboards with earnings, activity, and offer-management views.
 - Diner rewards: one point per whole AUD dollar paid; 500 points can be exchanged for $10 dining credit.
@@ -53,6 +53,7 @@ npm.cmd run typecheck
 npm.cmd run lint
 npm.cmd run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/0000_careful_major_mapleleaf.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/0001_add_offer_image.sql
 npm.cmd start
 ```
 
@@ -63,7 +64,7 @@ $env:OFFPEAK_BASE_URL='http://127.0.0.1:8787'
 npm.cmd test
 ```
 
-Apply the local migration only once per state directory. Do not use local state as production data and do not reapply the checked-in migration to the already migrated remote production database.
+Apply each local migration only once per state directory. Do not use local state as production data.
 
 ## Deploy
 
@@ -71,8 +72,11 @@ The production Worker configuration is `wrangler.production.jsonc` and targets t
 
 ```powershell
 npm.cmd run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --remote --config wrangler.production.jsonc --file drizzle/0001_add_offer_image.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js deploy --config wrangler.production.jsonc
 ```
+
+The `0001_add_offer_image.sql` migration is required before deploying the image-attachment change. It adds a nullable column and must be executed once against the intended remote D1 database.
 
 For Cloudflare Workers Builds, use `npm run build` as the build command and the same Node/Wrangler command above as the production deploy command. Do not use the generated `dist/server/wrangler.json` for production because it contains the local development binding.
 
@@ -86,16 +90,17 @@ For Cloudflare Workers Builds, use `npm run build` as the build command and the 
 
 - Main AI tools: ChatGPT and Codex, used for product planning, interface and backend development, documentation, and pricing research.
 - Material third-party components: the supplied Sites starter; React, Vinext/Vite, Tailwind CSS, shadcn/Radix UI, Lucide, Cloudflare Workers/D1, Drizzle ORM, and the dependencies recorded in `package.json` and `package-lock.json`.
-- Photography candidates are remote Unsplash images. Known attribution: Pizza — Kouji Tsuru, https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-white-plate-on-a-table-EEw_euikNrw; Dumplings — Huzaifa Bukhari, https://unsplash.com/photos/a-wooden-bowl-filled-with-dumplings-and-vegetables-NxpzvLb0ZWU. Curry image source: https://images.unsplash.com/photo-1690915475414-9aaecfd3ba74; photographer attribution and reuse/provenance verification remain unresolved.
+- The currently used remote photographs have verified Unsplash source pages and are marked free to use under the Unsplash License: Pizza — Kouji Tsuru, https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-white-plate-on-a-table-EEw_euikNrw; Curry — Filipp Romanovski, https://unsplash.com/photos/a-table-topped-with-bowls-of-soup-and-rice-ltIJawWqI-w; Dumplings — Huzaifa Bukhari, https://unsplash.com/photos/a-wooden-bowl-filled-with-dumplings-and-vegetables-NxpzvLb0ZWU. Attribution is included voluntarily. The Unsplash License permits broad use, including commercial use, but does not remove the need to consider third-party rights depicted in an image.
 
 The restaurants are fictional demo venues and are not affiliated with the photographs.
 
 ## Verification status
 
 - **Unit verified:** discovery-filter and offer-economics planner tests, including planner rounding, validation, negative-contribution handling, comparisons, and draft-offer mapping. The mocked wallet lock-release regression is also a unit test.
-- **Previously API verified on the hosted deployment:** homepage/assets, all three role logins, offer claim, a simulated failed payment followed by successful retry, duplicate-claim rejection, and financial totals.
-- **User-reported browser verification:** payment, commission, loyalty redemption, credit use, navigation, and logout.
-- **Unverified for the latest UI:** showcase animations and the final browser presentation after subsequent frontend changes still require a manual browser pass. Earlier API and user-reported checks must not be read as complete verification of the latest UI.
+- **API integration verified locally:** the current 17-test suite covers restaurant onboarding/approval, offer creation, claim/capacity, billing, declined-payment retry, duplicate guards, 10% commission, restaurant earnings, points, redemption, credit use, time zones and role isolation.
+- **Browser verified locally:** diner sign-up/code verification/claim hand-off; restaurant sign-in and device-local date/hour/minute selection; administrator sign-in/dashboard access.
+- **User-reported browser verification:** payment, commission, loyalty redemption, credit use, navigation, and logout on an earlier hosted UI.
+- **Still unverified on the current rendered UI:** showcase/pointer animation quality, responsive presentation, and browser file-picker upload through to discovery. Local checks also do not prove the documented public Worker currently serves this build.
 
 See [hackathon readiness](docs/hackathon-readiness.md) for the evidence classification and final manual checklist.
 
@@ -104,9 +109,13 @@ See [hackathon readiness](docs/hackathon-readiness.md) for the evidence classifi
 - Simulated phone verification and payments only; no real SMS, payment collection, payouts, refunds, reservations, geolocation, fraud controls, or production rate limiting.
 - One owner login manages restaurant activity; granular staff invitations are not implemented.
 - Restaurant and admin email identifiers are stored in the current `users.phone` field; there is no separate restaurant contact-phone field.
-- Showcase animations and final browser UI need manual confirmation; photo provenance/reuse verification is incomplete.
+- Offer photos are optional inline JPEG, PNG, or WebP attachments capped at 500 KB. This prototype stores them in D1; a production service should use object storage and moderation instead.
+- Showcase animations and final browser UI need manual confirmation.
 - Production test/demo records should be reviewed and cleaned before a polished judge presentation.
 
 ## Background IP
 
-**Confirmation required from participant:** registered team/participant information and the Background IP declaration have not been supplied in this repository. Do not infer ownership or make a declaration without the participant's confirmation.
+- Team name: **Offpeak**
+- Participant: **Vikas Pradeep Nambiar** (`vikasnambiar01@gmail.com`)
+- Contact: **+61 434696079**
+- Background IP declaration: **The participant declares no Background IP.**

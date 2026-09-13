@@ -1,0 +1,662 @@
+- generic [ref=f5e1]:
+  - region "Notifications alt+T"
+  - banner [aria-hidden] [ref=f5e2]:
+    - link [ref=f5e4070] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f5e8]: .
+    - navigation [ref=f5e9]:
+      - button [ref=f5e4071] [cursor=pointer]: Discover
+      - button [ref=f5e4072] [cursor=pointer]: Restaurant dashboard
+    - generic [ref=f5e22]:
+      - generic [ref=f5e3542]: A
+      - generic [ref=f5e3543]: Alex Morgan
+      - button [ref=f5e4073] [cursor=pointer]
+  - main [aria-hidden] [ref=f5e29]:
+    - generic [ref=f5e30]:
+      - generic [ref=f5e31]: Melbourne, Australia
+      - generic [ref=f5e35]:
+        - button [ref=f5e4074] [cursor=pointer]: Restaurant dashboard
+        - button [ref=f5e4075] [cursor=pointer]
+    - generic [ref=f5e3554]:
+      - generic [ref=f5e3555]:
+        - generic [ref=f5e3556]:
+          - paragraph [ref=f5e3557]: RESTAURANT DASHBOARD
+          - heading [level=1] [ref=f5e4076]: Service planning for the quieter window.
+          - paragraph [ref=f5e3559]: Use the planner to test offer economics, then publish only after reviewing the real dining window, restaurant and terms.
+        - generic [ref=f5e3560]:
+          - button [ref=f5e4077] [cursor=pointer]: Plan an offer
+          - button [ref=f5e4078] [cursor=pointer]: Create manually
+          - button [ref=f5e4079] [cursor=pointer]: Prepare a bill
+      - generic [ref=f5e3566]:
+        - article [ref=f5e3567]:
+          - generic [ref=f5e3568]: $1,665.00
+          - heading [level=3] [ref=f5e4080]: Net restaurant earnings
+          - paragraph [ref=f5e3570]: Completed payments after the 10% platform commission.
+        - article [ref=f5e3571]:
+          - generic [ref=f5e3572]: "5"
+          - heading [level=3] [ref=f5e4081]: Completed payments
+          - paragraph [ref=f5e3574]: Receipts recorded for your restaurant accounts.
+        - article [ref=f5e3575]:
+          - generic [ref=f5e3576]: "86"
+          - heading [level=3] [ref=f5e4082]: Available claims on live offers
+          - paragraph [ref=f5e3578]: Remaining claim slots across currently valid active offers.
+        - article [ref=f5e3579]:
+          - generic [ref=f5e3580]: "1"
+          - heading [level=3] [ref=f5e4083]: Unpaid claims awaiting bill prep
+          - paragraph [ref=f5e3582]: Claimed diners who still need a bill prepared by staff.
+      - generic [ref=f5e3583]:
+        - generic [ref=f5e3584]:
+          - generic [ref=f5e3585]:
+            - generic [ref=f5e3586]:
+              - paragraph [ref=f5e3587]: OFFER ECONOMICS PLANNER
+              - heading [level=2] [ref=f5e4084]: Model one additional diner at a time, then scale it up carefully
+            - button [ref=f5e4085] [cursor=pointer]: Use example inputs
+          - paragraph [ref=f5e3590]: Estimates based on your inputs. Contribution excludes fixed costs and assumes these diners are additional business. Target diners are not a forecast.
+          - paragraph [ref=f5e3591]: Example inputs only, not restaurant data. This prototype maps one claim to one diner; it is not a reservation or party-size system.
+          - generic [ref=f5e3592]:
+            - generic [ref=f5e3593]:
+              - generic [ref=f5e3594]:
+                - generic [ref=f5e3595]: Target number of additional diners
+                - spinbutton [ref=f5e4086]: "10"
+                - generic [ref=f5e3597]: Used only for planning and as a suggested claim capacity.
+              - generic [ref=f5e3598]:
+                - generic [ref=f5e3599]: Expected original food bill per diner (AUD)
+                - spinbutton [ref=f5e4087]: "50"
+              - generic [ref=f5e3601]:
+                - generic [ref=f5e3602]: Estimated variable cost per diner (AUD)
+                - spinbutton [ref=f5e4088]: "15"
+                - generic [ref=f5e3604]: For ingredients and other costs caused by serving that diner.
+              - generic [ref=f5e3605]:
+                - generic [ref=f5e3606]: Discount percentage
+                - generic [ref=f5e3607]:
+                  - slider [ref=f5e3612]
+                  - spinbutton [ref=f5e4090]: "30"
+                - generic [ref=f5e3614]: The same 1-80% rule as live offers.
+            - generic [ref=f5e3615]:
+              - generic [ref=f5e3616]:
+                - text: Estimated total contribution
+                - strong [ref=f5e3617]: $165.00
+                - generic [ref=f5e3618]: Assuming 10 additional diners all attend and spend the expected amount.
+              - region [ref=f5e4091]:
+                - generic [ref=f5e3621]:
+                  - heading [level=3] [ref=f5e4092]: Discounted bill composition
+                  - paragraph [ref=f5e3623]: Discounted bill split into platform commission, estimated variable cost and estimated contribution.
+                - generic [ref=f5e3628]:
+                  - generic [ref=f5e3629]:
+                    - text: Commission
+                    - strong [ref=f5e3630]: $3.50
+                  - generic [ref=f5e3631]:
+                    - text: Estimated variable cost
+                    - strong [ref=f5e3632]: $15.00
+                  - generic [ref=f5e3633]:
+                    - text: Estimated contribution
+                    - strong [ref=f5e3634]: $16.50
+              - generic [ref=f5e3635]:
+                - article [ref=f5e3636]:
+                  - text: Diner bill after discount
+                  - strong [ref=f5e3637]: $35.00
+                - article [ref=f5e3638]:
+                  - text: Platform commission
+                  - strong [ref=f5e3639]: $3.50
+                - article [ref=f5e3640]:
+                  - text: Restaurant receipts
+                  - strong [ref=f5e3641]: $31.50
+                - article [ref=f5e3642]:
+                  - text: Contribution per additional diner
+                  - strong [ref=f5e3643]: $16.50
+          - generic [ref=f5e3644]:
+            - generic [ref=f5e3646]:
+              - heading [level=3] [ref=f5e4093]: Discount comparison
+              - paragraph [ref=f5e3648]: Same assumptions, different diner price and contribution trade-offs.
+            - generic [ref=f5e3649]:
+              - article [ref=f5e3650]:
+                - strong [ref=f5e3652]: 10% off
+                - generic [ref=f5e3653]:
+                  - generic [ref=f5e3654]: Diner bill
+                  - strong [ref=f5e3655]: $45.00
+                - generic [ref=f5e3656]:
+                  - generic [ref=f5e3657]: Commission
+                  - strong [ref=f5e3658]: $4.50
+                - generic [ref=f5e3659]:
+                  - generic [ref=f5e3660]: Contribution per diner
+                  - strong [ref=f5e3661]: $25.50
+              - article [ref=f5e3662]:
+                - strong [ref=f5e3664]: 20% off
+                - generic [ref=f5e3665]:
+                  - generic [ref=f5e3666]: Diner bill
+                  - strong [ref=f5e3667]: $40.00
+                - generic [ref=f5e3668]:
+                  - generic [ref=f5e3669]: Commission
+                  - strong [ref=f5e3670]: $4.00
+                - generic [ref=f5e3671]:
+                  - generic [ref=f5e3672]: Contribution per diner
+                  - strong [ref=f5e3673]: $21.00
+              - article [ref=f5e3674]:
+                - generic [ref=f5e3675]:
+                  - strong [ref=f5e3676]: 30% off
+                  - generic [ref=f5e3677]: Selected
+                - generic [ref=f5e3678]:
+                  - generic [ref=f5e3679]: Diner bill
+                  - strong [ref=f5e3680]: $35.00
+                - generic [ref=f5e3681]:
+                  - generic [ref=f5e3682]: Commission
+                  - strong [ref=f5e3683]: $3.50
+                - generic [ref=f5e3684]:
+                  - generic [ref=f5e3685]: Contribution per diner
+                  - strong [ref=f5e3686]: $16.50
+              - article [ref=f5e3687]:
+                - strong [ref=f5e3689]: 40% off
+                - generic [ref=f5e3690]:
+                  - generic [ref=f5e3691]: Diner bill
+                  - strong [ref=f5e3692]: $30.00
+                - generic [ref=f5e3693]:
+                  - generic [ref=f5e3694]: Commission
+                  - strong [ref=f5e3695]: $3.00
+                - generic [ref=f5e3696]:
+                  - generic [ref=f5e3697]: Contribution per diner
+                  - strong [ref=f5e3698]: $12.00
+          - generic [ref=f5e3699]:
+            - button [ref=f5e4094] [cursor=pointer]: Create this offer
+            - paragraph [ref=f5e3703]: Planning stays local to this page. The publish drawer only prefills discount and capacity; you still choose an approved restaurant, a dining window and final terms before publishing.
+        - complementary [ref=f5e3704]:
+          - generic [ref=f5e3705]:
+            - paragraph [ref=f5e3706]: NEXT STEPS
+            - heading [level=2] [ref=f5e4095]: Move from planning to service
+            - paragraph [ref=f5e3708]: Keep the planner in view, then open the publish drawer only when the economics, timing and terms feel right.
+            - generic [ref=f5e3709]:
+              - button [ref=f5e4096] [cursor=pointer]: Open publish drawer
+              - button [ref=f5e4097] [cursor=pointer]: Go to bill preparation
+          - generic [ref=f5e3712]:
+            - generic [ref=f5e3714]:
+              - heading [level=2] [ref=f5e4098]: Offer states
+              - paragraph [ref=f5e3716]: Actual statuses come from live timing, pause state and claim counts.
+            - generic [ref=f5e3717]:
+              - generic [ref=f5e3718]:
+                - generic [ref=f5e3719]:
+                  - heading [level=3] [ref=f5e4099]: Active
+                  - generic [ref=f5e3721]: "4"
+                - generic [ref=f5e3722]:
+                  - article [ref=f5e3723]:
+                    - generic [ref=f5e3724]:
+                      - strong [ref=f5e3725]: 40% off
+                      - generic [ref=f5e3726]: 3 / 30 claimed
+                    - paragraph [ref=f5e3727]: Little Naples
+                    - paragraph [ref=f5e3728]: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+                    - paragraph [ref=f5e3729]: Food only. One claim per diner. Show your code before ordering. Demo window; real partners choose off-peak hours.
+                    - button [ref=f5e4100] [cursor=pointer]: Pause offer
+                  - article [ref=f5e3731]:
+                    - generic [ref=f5e3732]:
+                      - strong [ref=f5e3733]: 30% off
+                      - generic [ref=f5e3734]: 0 / 30 claimed
+                    - paragraph [ref=f5e3735]: Saffron Social
+                    - paragraph [ref=f5e3736]: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+                    - paragraph [ref=f5e3737]: Food only. One claim per diner. Show your code before ordering. Demo window; real partners choose off-peak hours.
+                    - button [ref=f5e4101] [cursor=pointer]: Pause offer
+                  - article [ref=f5e3739]:
+                    - generic [ref=f5e3740]:
+                      - strong [ref=f5e3741]: 25% off
+                      - generic [ref=f5e3742]: 1 / 30 claimed
+                    - paragraph [ref=f5e3743]: The Dumpling Room
+                    - paragraph [ref=f5e3744]: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+                    - paragraph [ref=f5e3745]: Food only. One claim per diner. Show your code before ordering. Demo window; real partners choose off-peak hours.
+                    - button [ref=f5e4102] [cursor=pointer]: Pause offer
+                  - article [ref=f5e3747]:
+                    - generic [ref=f5e3748]:
+                      - strong [ref=f5e3749]: 50% off
+                      - generic [ref=f5e3750]: 1 / 1 claimed
+                    - paragraph [ref=f5e3751]: The Dumpling Room
+                    - paragraph [ref=f5e3752]: 13 Sept, 12:01 am - 16 Sept, 12:01 am
+                    - paragraph [ref=f5e3753]: food only
+                    - button [ref=f5e4103] [cursor=pointer]: Pause offer
+              - generic [ref=f5e3755]:
+                - generic [ref=f5e3756]:
+                  - heading [level=3] [ref=f5e4104]: Upcoming
+                  - generic [ref=f5e3758]: "0"
+                - paragraph [ref=f5e3759]: No upcoming offers yet.
+              - generic [ref=f5e3760]:
+                - generic [ref=f5e3761]:
+                  - heading [level=3] [ref=f5e4105]: Paused
+                  - generic [ref=f5e3763]: "0"
+                - paragraph [ref=f5e3764]: No paused offers.
+              - generic [ref=f5e3765]:
+                - generic [ref=f5e3766]:
+                  - heading [level=3] [ref=f5e4106]: Expired
+                  - generic [ref=f5e3768]: "1"
+                - article [ref=f5e3770]:
+                  - generic [ref=f5e3771]:
+                    - strong [ref=f5e3772]: 20% off
+                    - generic [ref=f5e3773]: 1 / 1 claimed
+                  - paragraph [ref=f5e3774]: Saffron Social
+                  - paragraph [ref=f5e3775]: 13 Sept, 2:21 am - 13 Sept, 3:26 am
+                  - paragraph [ref=f5e3776]: food
+      - generic [ref=f5e3777]:
+        - generic [ref=f5e3778]:
+          - generic [ref=f5e3780]:
+            - heading [level=2] [ref=f5e4107]: Bill preparation
+            - paragraph [ref=f5e3782]: Enter the diner's claim code and original food bill to send it for review.
+          - generic [ref=f5e3783]:
+            - generic [ref=f5e3784]:
+              - generic [ref=f5e3785]: Claim code
+              - textbox [ref=f5e4108]:
+                - /placeholder: E.g. A1B2C3D4
+            - generic [ref=f5e3787]:
+              - generic [ref=f5e3788]: Original food bill (AUD)
+              - spinbutton [ref=f5e4109]
+            - button [ref=f5e4110] [cursor=pointer]: Send bill for review
+        - generic [ref=f5e3791]:
+          - generic [ref=f5e3793]:
+            - heading [level=2] [ref=f5e4111]: Claim queue
+            - paragraph [ref=f5e3795]: Move from claimed to bill-ready without losing sight of already-paid diners.
+          - generic [ref=f5e3796]:
+            - article [ref=f5e3797]:
+              - generic [ref=f5e3798]:
+                - generic [ref=f5e3799]:
+                  - strong [ref=f5e3800]: AF5C2E1D
+                  - paragraph [ref=f5e3801]: Little Naples
+                - generic [ref=f5e3802]: Claimed
+              - paragraph [ref=f5e3803]: "Window: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm"
+              - button [ref=f5e4112] [cursor=pointer]: Prepare bill
+            - article [ref=f5e3806]:
+              - generic [ref=f5e3807]:
+                - generic [ref=f5e3808]:
+                  - strong [ref=f5e3809]: 92DC65B0
+                  - paragraph [ref=f5e3810]: The Dumpling Room
+                - generic [ref=f5e3811]: Paid
+              - paragraph [ref=f5e3812]: "Window: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm"
+              - paragraph [ref=f5e3813]:
+                - text: "Original bill:"
+                - strong [ref=f5e3814]: $1,000.00
+            - article [ref=f5e3815]:
+              - generic [ref=f5e3816]:
+                - generic [ref=f5e3817]:
+                  - strong [ref=f5e3818]: 1F6652BE
+                  - paragraph [ref=f5e3819]: Little Naples
+                - generic [ref=f5e3820]: Paid
+              - paragraph [ref=f5e3821]: "Window: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm"
+              - paragraph [ref=f5e3822]:
+                - text: "Original bill:"
+                - strong [ref=f5e3823]: $100.00
+            - article [ref=f5e3824]:
+              - generic [ref=f5e3825]:
+                - generic [ref=f5e3826]:
+                  - strong [ref=f5e3827]: 759A3479
+                  - paragraph [ref=f5e3828]: Saffron Social
+                - generic [ref=f5e3829]: Paid
+              - paragraph [ref=f5e3830]: "Window: 13 Sept, 2:21 am - 13 Sept, 3:26 am"
+              - paragraph [ref=f5e3831]:
+                - text: "Original bill:"
+                - strong [ref=f5e3832]: $600.00
+            - article [ref=f5e3833]:
+              - generic [ref=f5e3834]:
+                - generic [ref=f5e3835]:
+                  - strong [ref=f5e3836]: 8D4FA700
+                  - paragraph [ref=f5e3837]: The Dumpling Room
+                - generic [ref=f5e3838]: Paid
+              - paragraph [ref=f5e3839]: "Window: 13 Sept, 12:01 am - 16 Sept, 12:01 am"
+              - paragraph [ref=f5e3840]:
+                - text: "Original bill:"
+                - strong [ref=f5e3841]: $1,000.00
+            - article [ref=f5e3842]:
+              - generic [ref=f5e3843]:
+                - generic [ref=f5e3844]:
+                  - strong [ref=f5e3845]: AD71F79B
+                  - paragraph [ref=f5e3846]: Little Naples
+                - generic [ref=f5e3847]: Paid
+              - paragraph [ref=f5e3848]: "Window: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm"
+              - paragraph [ref=f5e3849]:
+                - text: "Original bill:"
+                - strong [ref=f5e3850]: $100.00
+      - generic [ref=f5e3851]:
+        - generic [ref=f5e3853]:
+          - heading [level=2] [ref=f5e4113]: Partner restaurants
+          - paragraph [ref=f5e3855]: Keep restaurant details current before you publish new offer windows.
+        - generic [ref=f5e3856]:
+          - article [ref=f5e3857]:
+            - generic [ref=f5e3858]:
+              - heading [level=3] [ref=f5e4114]: Little Naples
+              - generic [ref=f5e3860]: approved
+            - paragraph [ref=f5e3861]: 18 Lygon Street, Carlton
+            - button [ref=f5e4115] [cursor=pointer]: Edit restaurant details
+          - article [ref=f5e3863]:
+            - generic [ref=f5e3864]:
+              - heading [level=3] [ref=f5e4116]: Saffron Social
+              - generic [ref=f5e3866]: approved
+            - paragraph [ref=f5e3867]: 92 Brunswick Street, Fitzroy
+            - button [ref=f5e4117] [cursor=pointer]: Edit restaurant details
+          - article [ref=f5e3869]:
+            - generic [ref=f5e3870]:
+              - heading [level=3] [ref=f5e4118]: The Dumpling Room
+              - generic [ref=f5e3872]: approved
+            - paragraph [ref=f5e3873]: 41 Little Bourke Street, Melbourne
+            - button [ref=f5e4119] [cursor=pointer]: Edit restaurant details
+      - generic [ref=f5e3875]:
+        - generic [ref=f5e3877]:
+          - heading [level=2] [ref=f5e4120]: Transactions
+          - paragraph [ref=f5e3879]: Diner payment, platform-funded credit, platform commission and restaurant net are shown together so every receipt reconciles.
+        - generic [ref=f5e3880]:
+          - article [ref=f5e3881]:
+            - generic [ref=f5e3882]:
+              - generic [ref=f5e3883]:
+                - strong [ref=f5e3884]: The Dumpling Room
+                - paragraph [ref=f5e3885]: 13 Sept, 2:47 am
+                - generic [ref=f5e3886]: Receipt 57361fb8
+              - strong [ref=f5e3887]: Restaurant net $675.00
+            - generic [ref=f5e3888]:
+              - generic [ref=f5e3889]:
+                - text: Diner payment
+                - strong [ref=f5e3890]: $740.00
+              - generic [ref=f5e3891]:
+                - text: Platform-funded credit
+                - strong [ref=f5e3892]: $10.00
+              - generic [ref=f5e3893]:
+                - text: Platform commission
+                - strong [ref=f5e3894]: $75.00
+              - generic [ref=f5e3895]:
+                - text: Restaurant net earnings
+                - strong [ref=f5e3896]: $675.00
+          - article [ref=f5e3897]:
+            - generic [ref=f5e3898]:
+              - generic [ref=f5e3899]:
+                - strong [ref=f5e3900]: Little Naples
+                - paragraph [ref=f5e3901]: 13 Sept, 2:37 am
+                - generic [ref=f5e3902]: Receipt f4b98f4a
+              - strong [ref=f5e3903]: Restaurant net $54.00
+            - generic [ref=f5e3904]:
+              - generic [ref=f5e3905]:
+                - text: Diner payment
+                - strong [ref=f5e3906]: $60.00
+              - generic [ref=f5e3907]:
+                - text: Platform-funded credit
+                - strong [ref=f5e3908]: $0.00
+              - generic [ref=f5e3909]:
+                - text: Platform commission
+                - strong [ref=f5e3910]: $6.00
+              - generic [ref=f5e3911]:
+                - text: Restaurant net earnings
+                - strong [ref=f5e3912]: $54.00
+          - article [ref=f5e3913]:
+            - generic [ref=f5e3914]:
+              - generic [ref=f5e3915]:
+                - strong [ref=f5e3916]: Saffron Social
+                - paragraph [ref=f5e3917]: 13 Sept, 2:31 am
+                - generic [ref=f5e3918]: Receipt 6328d0d2
+              - strong [ref=f5e3919]: Restaurant net $432.00
+            - generic [ref=f5e3920]:
+              - generic [ref=f5e3921]:
+                - text: Diner payment
+                - strong [ref=f5e3922]: $480.00
+              - generic [ref=f5e3923]:
+                - text: Platform-funded credit
+                - strong [ref=f5e3924]: $0.00
+              - generic [ref=f5e3925]:
+                - text: Platform commission
+                - strong [ref=f5e3926]: $48.00
+              - generic [ref=f5e3927]:
+                - text: Restaurant net earnings
+                - strong [ref=f5e3928]: $432.00
+          - article [ref=f5e3929]:
+            - generic [ref=f5e3930]:
+              - generic [ref=f5e3931]:
+                - strong [ref=f5e3932]: The Dumpling Room
+                - paragraph [ref=f5e3933]: 13 Sept, 12:04 am
+                - generic [ref=f5e3934]: Receipt 78a437c2
+              - strong [ref=f5e3935]: Restaurant net $450.00
+            - generic [ref=f5e3936]:
+              - generic [ref=f5e3937]:
+                - text: Diner payment
+                - strong [ref=f5e3938]: $500.00
+              - generic [ref=f5e3939]:
+                - text: Platform-funded credit
+                - strong [ref=f5e3940]: $0.00
+              - generic [ref=f5e3941]:
+                - text: Platform commission
+                - strong [ref=f5e3942]: $50.00
+              - generic [ref=f5e3943]:
+                - text: Restaurant net earnings
+                - strong [ref=f5e3944]: $450.00
+          - article [ref=f5e3945]:
+            - generic [ref=f5e3946]:
+              - generic [ref=f5e3947]:
+                - strong [ref=f5e3948]: Little Naples
+                - paragraph [ref=f5e3949]: 12 Sept, 10:23 pm
+                - generic [ref=f5e3950]: Receipt a238c089
+              - strong [ref=f5e3951]: Restaurant net $54.00
+            - generic [ref=f5e3952]:
+              - generic [ref=f5e3953]:
+                - text: Diner payment
+                - strong [ref=f5e3954]: $60.00
+              - generic [ref=f5e3955]:
+                - text: Platform-funded credit
+                - strong [ref=f5e3956]: $0.00
+              - generic [ref=f5e3957]:
+                - text: Platform commission
+                - strong [ref=f5e3958]: $6.00
+              - generic [ref=f5e3959]:
+                - text: Restaurant net earnings
+                - strong [ref=f5e3960]: $54.00
+    - generic [ref=f5e102]:
+      - link [ref=f5e4121] [cursor=pointer]:
+        - /url: /
+        - text: offpeak.
+      - generic [ref=f5e104]: Good food is better shared.
+      - generic [ref=f5e105]:
+        - button [ref=f5e4122] [cursor=pointer]: Restaurant partners
+        - button [ref=f5e4123] [cursor=pointer]: Admin
+  - dialog [ref=f5e4021]:
+    - generic [ref=f5e4022]:
+      - heading "Publish offer" [level=2] [ref=f5e4023]
+      - paragraph [ref=f5e4024]: Review the approved restaurant, dining window and terms before publishing. Prefill never publishes automatically.
+      - generic [ref=f5e4025]:
+        - generic [ref=f5e4026]:
+          - generic [ref=f5e4027]: Restaurant
+          - combobox "Restaurant" [ref=f5e4028] [cursor=pointer]:
+            - generic: Choose an approved restaurant
+          - combobox [aria-hidden] [ref=f5e4029]
+        - generic [ref=f5e4030]:
+          - generic [ref=f5e4031]: Discount percent (1-80)
+          - spinbutton "Discount percent (1-80)" [ref=f5e4032]: "30"
+        - generic [ref=f5e4033]:
+          - generic [ref=f5e4034]: Maximum claims
+          - spinbutton "Maximum claims" [ref=f5e4035]: "10"
+        - group "Starts (device-local time)" [ref=f5e4036]:
+          - generic [ref=f5e4038]:
+            - generic [ref=f5e4039]:
+              - generic [ref=f5e4040]: Date
+              - textbox "Date" [ref=f5e4041]: 2026-09-14
+            - generic [ref=f5e4042]:
+              - generic [ref=f5e4043]: Hour
+              - combobox "Hour" [ref=f5e4044]:
+                - option "00"
+                - option "01"
+                - option "02"
+                - option "03"
+                - option "04"
+                - option "05"
+                - option "06"
+                - option "07"
+                - option "08"
+                - option "09"
+                - option "10"
+                - option "11"
+                - option "12"
+                - option "13"
+                - option "14"
+                - option "15"
+                - option "16"
+                - option "17"
+                - option "18"
+                - option "19" [selected]
+                - option "20"
+                - option "21"
+                - option "22"
+                - option "23"
+            - generic [ref=f5e4045]:
+              - generic [ref=f5e4046]: Minute
+              - combobox "Minute" [ref=f5e4047]:
+                - option "00"
+                - option "01"
+                - option "02"
+                - option "03"
+                - option "04"
+                - option "05"
+                - option "06"
+                - option "07"
+                - option "08"
+                - option "09"
+                - option "10"
+                - option "11"
+                - option "12"
+                - option "13"
+                - option "14"
+                - option "15"
+                - option "16"
+                - option "17"
+                - option "18"
+                - option "19"
+                - option "20"
+                - option "21"
+                - option "22"
+                - option "23"
+                - option "24"
+                - option "25"
+                - option "26"
+                - option "27"
+                - option "28"
+                - option "29"
+                - option "30" [selected]
+                - option "31"
+                - option "32"
+                - option "33"
+                - option "34"
+                - option "35"
+                - option "36"
+                - option "37"
+                - option "38"
+                - option "39"
+                - option "40"
+                - option "41"
+                - option "42"
+                - option "43"
+                - option "44"
+                - option "45"
+                - option "46"
+                - option "47"
+                - option "48"
+                - option "49"
+                - option "50"
+                - option "51"
+                - option "52"
+                - option "53"
+                - option "54"
+                - option "55"
+                - option "56"
+                - option "57"
+                - option "58"
+                - option "59"
+        - group "Ends (device-local time)" [ref=f5e4048]:
+          - generic [ref=f5e4050]:
+            - generic [ref=f5e4051]:
+              - generic [ref=f5e4052]: Date
+              - textbox "Date" [ref=f5e4053]
+            - generic [ref=f5e4054]:
+              - generic [ref=f5e4055]: Hour
+              - combobox "Hour" [disabled] [ref=f5e4056]:
+                - option "00"
+                - option "01"
+                - option "02"
+                - option "03"
+                - option "04"
+                - option "05"
+                - option "06"
+                - option "07"
+                - option "08"
+                - option "09"
+                - option "10"
+                - option "11"
+                - option "12"
+                - option "13"
+                - option "14"
+                - option "15"
+                - option "16"
+                - option "17"
+                - option "18"
+                - option "19"
+                - option "20"
+                - option "21" [selected]
+                - option "22"
+                - option "23"
+            - generic [ref=f5e4057]:
+              - generic [ref=f5e4058]: Minute
+              - combobox "Minute" [disabled] [ref=f5e4059]:
+                - option "00" [selected]
+                - option "01"
+                - option "02"
+                - option "03"
+                - option "04"
+                - option "05"
+                - option "06"
+                - option "07"
+                - option "08"
+                - option "09"
+                - option "10"
+                - option "11"
+                - option "12"
+                - option "13"
+                - option "14"
+                - option "15"
+                - option "16"
+                - option "17"
+                - option "18"
+                - option "19"
+                - option "20"
+                - option "21"
+                - option "22"
+                - option "23"
+                - option "24"
+                - option "25"
+                - option "26"
+                - option "27"
+                - option "28"
+                - option "29"
+                - option "30"
+                - option "31"
+                - option "32"
+                - option "33"
+                - option "34"
+                - option "35"
+                - option "36"
+                - option "37"
+                - option "38"
+                - option "39"
+                - option "40"
+                - option "41"
+                - option "42"
+                - option "43"
+                - option "44"
+                - option "45"
+                - option "46"
+                - option "47"
+                - option "48"
+                - option "49"
+                - option "50"
+                - option "51"
+                - option "52"
+                - option "53"
+                - option "54"
+                - option "55"
+                - option "56"
+                - option "57"
+                - option "58"
+                - option "59"
+          - text: Choose a date first to enable the hour and minute selectors.
+        - generic [ref=f5e4060]:
+          - generic [ref=f5e4061]: Offer image Optional · JPEG, PNG or WebP · max 500 KB
+          - button "Offer image Optional · JPEG, PNG or WebP · max 500 KB" [ref=f5e4062]
+        - generic [ref=f5e4063]:
+          - generic [ref=f5e4064]: Offer terms
+          - textbox "Offer terms" [ref=f5e4065]: Food only. One claim per diner. Show code before ordering. This prototype maps one claim to one diner; it is not a reservation or party-size system.
+        - paragraph [ref=f5e4066]: We convert your device-local times to UTC. Diners see them in Melbourne time. One claim maps to one diner in this prototype; it is not a reservation or party-size system.
+        - generic [ref=f5e4067]:
+          - button "Keep planning" [active] [ref=f5e4068] [cursor=pointer]
+          - button "Publish offer" [ref=f5e4069] [cursor=pointer]

@@ -1,0 +1,585 @@
+- generic:
+  - region "Notifications alt+T"
+  - banner [aria-hidden]:
+    - link:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic: .
+    - navigation:
+      - button: Discover
+      - button: My offers
+      - button: Rewards
+    - generic:
+      - generic:
+        - button: Sign up
+        - button: Log in
+  - main [aria-hidden]:
+    - generic:
+      - generic: Melbourne, Australia
+      - generic:
+        - button
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - paragraph: MELBOURNE AFTER HOURS
+            - heading [level=1]: Good food. Better after hours.
+            - paragraph: Find Melbourne dining offers outside the rush.
+          - generic:
+            - generic: Melbourne time
+            - button: What do these filters mean?
+        - generic:
+          - textbox:
+            - /placeholder: A cuisine, a neighbourhood, a craving...
+          - generic: Melbourne
+        - generic:
+          - generic:
+            - generic: Cuisine
+            - generic:
+              - tablist:
+                - tab: All food
+                - tab [selected]: Italian
+                - tab: Indian
+                - tab: Asian
+          - generic:
+            - generic: Timing
+            - generic:
+              - tablist:
+                - tab: All windows
+                - tab [selected]: Available now
+                - tab: Later today
+      - region:
+        - generic:
+          - generic:
+            - generic: 1 of 5
+            - generic [ref=f2e127]:
+              - button [ref=f2e1100] [cursor=pointer]
+              - button [ref=f2e1101] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic:
+                - generic: Claim now
+                - heading [level=2]: Little Naples
+                - paragraph:
+                  - strong: 40% off food
+                  - text: "- Carlton"
+                - generic: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+              - button: View details
+        - generic:
+          - button [pressed]:
+            - generic:
+              - text: Little Naples
+              - generic: 1. 40% off
+          - button:
+            - generic:
+              - text: Readiness 1789228215404-181486
+              - generic: 2. 20% off
+          - button:
+            - generic:
+              - text: Readiness 1789228314993-114544
+              - generic: 3. 20% off
+          - button:
+            - generic:
+              - text: Readiness 1789228414488-150950
+              - generic: 4. 20% off
+          - button:
+            - generic:
+              - text: Readiness 1789228447474-774318
+              - generic: 5. 20% off
+    - generic:
+      - generic:
+        - heading [level=2]: Melbourne dining windows
+        - paragraph: Real offer windows, real remaining claim counts, and state cues driven by live data.
+      - generic: 22 matching offers
+    - generic:
+      - article:
+        - button:
+          - generic:
+            - text: 40%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Little Naples
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Wood-fired pizza, slow afternoons and a little taste of Naples.
+          - generic:
+            - generic:
+              - generic:
+                - text: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: 28 claims left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228214896-978803
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228215404-181486
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228314490-40057
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228314993-114544
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228399215-335448
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228413879-487862
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228414488-150950
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228447474-774318
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789298669156-280784
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Race 1789298672488-821880
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Race 1789298672488-821880
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Bill 1789298673499-852965
+              - paragraph: Carlton Italian
+            - generic: Claim now
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: 1 claim left
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228214896-978803
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228314490-40057
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228399215-335448
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 20%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228399745-526397
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228413879-487862
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228446601-634525
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 10%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789228446601-634525
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Readiness 1789298669156-280784
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+      - article:
+        - button:
+          - generic:
+            - text: 50%
+            - generic: off food
+          - generic: Italian
+        - generic:
+          - generic:
+            - generic:
+              - heading [level=3]: Race 1789298672488-821880
+              - paragraph: Carlton Italian
+            - generic: Sold out
+          - paragraph: Integration-test restaurant created for readiness verification.
+          - generic:
+            - generic:
+              - generic:
+                - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+                - generic: Melbourne time
+          - generic:
+            - generic: All available claims have been taken
+            - button: View details
+    - generic:
+      - generic:
+        - heading [level=3]: Your appetite has its rewards.
+        - paragraph: Earn 1 point per $1 spent. Turn 500 points into $10 dining credit.
+      - button: Explore rewards
+    - paragraph: Hackathon prototype · Sample restaurants · Simulated verification and payments
+    - generic:
+      - link:
+        - /url: /
+        - text: offpeak.
+      - generic: Good food is better shared.
+      - generic:
+        - button: Restaurant partners
+        - button: Admin
+  - dialog [ref=f2e1103]:
+    - heading "Create your diner account" [level=2] [ref=f2e1104]
+    - paragraph [ref=f2e1105]: Sign up with your phone number to start claiming dining offers.
+    - generic [ref=f2e1106]:
+      - generic [ref=f2e1107]:
+        - generic [ref=f2e1108]: Your name
+        - textbox "Your name" [active] [ref=f2e1109]:
+          - /placeholder: Vikas
+      - generic [ref=f2e1110]:
+        - generic [ref=f2e1111]: Phone number
+        - textbox "Phone number" [ref=f2e1112]:
+          - /placeholder: +61 400 000 001
+      - paragraph [ref=f2e1113]: "Demo verification: your code is shown here; no SMS is sent."
+      - button "Get sign-up code" [ref=f2e1114] [cursor=pointer]
+    - button "Close" [ref=f2e1115] [cursor=pointer]

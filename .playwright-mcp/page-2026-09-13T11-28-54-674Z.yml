@@ -1,0 +1,34 @@
+- generic [ref=f2e1]:
+  - region "Notifications alt+T"
+  - banner [ref=f2e2]:
+    - link "offpeak ." [ref=f2e1258] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f2e8]: .
+    - navigation [ref=f2e9]:
+      - button "Discover" [ref=f2e1259] [cursor=pointer]
+      - button "My offers" [active] [ref=f2e1260] [cursor=pointer]
+      - button "Rewards" [ref=f2e1261] [cursor=pointer]
+    - generic [ref=f2e22]:
+      - generic [ref=f2e1136]: B
+      - generic [ref=f2e1137]: Browser Test
+      - button "Sign out" [ref=f2e1262] [cursor=pointer]
+  - main [ref=f2e29]:
+    - generic [ref=f2e30]:
+      - generic [ref=f2e31]: Melbourne, Australia
+      - button "Refresh data" [ref=f2e1263] [cursor=pointer]
+    - generic [ref=f2e1379]:
+      - paragraph [ref=f2e1380]: YOUR NEXT MEAL
+      - heading "My offers" [level=1] [ref=f2e1381]
+      - paragraph [ref=f2e1382]: Show your claim code before ordering. Review and pay your bill here.
+    - generic [ref=f2e1383]:
+      - heading "Nothing here just yet" [level=3] [ref=f2e1386]
+      - paragraph [ref=f2e1387]: Your claimed offers will appear here.
+      - button "Discover offers" [ref=f2e1388] [cursor=pointer]
+    - generic [ref=f2e102]:
+      - link "offpeak." [ref=f2e1376] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e104]: Good food is better shared.
+      - generic [ref=f2e105]:
+        - button "Restaurant partners" [ref=f2e1377] [cursor=pointer]
+        - button "Admin" [ref=f2e1378] [cursor=pointer]

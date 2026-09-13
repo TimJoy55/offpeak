@@ -29,6 +29,10 @@ type DiscoveryShowcaseProps = {
 
 const TRANSITION_MS = 300;
 
+function imageSource(image: string, images: Record<string, string>) {
+  return image.startsWith("data:image/") ? image : (images[image] ?? images.pizza);
+}
+
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
 
@@ -263,7 +267,7 @@ export function DiscoveryShowcase({
                 className={selected ? "showcase-thumb active" : "showcase-thumb"}
                 onClick={() => onSelectOffer(offer.offer_id)}
               >
-                <img src={images[offer.image]} alt="" aria-hidden="true" />
+                <img src={imageSource(offer.image, images)} alt="" aria-hidden="true" />
                 <span>
                   {offer.name}
                   <small>
@@ -290,7 +294,7 @@ function ShowcaseImage({
 }) {
   return (
     <div className={`showcase-image-layer ${state}`} aria-hidden="true">
-      <img src={images[offer.image]} alt="" />
+      <img src={imageSource(offer.image, images)} alt="" />
     </div>
   );
 }

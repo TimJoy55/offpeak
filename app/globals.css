@@ -1603,9 +1603,84 @@ footer div {
   resize: vertical;
 }
 
+.date-time-field {
+  margin: 14px 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.date-time-field legend {
+  margin-bottom: 8px;
+}
+
+.date-time-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.date-time-fields label {
+  display: grid;
+  gap: 6px;
+}
+
+.date-time-fields span {
+  color: #90a59a;
+  font-size: 0.74rem;
+}
+
+.date-time-fields input,
+.date-time-fields select {
+  min-width: 0;
+  border: 1px solid rgba(233, 222, 204, 0.16);
+  border-radius: 12px;
+  background: rgba(8, 16, 13, 0.84);
+  color: var(--foreground);
+  padding: 10px;
+}
+
+.date-time-fields input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Chromium otherwise renders the native calendar glyph nearly black on this dark surface. */
+.date-time-fields input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(83%) sepia(26%) saturate(702%) hue-rotate(351deg) brightness(98%) contrast(88%);
+  opacity: 1;
+}
+
+.date-time-fields input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: brightness(0) invert(1);
+}
+
+.date-time-fields select:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .field input::placeholder,
 .field textarea::placeholder {
   color: #6f8378;
+}
+
+.offer-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid rgba(233, 222, 204, 0.16);
+  border-radius: 16px;
+  background: rgba(8, 16, 13, 0.58);
+}
+
+.offer-image-preview img {
+  width: 92px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
 }
 
 .field-note {

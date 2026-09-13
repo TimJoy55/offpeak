@@ -1,0 +1,949 @@
+- generic [active] [ref=f5e1]:
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=f5e5678]:
+        - button "Close toast" [ref=f5e5679] [cursor=pointer]
+        - generic [ref=f5e5686]: Saved successfully
+  - banner [aria-hidden] [ref=f5e2]:
+    - link [ref=f5e5688] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f5e8]: .
+    - navigation [ref=f5e9]:
+      - button [ref=f5e5689] [cursor=pointer]: Discover
+      - button [ref=f5e5690] [cursor=pointer]: Admin dashboard
+    - generic [ref=f5e22]:
+      - generic [ref=f5e5694]: P
+      - generic [ref=f5e5695]: Platform administrator
+      - button [ref=f5e5696] [cursor=pointer]
+  - main [aria-hidden] [ref=f5e29]:
+    - generic [ref=f5e30]:
+      - generic [ref=f5e31]: Melbourne, Australia
+      - generic [ref=f5e35]:
+        - button [ref=f5e5700] [cursor=pointer]: Admin dashboard
+        - button [ref=f5e5704] [cursor=pointer]
+    - generic [ref=f5e5705]:
+      - paragraph [ref=f5e5706]: PLATFORM ADMINISTRATION
+      - heading [level=1] [ref=f5e5707]: A view of the whole table.
+      - paragraph [ref=f5e5708]: Review restaurant partners and oversee platform activity.
+    - generic [ref=f5e5709]:
+      - generic [ref=f5e5710]:
+        - generic [ref=f5e5711]: "30"
+        - paragraph [ref=f5e5712]: Approved restaurants
+      - generic [ref=f5e5713]:
+        - generic [ref=f5e5714]: $8,220.00
+        - paragraph [ref=f5e5715]: Diner payments
+      - generic [ref=f5e5716]:
+        - generic [ref=f5e5717]: $834.00
+        - paragraph [ref=f5e5718]: Gross commission
+      - generic [ref=f5e5719]:
+        - generic [ref=f5e5720]: $120.00
+        - paragraph [ref=f5e5721]: Platform credit funded
+    - heading [level=2] [ref=f5e5722]: Restaurant applications & partners
+    - generic [ref=f5e5723]:
+      - article [ref=f5e5724]:
+        - generic [ref=f5e5725]:
+          - heading [level=3] [ref=f5e5726]: Little Naples
+          - generic [ref=f5e5727]: approved
+        - paragraph [ref=f5e5728]: Italian · Carlton
+        - paragraph [ref=f5e5729]: 18 Lygon Street, Carlton
+        - paragraph [ref=f5e5730]: Wood-fired pizza, slow afternoons and a little taste of Naples.
+        - generic [ref=f5e5731]:
+          - button [ref=f5e5732] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5733] [cursor=pointer]: Edit
+      - article [ref=f5e5734]:
+        - generic [ref=f5e5735]:
+          - heading [level=3] [ref=f5e5736]: Saffron Social
+          - generic [ref=f5e5737]: approved
+        - paragraph [ref=f5e5738]: Indian · Fitzroy
+        - paragraph [ref=f5e5739]: 92 Brunswick Street, Fitzroy
+        - paragraph [ref=f5e5740]: Comforting curries, fragrant spices and a table worth sharing.
+        - generic [ref=f5e5741]:
+          - button [ref=f5e5742] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5743] [cursor=pointer]: Edit
+      - article [ref=f5e5744]:
+        - generic [ref=f5e5745]:
+          - heading [level=3] [ref=f5e5746]: The Dumpling Room
+          - generic [ref=f5e5747]: approved
+        - paragraph [ref=f5e5748]: Asian · Melbourne CBD
+        - paragraph [ref=f5e5749]: 41 Little Bourke Street, Melbourne
+        - paragraph [ref=f5e5750]: Hand-folded dumplings and generous bowls, right in the city.
+        - generic [ref=f5e5751]:
+          - button [ref=f5e5752] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5753] [cursor=pointer]: Edit
+      - article [ref=f5e5754]:
+        - generic [ref=f5e5755]:
+          - heading [level=3] [ref=f5e5756]: vikas.rest
+          - generic [ref=f5e5757]: approved
+        - paragraph [ref=f5e5758]: indian · clayton
+        - paragraph [ref=f5e5759]: monash
+        - paragraph [ref=f5e5760]: test resto
+        - generic [ref=f5e5761]:
+          - button [ref=f5e5762] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5763] [cursor=pointer]: Edit
+      - article [ref=f5e5764]:
+        - generic [ref=f5e5765]:
+          - heading [level=3] [ref=f5e5766]: Readiness 1789228214896-978803
+          - generic [ref=f5e5767]: approved
+        - paragraph [ref=f5e5768]: Italian · Carlton
+        - paragraph [ref=f5e5769]: 803 Lygon Street, Carlton
+        - paragraph [ref=f5e5770]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5771]:
+          - button [ref=f5e5772] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5773] [cursor=pointer]: Edit
+      - article [ref=f5e5774]:
+        - generic [ref=f5e5775]:
+          - heading [level=3] [ref=f5e5776]: Readiness 1789228215404-181486
+          - generic [ref=f5e5777]: approved
+        - paragraph [ref=f5e5778]: Italian · Carlton
+        - paragraph [ref=f5e5779]: 486 Lygon Street, Carlton
+        - paragraph [ref=f5e5780]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5781]:
+          - button [ref=f5e5782] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5783] [cursor=pointer]: Edit
+      - article [ref=f5e5784]:
+        - generic [ref=f5e5785]:
+          - heading [level=3] [ref=f5e5786]: Readiness 1789228314490-40057
+          - generic [ref=f5e5787]: approved
+        - paragraph [ref=f5e5788]: Italian · Carlton
+        - paragraph [ref=f5e5789]: 057 Lygon Street, Carlton
+        - paragraph [ref=f5e5790]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5791]:
+          - button [ref=f5e5792] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5793] [cursor=pointer]: Edit
+      - article [ref=f5e5794]:
+        - generic [ref=f5e5795]:
+          - heading [level=3] [ref=f5e5796]: Readiness 1789228314993-114544
+          - generic [ref=f5e5797]: approved
+        - paragraph [ref=f5e5798]: Italian · Carlton
+        - paragraph [ref=f5e5799]: 544 Lygon Street, Carlton
+        - paragraph [ref=f5e5800]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5801]:
+          - button [ref=f5e5802] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5803] [cursor=pointer]: Edit
+      - article [ref=f5e5804]:
+        - generic [ref=f5e5805]:
+          - heading [level=3] [ref=f5e5806]: Readiness 1789228399215-335448
+          - generic [ref=f5e5807]: approved
+        - paragraph [ref=f5e5808]: Italian · Carlton
+        - paragraph [ref=f5e5809]: 448 Lygon Street, Carlton
+        - paragraph [ref=f5e5810]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5811]:
+          - button [ref=f5e5812] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5813] [cursor=pointer]: Edit
+      - article [ref=f5e5814]:
+        - generic [ref=f5e5815]:
+          - heading [level=3] [ref=f5e5816]: Readiness 1789228399745-526397
+          - generic [ref=f5e5817]: approved
+        - paragraph [ref=f5e5818]: Italian · Carlton
+        - paragraph [ref=f5e5819]: 397 Lygon Street, Carlton
+        - paragraph [ref=f5e5820]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5821]:
+          - button [ref=f5e5822] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5823] [cursor=pointer]: Edit
+      - article [ref=f5e5824]:
+        - generic [ref=f5e5825]:
+          - heading [level=3] [ref=f5e5826]: Readiness 1789228413879-487862
+          - generic [ref=f5e5827]: approved
+        - paragraph [ref=f5e5828]: Italian · Carlton
+        - paragraph [ref=f5e5829]: 862 Lygon Street, Carlton
+        - paragraph [ref=f5e5830]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5831]:
+          - button [ref=f5e5832] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5833] [cursor=pointer]: Edit
+      - article [ref=f5e5834]:
+        - generic [ref=f5e5835]:
+          - heading [level=3] [ref=f5e5836]: Readiness 1789228414488-150950
+          - generic [ref=f5e5837]: approved
+        - paragraph [ref=f5e5838]: Italian · Carlton
+        - paragraph [ref=f5e5839]: 950 Lygon Street, Carlton
+        - paragraph [ref=f5e5840]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5841]:
+          - button [ref=f5e5842] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5843] [cursor=pointer]: Edit
+      - article [ref=f5e5844]:
+        - generic [ref=f5e5845]:
+          - heading [level=3] [ref=f5e5846]: Readiness 1789228446601-634525
+          - generic [ref=f5e5847]: approved
+        - paragraph [ref=f5e5848]: Italian · Carlton
+        - paragraph [ref=f5e5849]: 525 Lygon Street, Carlton
+        - paragraph [ref=f5e5850]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5851]:
+          - button [ref=f5e5852] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5853] [cursor=pointer]: Edit
+      - article [ref=f5e5854]:
+        - generic [ref=f5e5855]:
+          - heading [level=3] [ref=f5e5856]: Readiness 1789228447474-774318
+          - generic [ref=f5e5857]: approved
+        - paragraph [ref=f5e5858]: Italian · Carlton
+        - paragraph [ref=f5e5859]: 318 Lygon Street, Carlton
+        - paragraph [ref=f5e5860]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5861]:
+          - button [ref=f5e5862] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5863] [cursor=pointer]: Edit
+      - article [ref=f5e5864]:
+        - generic [ref=f5e5865]:
+          - heading [level=3] [ref=f5e5866]: Timezone 1789298668973-468976
+          - generic [ref=f5e5867]: approved
+        - paragraph [ref=f5e5868]: Italian · Carlton
+        - paragraph [ref=f5e5869]: 726 Lygon Street, Carlton
+        - paragraph [ref=f5e5870]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5871]:
+          - button [ref=f5e5872] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5873] [cursor=pointer]: Edit
+      - article [ref=f5e5874]:
+        - generic [ref=f5e5875]:
+          - heading [level=3] [ref=f5e5876]: Readiness 1789298669156-280784
+          - generic [ref=f5e5877]: approved
+        - paragraph [ref=f5e5878]: Italian · Carlton
+        - paragraph [ref=f5e5879]: 784 Lygon Street, Carlton
+        - paragraph [ref=f5e5880]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5881]:
+          - button [ref=f5e5882] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5883] [cursor=pointer]: Edit
+      - article [ref=f5e5884]:
+        - generic [ref=f5e5885]:
+          - heading [level=3] [ref=f5e5886]: Pending 1789298669238-594933
+          - generic [ref=f5e5887]: approved
+        - paragraph [ref=f5e5888]: Italian · Carlton
+        - paragraph [ref=f5e5889]: 537 Lygon Street, Carlton
+        - paragraph [ref=f5e5890]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5891]:
+          - button [ref=f5e5892] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5893] [cursor=pointer]: Edit
+      - article [ref=f5e5894]:
+        - generic [ref=f5e5895]:
+          - heading [level=3] [ref=f5e5896]: Scope A 1789298669809-702235 Admin Reviewed
+          - generic [ref=f5e5897]: approved
+        - paragraph [ref=f5e5898]: Modern Italian · Carlton North
+        - paragraph [ref=f5e5899]: 205 Lygon Street, Carlton North
+        - paragraph [ref=f5e5900]: Admin-reviewed details
+        - generic [ref=f5e5901]:
+          - button [ref=f5e5902] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5903] [cursor=pointer]: Edit
+      - article [ref=f5e5904]:
+        - generic [ref=f5e5905]:
+          - heading [level=3] [ref=f5e5906]: Scope B 1789298669890-520262
+          - generic [ref=f5e5907]: rejected
+        - paragraph [ref=f5e5908]: Italian · Carlton
+        - paragraph [ref=f5e5909]: 931 Lygon Street, Carlton
+        - paragraph [ref=f5e5910]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5911]:
+          - button [ref=f5e5912] [cursor=pointer]: Approve
+          - button [ref=f5e5913] [cursor=pointer]: Edit
+      - article [ref=f5e5914]:
+        - generic [ref=f5e5915]:
+          - heading [level=3] [ref=f5e5916]: Race 1789298672488-821880
+          - generic [ref=f5e5917]: approved
+        - paragraph [ref=f5e5918]: Italian · Carlton
+        - paragraph [ref=f5e5919]: 765 Lygon Street, Carlton
+        - paragraph [ref=f5e5920]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5921]:
+          - button [ref=f5e5922] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5923] [cursor=pointer]: Edit
+      - article [ref=f5e5924]:
+        - generic [ref=f5e5925]:
+          - heading [level=3] [ref=f5e5926]: Bill 1789298673499-852965
+          - generic [ref=f5e5927]: approved
+        - paragraph [ref=f5e5928]: Italian · Carlton
+        - paragraph [ref=f5e5929]: 720 Lygon Street, Carlton
+        - paragraph [ref=f5e5930]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5931]:
+          - button [ref=f5e5932] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5933] [cursor=pointer]: Edit
+      - article [ref=f5e5934]:
+        - generic [ref=f5e5935]:
+          - heading [level=3] [ref=f5e5936]: Timezone 1789299816813-219161
+          - generic [ref=f5e5937]: approved
+        - paragraph [ref=f5e5938]: Italian · Carlton
+        - paragraph [ref=f5e5939]: 709 Lygon Street, Carlton
+        - paragraph [ref=f5e5940]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5941]:
+          - button [ref=f5e5942] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5943] [cursor=pointer]: Edit
+      - article [ref=f5e5944]:
+        - generic [ref=f5e5945]:
+          - heading [level=3] [ref=f5e5946]: Readiness 1789299817056-73698
+          - generic [ref=f5e5947]: approved
+        - paragraph [ref=f5e5948]: Italian · Carlton
+        - paragraph [ref=f5e5949]: 698 Lygon Street, Carlton
+        - paragraph [ref=f5e5950]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5951]:
+          - button [ref=f5e5952] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5953] [cursor=pointer]: Edit
+      - article [ref=f5e5954]:
+        - generic [ref=f5e5955]:
+          - heading [level=3] [ref=f5e5956]: Pending 1789299817154-567561
+          - generic [ref=f5e5957]: pending
+        - paragraph [ref=f5e5958]: Italian · Carlton
+        - paragraph [ref=f5e5959]: 167 Lygon Street, Carlton
+        - paragraph [ref=f5e5960]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5961]:
+          - button [ref=f5e5962] [cursor=pointer]: Approve
+          - button [ref=f5e5963] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5964] [cursor=pointer]: Edit
+      - article [ref=f5e5965]:
+        - generic [ref=f5e5966]:
+          - heading [level=3] [ref=f5e5967]: Scope A 1789299817834-687649 Admin Reviewed
+          - generic [ref=f5e5968]: approved
+        - paragraph [ref=f5e5969]: Modern Italian · Carlton North
+        - paragraph [ref=f5e5970]: 205 Lygon Street, Carlton North
+        - paragraph [ref=f5e5971]: Admin-reviewed details
+        - generic [ref=f5e5972]:
+          - button [ref=f5e5973] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5974] [cursor=pointer]: Edit
+      - article [ref=f5e5975]:
+        - generic [ref=f5e5976]:
+          - heading [level=3] [ref=f5e5977]: Scope B 1789299817956-823040
+          - generic [ref=f5e5978]: rejected
+        - paragraph [ref=f5e5979]: Italian · Carlton
+        - paragraph [ref=f5e5980]: 763 Lygon Street, Carlton
+        - paragraph [ref=f5e5981]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5982]:
+          - button [ref=f5e5983] [cursor=pointer]: Approve
+          - button [ref=f5e5984] [cursor=pointer]: Edit
+      - article [ref=f5e5985]:
+        - generic [ref=f5e5986]:
+          - heading [level=3] [ref=f5e5987]: Race 1789299820698-656206
+          - generic [ref=f5e5988]: approved
+        - paragraph [ref=f5e5989]: Italian · Carlton
+        - paragraph [ref=f5e5990]: 318 Lygon Street, Carlton
+        - paragraph [ref=f5e5991]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e5992]:
+          - button [ref=f5e5993] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e5994] [cursor=pointer]: Edit
+      - article [ref=f5e5995]:
+        - generic [ref=f5e5996]:
+          - heading [level=3] [ref=f5e5997]: Bill 1789299821900-357082
+          - generic [ref=f5e5998]: approved
+        - paragraph [ref=f5e5999]: Italian · Carlton
+        - paragraph [ref=f5e6000]: 297 Lygon Street, Carlton
+        - paragraph [ref=f5e6001]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6002]:
+          - button [ref=f5e6003] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6004] [cursor=pointer]: Edit
+      - article [ref=f5e6005]:
+        - generic [ref=f5e6006]:
+          - heading [level=3] [ref=f5e6007]: Timezone 1789300298658-870335
+          - generic [ref=f5e6008]: approved
+        - paragraph [ref=f5e6009]: Italian · Carlton
+        - paragraph [ref=f5e6010]: 755 Lygon Street, Carlton
+        - paragraph [ref=f5e6011]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6012]:
+          - button [ref=f5e6013] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6014] [cursor=pointer]: Edit
+      - article [ref=f5e6015]:
+        - generic [ref=f5e6016]:
+          - heading [level=3] [ref=f5e6017]: Readiness 1789300298824-17355
+          - generic [ref=f5e6018]: approved
+        - paragraph [ref=f5e6019]: Italian · Carlton
+        - paragraph [ref=f5e6020]: 355 Lygon Street, Carlton
+        - paragraph [ref=f5e6021]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6022]:
+          - button [ref=f5e6023] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6024] [cursor=pointer]: Edit
+      - article [ref=f5e6025]:
+        - generic [ref=f5e6026]:
+          - heading [level=3] [ref=f5e6027]: Pending 1789300298908-415996
+          - generic [ref=f5e6028]: pending
+        - paragraph [ref=f5e6029]: Italian · Carlton
+        - paragraph [ref=f5e6030]: 759 Lygon Street, Carlton
+        - paragraph [ref=f5e6031]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6032]:
+          - button [ref=f5e6033] [cursor=pointer]: Approve
+          - button [ref=f5e6034] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6035] [cursor=pointer]: Edit
+      - article [ref=f5e6036]:
+        - generic [ref=f5e6037]:
+          - heading [level=3] [ref=f5e6038]: Scope A 1789300299513-657919 Admin Reviewed
+          - generic [ref=f5e6039]: approved
+        - paragraph [ref=f5e6040]: Modern Italian · Carlton North
+        - paragraph [ref=f5e6041]: 205 Lygon Street, Carlton North
+        - paragraph [ref=f5e6042]: Admin-reviewed details
+        - generic [ref=f5e6043]:
+          - button [ref=f5e6044] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6045] [cursor=pointer]: Edit
+      - article [ref=f5e6046]:
+        - generic [ref=f5e6047]:
+          - heading [level=3] [ref=f5e6048]: Scope B 1789300299621-373171
+          - generic [ref=f5e6049]: rejected
+        - paragraph [ref=f5e6050]: Italian · Carlton
+        - paragraph [ref=f5e6051]: 224 Lygon Street, Carlton
+        - paragraph [ref=f5e6052]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6053]:
+          - button [ref=f5e6054] [cursor=pointer]: Approve
+          - button [ref=f5e6055] [cursor=pointer]: Edit
+      - article [ref=f5e6056]:
+        - generic [ref=f5e6057]:
+          - heading [level=3] [ref=f5e6058]: Race 1789300302273-470670
+          - generic [ref=f5e6059]: approved
+        - paragraph [ref=f5e6060]: Italian · Carlton
+        - paragraph [ref=f5e6061]: 223 Lygon Street, Carlton
+        - paragraph [ref=f5e6062]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6063]:
+          - button [ref=f5e6064] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6065] [cursor=pointer]: Edit
+      - article [ref=f5e6066]:
+        - generic [ref=f5e6067]:
+          - heading [level=3] [ref=f5e6068]: Bill 1789300303483-989503
+          - generic [ref=f5e6069]: approved
+        - paragraph [ref=f5e6070]: Italian · Carlton
+        - paragraph [ref=f5e6071]: 739 Lygon Street, Carlton
+        - paragraph [ref=f5e6072]: Integration-test restaurant created for readiness verification.
+        - generic [ref=f5e6073]:
+          - button [ref=f5e6074] [cursor=pointer]: Reject / suspend
+          - button [ref=f5e6075] [cursor=pointer]: Edit
+    - heading [level=2] [ref=f5e6076]: Platform transactions
+    - generic [ref=f5e6077]:
+      - article [ref=f5e6078]:
+        - generic [ref=f5e6079]:
+          - generic [ref=f5e6080]:
+            - strong [ref=f5e6081]: Race 1789300302273-470670
+            - paragraph [ref=f5e6082]: 13 Sept, 9:51 pm
+            - generic [ref=f5e6083]: Receipt 469832c7
+          - strong [ref=f5e6084]: Diner paid $80.00
+        - generic [ref=f5e6085]:
+          - generic [ref=f5e6086]:
+            - text: Diner payment
+            - strong [ref=f5e6087]: $80.00
+          - generic [ref=f5e6088]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6089]: $10.00
+          - generic [ref=f5e6090]:
+            - text: Platform commission
+            - strong [ref=f5e6091]: $9.00
+          - generic [ref=f5e6092]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6093]: $81.00
+      - article [ref=f5e6094]:
+        - generic [ref=f5e6095]:
+          - generic [ref=f5e6096]:
+            - strong [ref=f5e6097]: Race 1789300302273-470670
+            - paragraph [ref=f5e6098]: 13 Sept, 9:51 pm
+            - generic [ref=f5e6099]: Receipt 3adf1a87
+          - strong [ref=f5e6100]: Diner paid $500.00
+        - generic [ref=f5e6101]:
+          - generic [ref=f5e6102]:
+            - text: Diner payment
+            - strong [ref=f5e6103]: $500.00
+          - generic [ref=f5e6104]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6105]: $0.00
+          - generic [ref=f5e6106]:
+            - text: Platform commission
+            - strong [ref=f5e6107]: $50.00
+          - generic [ref=f5e6108]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6109]: $450.00
+      - article [ref=f5e6110]:
+        - generic [ref=f5e6111]:
+          - generic [ref=f5e6112]:
+            - strong [ref=f5e6113]: Readiness 1789300298824-17355
+            - paragraph [ref=f5e6114]: 13 Sept, 9:51 pm
+            - generic [ref=f5e6115]: Receipt fb0fc0fd
+          - strong [ref=f5e6116]: Diner paid $80.00
+        - generic [ref=f5e6117]:
+          - generic [ref=f5e6118]:
+            - text: Diner payment
+            - strong [ref=f5e6119]: $80.00
+          - generic [ref=f5e6120]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6121]: $10.00
+          - generic [ref=f5e6122]:
+            - text: Platform commission
+            - strong [ref=f5e6123]: $9.00
+          - generic [ref=f5e6124]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6125]: $81.00
+      - article [ref=f5e6126]:
+        - generic [ref=f5e6127]:
+          - generic [ref=f5e6128]:
+            - strong [ref=f5e6129]: Readiness 1789300298824-17355
+            - paragraph [ref=f5e6130]: 13 Sept, 9:51 pm
+            - generic [ref=f5e6131]: Receipt abb2f80b
+          - strong [ref=f5e6132]: Diner paid $500.00
+        - generic [ref=f5e6133]:
+          - generic [ref=f5e6134]:
+            - text: Diner payment
+            - strong [ref=f5e6135]: $500.00
+          - generic [ref=f5e6136]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6137]: $0.00
+          - generic [ref=f5e6138]:
+            - text: Platform commission
+            - strong [ref=f5e6139]: $50.00
+          - generic [ref=f5e6140]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6141]: $450.00
+      - article [ref=f5e6142]:
+        - generic [ref=f5e6143]:
+          - generic [ref=f5e6144]:
+            - strong [ref=f5e6145]: Race 1789299820698-656206
+            - paragraph [ref=f5e6146]: 13 Sept, 9:43 pm
+            - generic [ref=f5e6147]: Receipt 1f1f5268
+          - strong [ref=f5e6148]: Diner paid $80.00
+        - generic [ref=f5e6149]:
+          - generic [ref=f5e6150]:
+            - text: Diner payment
+            - strong [ref=f5e6151]: $80.00
+          - generic [ref=f5e6152]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6153]: $10.00
+          - generic [ref=f5e6154]:
+            - text: Platform commission
+            - strong [ref=f5e6155]: $9.00
+          - generic [ref=f5e6156]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6157]: $81.00
+      - article [ref=f5e6158]:
+        - generic [ref=f5e6159]:
+          - generic [ref=f5e6160]:
+            - strong [ref=f5e6161]: Race 1789299820698-656206
+            - paragraph [ref=f5e6162]: 13 Sept, 9:43 pm
+            - generic [ref=f5e6163]: Receipt 9149c5f9
+          - strong [ref=f5e6164]: Diner paid $500.00
+        - generic [ref=f5e6165]:
+          - generic [ref=f5e6166]:
+            - text: Diner payment
+            - strong [ref=f5e6167]: $500.00
+          - generic [ref=f5e6168]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6169]: $0.00
+          - generic [ref=f5e6170]:
+            - text: Platform commission
+            - strong [ref=f5e6171]: $50.00
+          - generic [ref=f5e6172]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6173]: $450.00
+      - article [ref=f5e6174]:
+        - generic [ref=f5e6175]:
+          - generic [ref=f5e6176]:
+            - strong [ref=f5e6177]: Readiness 1789299817056-73698
+            - paragraph [ref=f5e6178]: 13 Sept, 9:43 pm
+            - generic [ref=f5e6179]: Receipt b806cb42
+          - strong [ref=f5e6180]: Diner paid $80.00
+        - generic [ref=f5e6181]:
+          - generic [ref=f5e6182]:
+            - text: Diner payment
+            - strong [ref=f5e6183]: $80.00
+          - generic [ref=f5e6184]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6185]: $10.00
+          - generic [ref=f5e6186]:
+            - text: Platform commission
+            - strong [ref=f5e6187]: $9.00
+          - generic [ref=f5e6188]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6189]: $81.00
+      - article [ref=f5e6190]:
+        - generic [ref=f5e6191]:
+          - generic [ref=f5e6192]:
+            - strong [ref=f5e6193]: Readiness 1789299817056-73698
+            - paragraph [ref=f5e6194]: 13 Sept, 9:43 pm
+            - generic [ref=f5e6195]: Receipt a28461a2
+          - strong [ref=f5e6196]: Diner paid $500.00
+        - generic [ref=f5e6197]:
+          - generic [ref=f5e6198]:
+            - text: Diner payment
+            - strong [ref=f5e6199]: $500.00
+          - generic [ref=f5e6200]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6201]: $0.00
+          - generic [ref=f5e6202]:
+            - text: Platform commission
+            - strong [ref=f5e6203]: $50.00
+          - generic [ref=f5e6204]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6205]: $450.00
+      - article [ref=f5e6206]:
+        - generic [ref=f5e6207]:
+          - generic [ref=f5e6208]:
+            - strong [ref=f5e6209]: Race 1789298672488-821880
+            - paragraph [ref=f5e6210]: 13 Sept, 9:24 pm
+            - generic [ref=f5e6211]: Receipt 05049e4a
+          - strong [ref=f5e6212]: Diner paid $80.00
+        - generic [ref=f5e6213]:
+          - generic [ref=f5e6214]:
+            - text: Diner payment
+            - strong [ref=f5e6215]: $80.00
+          - generic [ref=f5e6216]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6217]: $10.00
+          - generic [ref=f5e6218]:
+            - text: Platform commission
+            - strong [ref=f5e6219]: $9.00
+          - generic [ref=f5e6220]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6221]: $81.00
+      - article [ref=f5e6222]:
+        - generic [ref=f5e6223]:
+          - generic [ref=f5e6224]:
+            - strong [ref=f5e6225]: Race 1789298672488-821880
+            - paragraph [ref=f5e6226]: 13 Sept, 9:24 pm
+            - generic [ref=f5e6227]: Receipt 01283171
+          - strong [ref=f5e6228]: Diner paid $500.00
+        - generic [ref=f5e6229]:
+          - generic [ref=f5e6230]:
+            - text: Diner payment
+            - strong [ref=f5e6231]: $500.00
+          - generic [ref=f5e6232]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6233]: $0.00
+          - generic [ref=f5e6234]:
+            - text: Platform commission
+            - strong [ref=f5e6235]: $50.00
+          - generic [ref=f5e6236]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6237]: $450.00
+      - article [ref=f5e6238]:
+        - generic [ref=f5e6239]:
+          - generic [ref=f5e6240]:
+            - strong [ref=f5e6241]: Readiness 1789298669156-280784
+            - paragraph [ref=f5e6242]: 13 Sept, 9:24 pm
+            - generic [ref=f5e6243]: Receipt 72504508
+          - strong [ref=f5e6244]: Diner paid $80.00
+        - generic [ref=f5e6245]:
+          - generic [ref=f5e6246]:
+            - text: Diner payment
+            - strong [ref=f5e6247]: $80.00
+          - generic [ref=f5e6248]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6249]: $10.00
+          - generic [ref=f5e6250]:
+            - text: Platform commission
+            - strong [ref=f5e6251]: $9.00
+          - generic [ref=f5e6252]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6253]: $81.00
+      - article [ref=f5e6254]:
+        - generic [ref=f5e6255]:
+          - generic [ref=f5e6256]:
+            - strong [ref=f5e6257]: Readiness 1789298669156-280784
+            - paragraph [ref=f5e6258]: 13 Sept, 9:24 pm
+            - generic [ref=f5e6259]: Receipt 121a02a6
+          - strong [ref=f5e6260]: Diner paid $500.00
+        - generic [ref=f5e6261]:
+          - generic [ref=f5e6262]:
+            - text: Diner payment
+            - strong [ref=f5e6263]: $500.00
+          - generic [ref=f5e6264]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6265]: $0.00
+          - generic [ref=f5e6266]:
+            - text: Platform commission
+            - strong [ref=f5e6267]: $50.00
+          - generic [ref=f5e6268]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6269]: $450.00
+      - article [ref=f5e6270]:
+        - generic [ref=f5e6271]:
+          - generic [ref=f5e6272]:
+            - strong [ref=f5e6273]: The Dumpling Room
+            - paragraph [ref=f5e6274]: 13 Sept, 2:47 am
+            - generic [ref=f5e6275]: Receipt 57361fb8
+          - strong [ref=f5e6276]: Diner paid $740.00
+        - generic [ref=f5e6277]:
+          - generic [ref=f5e6278]:
+            - text: Diner payment
+            - strong [ref=f5e6279]: $740.00
+          - generic [ref=f5e6280]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6281]: $10.00
+          - generic [ref=f5e6282]:
+            - text: Platform commission
+            - strong [ref=f5e6283]: $75.00
+          - generic [ref=f5e6284]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6285]: $675.00
+      - article [ref=f5e6286]:
+        - generic [ref=f5e6287]:
+          - generic [ref=f5e6288]:
+            - strong [ref=f5e6289]: Little Naples
+            - paragraph [ref=f5e6290]: 13 Sept, 2:37 am
+            - generic [ref=f5e6291]: Receipt f4b98f4a
+          - strong [ref=f5e6292]: Diner paid $60.00
+        - generic [ref=f5e6293]:
+          - generic [ref=f5e6294]:
+            - text: Diner payment
+            - strong [ref=f5e6295]: $60.00
+          - generic [ref=f5e6296]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6297]: $0.00
+          - generic [ref=f5e6298]:
+            - text: Platform commission
+            - strong [ref=f5e6299]: $6.00
+          - generic [ref=f5e6300]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6301]: $54.00
+      - article [ref=f5e6302]:
+        - generic [ref=f5e6303]:
+          - generic [ref=f5e6304]:
+            - strong [ref=f5e6305]: Saffron Social
+            - paragraph [ref=f5e6306]: 13 Sept, 2:31 am
+            - generic [ref=f5e6307]: Receipt 6328d0d2
+          - strong [ref=f5e6308]: Diner paid $480.00
+        - generic [ref=f5e6309]:
+          - generic [ref=f5e6310]:
+            - text: Diner payment
+            - strong [ref=f5e6311]: $480.00
+          - generic [ref=f5e6312]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6313]: $0.00
+          - generic [ref=f5e6314]:
+            - text: Platform commission
+            - strong [ref=f5e6315]: $48.00
+          - generic [ref=f5e6316]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6317]: $432.00
+      - article [ref=f5e6318]:
+        - generic [ref=f5e6319]:
+          - generic [ref=f5e6320]:
+            - strong [ref=f5e6321]: Readiness 1789228446601-634525
+            - paragraph [ref=f5e6322]: 13 Sept, 1:54 am
+            - generic [ref=f5e6323]: Receipt 6a5a558a
+          - strong [ref=f5e6324]: Diner paid $80.00
+        - generic [ref=f5e6325]:
+          - generic [ref=f5e6326]:
+            - text: Diner payment
+            - strong [ref=f5e6327]: $80.00
+          - generic [ref=f5e6328]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6329]: $10.00
+          - generic [ref=f5e6330]:
+            - text: Platform commission
+            - strong [ref=f5e6331]: $9.00
+          - generic [ref=f5e6332]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6333]: $81.00
+      - article [ref=f5e6334]:
+        - generic [ref=f5e6335]:
+          - generic [ref=f5e6336]:
+            - strong [ref=f5e6337]: Readiness 1789228446601-634525
+            - paragraph [ref=f5e6338]: 13 Sept, 1:54 am
+            - generic [ref=f5e6339]: Receipt 062c38a1
+          - strong [ref=f5e6340]: Diner paid $500.00
+        - generic [ref=f5e6341]:
+          - generic [ref=f5e6342]:
+            - text: Diner payment
+            - strong [ref=f5e6343]: $500.00
+          - generic [ref=f5e6344]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6345]: $0.00
+          - generic [ref=f5e6346]:
+            - text: Platform commission
+            - strong [ref=f5e6347]: $50.00
+          - generic [ref=f5e6348]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6349]: $450.00
+      - article [ref=f5e6350]:
+        - generic [ref=f5e6351]:
+          - generic [ref=f5e6352]:
+            - strong [ref=f5e6353]: Readiness 1789228413879-487862
+            - paragraph [ref=f5e6354]: 13 Sept, 1:53 am
+            - generic [ref=f5e6355]: Receipt a4730245
+          - strong [ref=f5e6356]: Diner paid $80.00
+        - generic [ref=f5e6357]:
+          - generic [ref=f5e6358]:
+            - text: Diner payment
+            - strong [ref=f5e6359]: $80.00
+          - generic [ref=f5e6360]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6361]: $10.00
+          - generic [ref=f5e6362]:
+            - text: Platform commission
+            - strong [ref=f5e6363]: $9.00
+          - generic [ref=f5e6364]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6365]: $81.00
+      - article [ref=f5e6366]:
+        - generic [ref=f5e6367]:
+          - generic [ref=f5e6368]:
+            - strong [ref=f5e6369]: Readiness 1789228413879-487862
+            - paragraph [ref=f5e6370]: 13 Sept, 1:53 am
+            - generic [ref=f5e6371]: Receipt 320f4b54
+          - strong [ref=f5e6372]: Diner paid $500.00
+        - generic [ref=f5e6373]:
+          - generic [ref=f5e6374]:
+            - text: Diner payment
+            - strong [ref=f5e6375]: $500.00
+          - generic [ref=f5e6376]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6377]: $0.00
+          - generic [ref=f5e6378]:
+            - text: Platform commission
+            - strong [ref=f5e6379]: $50.00
+          - generic [ref=f5e6380]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6381]: $450.00
+      - article [ref=f5e6382]:
+        - generic [ref=f5e6383]:
+          - generic [ref=f5e6384]:
+            - strong [ref=f5e6385]: Readiness 1789228399215-335448
+            - paragraph [ref=f5e6386]: 13 Sept, 1:53 am
+            - generic [ref=f5e6387]: Receipt f5bbf0dc
+          - strong [ref=f5e6388]: Diner paid $80.00
+        - generic [ref=f5e6389]:
+          - generic [ref=f5e6390]:
+            - text: Diner payment
+            - strong [ref=f5e6391]: $80.00
+          - generic [ref=f5e6392]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6393]: $10.00
+          - generic [ref=f5e6394]:
+            - text: Platform commission
+            - strong [ref=f5e6395]: $9.00
+          - generic [ref=f5e6396]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6397]: $81.00
+      - article [ref=f5e6398]:
+        - generic [ref=f5e6399]:
+          - generic [ref=f5e6400]:
+            - strong [ref=f5e6401]: Readiness 1789228399215-335448
+            - paragraph [ref=f5e6402]: 13 Sept, 1:53 am
+            - generic [ref=f5e6403]: Receipt 22d73251
+          - strong [ref=f5e6404]: Diner paid $500.00
+        - generic [ref=f5e6405]:
+          - generic [ref=f5e6406]:
+            - text: Diner payment
+            - strong [ref=f5e6407]: $500.00
+          - generic [ref=f5e6408]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6409]: $0.00
+          - generic [ref=f5e6410]:
+            - text: Platform commission
+            - strong [ref=f5e6411]: $50.00
+          - generic [ref=f5e6412]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6413]: $450.00
+      - article [ref=f5e6414]:
+        - generic [ref=f5e6415]:
+          - generic [ref=f5e6416]:
+            - strong [ref=f5e6417]: Readiness 1789228314490-40057
+            - paragraph [ref=f5e6418]: 13 Sept, 1:51 am
+            - generic [ref=f5e6419]: Receipt a8f2074b
+          - strong [ref=f5e6420]: Diner paid $80.00
+        - generic [ref=f5e6421]:
+          - generic [ref=f5e6422]:
+            - text: Diner payment
+            - strong [ref=f5e6423]: $80.00
+          - generic [ref=f5e6424]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6425]: $10.00
+          - generic [ref=f5e6426]:
+            - text: Platform commission
+            - strong [ref=f5e6427]: $9.00
+          - generic [ref=f5e6428]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6429]: $81.00
+      - article [ref=f5e6430]:
+        - generic [ref=f5e6431]:
+          - generic [ref=f5e6432]:
+            - strong [ref=f5e6433]: Readiness 1789228314490-40057
+            - paragraph [ref=f5e6434]: 13 Sept, 1:51 am
+            - generic [ref=f5e6435]: Receipt 39afd6f2
+          - strong [ref=f5e6436]: Diner paid $500.00
+        - generic [ref=f5e6437]:
+          - generic [ref=f5e6438]:
+            - text: Diner payment
+            - strong [ref=f5e6439]: $500.00
+          - generic [ref=f5e6440]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6441]: $0.00
+          - generic [ref=f5e6442]:
+            - text: Platform commission
+            - strong [ref=f5e6443]: $50.00
+          - generic [ref=f5e6444]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6445]: $450.00
+      - article [ref=f5e6446]:
+        - generic [ref=f5e6447]:
+          - generic [ref=f5e6448]:
+            - strong [ref=f5e6449]: Readiness 1789228214896-978803
+            - paragraph [ref=f5e6450]: 13 Sept, 1:50 am
+            - generic [ref=f5e6451]: Receipt c552f447
+          - strong [ref=f5e6452]: Diner paid $80.00
+        - generic [ref=f5e6453]:
+          - generic [ref=f5e6454]:
+            - text: Diner payment
+            - strong [ref=f5e6455]: $80.00
+          - generic [ref=f5e6456]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6457]: $10.00
+          - generic [ref=f5e6458]:
+            - text: Platform commission
+            - strong [ref=f5e6459]: $9.00
+          - generic [ref=f5e6460]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6461]: $81.00
+      - article [ref=f5e6462]:
+        - generic [ref=f5e6463]:
+          - generic [ref=f5e6464]:
+            - strong [ref=f5e6465]: Readiness 1789228214896-978803
+            - paragraph [ref=f5e6466]: 13 Sept, 1:50 am
+            - generic [ref=f5e6467]: Receipt 9deeaf97
+          - strong [ref=f5e6468]: Diner paid $500.00
+        - generic [ref=f5e6469]:
+          - generic [ref=f5e6470]:
+            - text: Diner payment
+            - strong [ref=f5e6471]: $500.00
+          - generic [ref=f5e6472]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6473]: $0.00
+          - generic [ref=f5e6474]:
+            - text: Platform commission
+            - strong [ref=f5e6475]: $50.00
+          - generic [ref=f5e6476]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6477]: $450.00
+      - article [ref=f5e6478]:
+        - generic [ref=f5e6479]:
+          - generic [ref=f5e6480]:
+            - strong [ref=f5e6481]: The Dumpling Room
+            - paragraph [ref=f5e6482]: 13 Sept, 12:04 am
+            - generic [ref=f5e6483]: Receipt 78a437c2
+          - strong [ref=f5e6484]: Diner paid $500.00
+        - generic [ref=f5e6485]:
+          - generic [ref=f5e6486]:
+            - text: Diner payment
+            - strong [ref=f5e6487]: $500.00
+          - generic [ref=f5e6488]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6489]: $0.00
+          - generic [ref=f5e6490]:
+            - text: Platform commission
+            - strong [ref=f5e6491]: $50.00
+          - generic [ref=f5e6492]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6493]: $450.00
+      - article [ref=f5e6494]:
+        - generic [ref=f5e6495]:
+          - generic [ref=f5e6496]:
+            - strong [ref=f5e6497]: Little Naples
+            - paragraph [ref=f5e6498]: 12 Sept, 10:23 pm
+            - generic [ref=f5e6499]: Receipt a238c089
+          - strong [ref=f5e6500]: Diner paid $60.00
+        - generic [ref=f5e6501]:
+          - generic [ref=f5e6502]:
+            - text: Diner payment
+            - strong [ref=f5e6503]: $60.00
+          - generic [ref=f5e6504]:
+            - text: Platform-funded credit
+            - strong [ref=f5e6505]: $0.00
+          - generic [ref=f5e6506]:
+            - text: Platform commission
+            - strong [ref=f5e6507]: $6.00
+          - generic [ref=f5e6508]:
+            - text: Restaurant net earnings
+            - strong [ref=f5e6509]: $54.00
+    - generic [ref=f5e102]:
+      - link [ref=f5e6510] [cursor=pointer]:
+        - /url: /
+        - text: offpeak.
+      - generic [ref=f5e104]: Good food is better shared.
+      - generic [ref=f5e105]:
+        - button [ref=f5e6511] [cursor=pointer]: Restaurant partners
+        - button [ref=f5e6512] [cursor=pointer]: Admin
+  - dialog [ref=f5e6513]:
+    - heading "Edit restaurant" [level=2] [ref=f5e6514]
+    - paragraph [ref=f5e5666]: Manage your Offpeak experience.
+    - button "Close" [ref=f5e5676] [cursor=pointer]

@@ -1,0 +1,43 @@
+- generic [active] [ref=f5e1]:
+  - region "Notifications alt+T"
+  - banner [aria-hidden] [ref=f5e2]:
+    - link [ref=f5e1997] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f5e8]: .
+    - navigation [ref=f5e9]:
+      - button [ref=f5e1998] [cursor=pointer]: Discover
+      - button [ref=f5e1999] [cursor=pointer]: My offers
+      - button [ref=f5e2000] [cursor=pointer]: Rewards
+    - generic [ref=f5e22]:
+      - generic [ref=f5e1548]: F
+      - generic [ref=f5e1549]: Flow Test
+      - button [ref=f5e2001] [cursor=pointer]
+  - main [aria-hidden] [ref=f5e29]:
+    - generic [ref=f5e30]:
+      - generic [ref=f5e31]: Melbourne, Australia
+      - button [ref=f5e2002] [cursor=pointer]
+    - generic [ref=f5e2003]:
+      - paragraph [ref=f5e2004]: YOUR NEXT MEAL
+      - heading [level=1] [ref=f5e2005]: My offers
+      - paragraph [ref=f5e2006]: Show your claim code before ordering. Review and pay your bill here.
+    - article [ref=f5e2008]:
+      - generic [ref=f5e2009]:
+        - heading [level=3] [ref=f5e2010]: Little Naples
+        - generic [ref=f5e2011]: Claimed
+      - paragraph [ref=f5e2012]: 40% off food
+      - generic [ref=f5e2013]: AF5C2E1D
+      - paragraph [ref=f5e2014]: Valid 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+      - paragraph [ref=f5e2015]: Food only. One claim per diner. Show your code before ordering. Demo window; real partners choose off-peak hours.
+    - generic [ref=f5e102]:
+      - link [ref=f5e2016] [cursor=pointer]:
+        - /url: /
+        - text: offpeak.
+      - generic [ref=f5e104]: Good food is better shared.
+      - generic [ref=f5e105]:
+        - button [ref=f5e2017] [cursor=pointer]: Restaurant partners
+        - button [ref=f5e2018] [cursor=pointer]: Admin
+  - dialog [ref=f5e2019]:
+    - heading "Edit restaurant" [level=2] [ref=f5e2020]
+    - paragraph [ref=f5e1972]: Manage your Offpeak experience.
+    - button "Close" [ref=f5e1987] [cursor=pointer]

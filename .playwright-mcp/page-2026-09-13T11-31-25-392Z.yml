@@ -1,0 +1,70 @@
+- generic [active] [ref=f3e1]:
+  - region "Notifications alt+T"
+  - banner [ref=f3e2]:
+    - link "offpeak ." [ref=f3e3] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f3e8]: .
+    - navigation [ref=f3e9]:
+      - button "Discover" [ref=f3e10] [cursor=pointer]
+      - button "My offers" [ref=f3e14] [cursor=pointer]
+      - button "Rewards" [ref=f3e17] [cursor=pointer]
+    - generic [ref=f3e23]:
+      - button "Sign up" [ref=f3e24] [cursor=pointer]
+      - button "Log in" [ref=f3e25] [cursor=pointer]
+  - main [ref=f3e29]:
+    - generic [ref=f3e30]:
+      - generic [ref=f3e31]: Melbourne, Australia
+      - button "Refresh data" [ref=f3e36] [cursor=pointer]
+    - generic [ref=f3e42]:
+      - generic [ref=f3e43]:
+        - generic [ref=f3e44]:
+          - generic [ref=f3e45]:
+            - paragraph [ref=f3e46]: MELBOURNE AFTER HOURS
+            - heading "Good food. Better after hours." [level=1] [ref=f3e47]
+            - paragraph [ref=f3e48]: Find Melbourne dining offers outside the rush.
+          - generic [ref=f3e49]:
+            - generic [ref=f3e50]: Melbourne time
+            - button "What do these filters mean?" [ref=f3e51] [cursor=pointer]
+        - generic [ref=f3e52]:
+          - textbox "Search restaurants" [ref=f3e56]:
+            - /placeholder: A cuisine, a neighbourhood, a craving...
+          - generic [ref=f3e57]: Melbourne
+        - generic [ref=f3e61]:
+          - generic [ref=f3e62]:
+            - generic [ref=f3e63]: Cuisine
+            - tablist [ref=f3e65]:
+              - tab "All food" [selected] [ref=f3e66] [cursor=pointer]
+              - tab "Italian" [ref=f3e67] [cursor=pointer]
+              - tab "Indian" [ref=f3e68] [cursor=pointer]
+              - tab "Asian" [ref=f3e69] [cursor=pointer]
+          - generic [ref=f3e70]:
+            - generic [ref=f3e71]: Timing
+            - tablist [ref=f3e73]:
+              - tab "All windows" [selected] [ref=f3e74] [cursor=pointer]
+              - tab "Available now" [ref=f3e75] [cursor=pointer]
+              - tab "Later today" [ref=f3e76] [cursor=pointer]
+      - generic [ref=f3e77]:
+        - paragraph [ref=f3e78]: Discover
+        - heading "No matching offers right now" [level=2] [ref=f3e79]
+        - paragraph [ref=f3e80]: Try another cuisine, adjust the timing filter, or check back a little later.
+        - button "Clear filters" [ref=f3e81] [cursor=pointer]
+    - generic [ref=f3e82]:
+      - generic [ref=f3e83]:
+        - heading "Melbourne dining windows" [level=2] [ref=f3e84]
+        - paragraph [ref=f3e85]: Real offer windows, real remaining claim counts, and state cues driven by live data.
+      - generic [ref=f3e86]: 0 matching offers
+    - generic [ref=f3e87]: Finding your next table...
+    - generic [ref=f3e88]:
+      - generic [ref=f3e94]:
+        - heading "Your appetite has its rewards." [level=3] [ref=f3e95]
+        - paragraph [ref=f3e96]: Earn 1 point per $1 spent. Turn 500 points into $10 dining credit.
+      - button "Explore rewards" [ref=f3e97] [cursor=pointer]
+    - paragraph [ref=f3e101]: Hackathon prototype · Sample restaurants · Simulated verification and payments
+    - generic [ref=f3e102]:
+      - link "offpeak." [ref=f3e103] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f3e104]: Good food is better shared.
+      - generic [ref=f3e105]:
+        - button "Restaurant partners" [ref=f3e106] [cursor=pointer]
+        - button "Admin" [ref=f3e107] [cursor=pointer]

@@ -30,7 +30,7 @@ export async function GET(req: Request) {
     const restaurants = (
       await d
         .prepare(
-          "SELECT r.*,o.id offer_id,o.percent,o.start,o.end,o.capacity,o.active,o.terms,(SELECT COUNT(*) FROM claims c WHERE c.offer_id=o.id) claimed FROM restaurants r LEFT JOIN offers o ON o.restaurant_id=r.id WHERE r.status='approved' ORDER BY o.percent DESC",
+          "SELECT r.*,o.id offer_id,o.percent,o.start,o.end,o.capacity,o.active,o.terms,o.image offer_image,(SELECT COUNT(*) FROM claims c WHERE c.offer_id=o.id) claimed FROM restaurants r LEFT JOIN offers o ON o.restaurant_id=r.id WHERE r.status='approved' ORDER BY o.percent DESC",
         )
         .all()
     ).results;
@@ -318,9 +318,27 @@ export async function POST(req: Request) {
         throw new Error("Choose a valid future offer window.");
       }
 
+      const image = typeof body.image === "string" ? body.image : "";
+      if (
+        image &&
+        (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image) || image.length > 700_000)
+      ) {
+        throw new Error("Attach a JPEG, PNG or WebP image smaller than 500 KB.");
+      }
+
       await d
-        .prepare("INSERT INTO offers(id,restaurant_id,percent,start,end,capacity,active,terms) VALUES(?,?,?,?,?,?,?,?)")
-        .bind(id(), restaurantId, percent, start.toISOString(), end.toISOString(), capacity, 1, field(body.terms, 3, 500))
+        .prepare("INSERT INTO offers(id,restaurant_id,percent,start,end,capacity,active,terms,image) VALUES(?,?,?,?,?,?,?,?,?)")
+        .bind(
+          id(),
+          restaurantId,
+          percent,
+          start.toISOString(),
+          end.toISOString(),
+          capacity,
+          1,
+          field(body.terms, 3, 500),
+          image || null,
+        )
         .run();
     } else if (body.action === "toggleOffer") {
       requireRole("restaurant");

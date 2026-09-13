@@ -1,0 +1,948 @@
+- generic [active] [ref=f5e1]:
+  - region "Notifications alt+T":
+    - list:
+      - listitem [ref=f5e1534]:
+        - button "Close toast" [ref=f5e1535] [cursor=pointer]
+        - generic [ref=f5e1542]: Saved successfully
+  - banner [aria-hidden] [ref=f5e2]:
+    - link [ref=f5e1544] [cursor=pointer]:
+      - /url: /?view=discover
+      - text: offpeak
+      - generic [ref=f5e8]: .
+    - navigation [ref=f5e9]:
+      - button [ref=f5e1545] [cursor=pointer]: Discover
+      - button [ref=f5e1546] [cursor=pointer]: My offers
+      - button [ref=f5e1547] [cursor=pointer]: Rewards
+    - generic [ref=f5e22]:
+      - generic [ref=f5e1548]: F
+      - generic [ref=f5e1549]: Flow Test
+      - button [ref=f5e1550] [cursor=pointer]
+  - main [aria-hidden] [ref=f5e29]:
+    - generic [ref=f5e30]:
+      - generic [ref=f5e31]: Melbourne, Australia
+      - button [ref=f5e1554] [cursor=pointer]
+    - generic [ref=f5e42]:
+      - generic [ref=f5e43]:
+        - generic [ref=f5e44]:
+          - generic [ref=f5e45]:
+            - paragraph [ref=f5e46]: MELBOURNE AFTER HOURS
+            - heading [level=1] [ref=f5e1555]: Good food. Better after hours.
+            - paragraph [ref=f5e48]: Find Melbourne dining offers outside the rush.
+          - generic [ref=f5e49]:
+            - generic [ref=f5e50]: Melbourne time
+            - button [ref=f5e1556] [cursor=pointer]: What do these filters mean?
+        - generic [ref=f5e52]:
+          - textbox [ref=f5e1557]:
+            - /placeholder: A cuisine, a neighbourhood, a craving...
+          - generic [ref=f5e57]: Melbourne
+        - generic [ref=f5e61]:
+          - generic [ref=f5e62]:
+            - generic [ref=f5e63]: Cuisine
+            - tablist [ref=f5e65]:
+              - tab [selected] [ref=f5e1558] [cursor=pointer]: All food
+              - tab [ref=f5e1559] [cursor=pointer]: Italian
+              - tab [ref=f5e1560] [cursor=pointer]: Indian
+              - tab [ref=f5e1561] [cursor=pointer]: Asian
+          - generic [ref=f5e70]:
+            - generic [ref=f5e71]: Timing
+            - tablist [ref=f5e73]:
+              - tab [selected] [ref=f5e1562] [cursor=pointer]: All windows
+              - tab [ref=f5e1563] [cursor=pointer]: Available now
+              - tab [ref=f5e1564] [cursor=pointer]: Later today
+      - region [ref=f5e1565]:
+        - generic [ref=f5e109]:
+          - generic:
+            - generic: 1 of 5
+            - generic [ref=f5e111]:
+              - button [ref=f5e1512] [cursor=pointer]
+              - button [ref=f5e1513] [cursor=pointer]
+          - generic [ref=f5e119]:
+            - generic [ref=f5e120]:
+              - generic [ref=f5e121]: Claim now
+              - heading [level=2] [ref=f5e1566]: Little Naples
+              - paragraph [ref=f5e123]:
+                - strong [ref=f5e124]: 40% off food
+                - text: "- Carlton"
+              - generic [ref=f5e125]: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+            - button [ref=f5e1567] [cursor=pointer]: View details
+        - generic [ref=f5e1568]:
+          - button [pressed] [ref=f5e1569] [cursor=pointer]:
+            - generic [ref=f5e130]:
+              - text: Little Naples
+              - generic [ref=f5e131]: 1. 40% off
+          - button [ref=f5e1570] [cursor=pointer]:
+            - generic [ref=f5e134]:
+              - text: Saffron Social
+              - generic [ref=f5e135]: 2. 30% off
+          - button [ref=f5e1571] [cursor=pointer]:
+            - generic [ref=f5e138]:
+              - text: The Dumpling Room
+              - generic [ref=f5e139]: 3. 25% off
+          - button [ref=f5e1572] [cursor=pointer]:
+            - generic [ref=f5e142]:
+              - text: Scope A 1789298669809-702235 Admin Reviewed
+              - generic [ref=f5e143]: 4. 25% off
+          - button [ref=f5e1573] [cursor=pointer]:
+            - generic [ref=f5e146]:
+              - text: Scope A 1789299817834-687649 Admin Reviewed
+              - generic [ref=f5e147]: 5. 25% off
+    - generic [ref=f5e82]:
+      - generic [ref=f5e83]:
+        - heading [level=2] [ref=f5e1574]: Melbourne dining windows
+        - paragraph [ref=f5e85]: Real offer windows, real remaining claim counts, and state cues driven by live data.
+      - generic [ref=f5e86]: 44 matching offers
+    - generic [ref=f5e87]:
+      - article [ref=f5e148]:
+        - button [ref=f5e1575] [cursor=pointer]:
+          - generic [ref=f5e151]:
+            - text: 40%
+            - generic [ref=f5e152]: off food
+          - generic [ref=f5e153]: Italian
+        - generic [ref=f5e154]:
+          - generic [ref=f5e155]:
+            - generic [ref=f5e156]:
+              - heading [level=3] [ref=f5e1577]: Little Naples
+              - paragraph [ref=f5e158]: Carlton Italian
+            - generic [ref=f5e164]: Claim now
+          - paragraph [ref=f5e165]: Wood-fired pizza, slow afternoons and a little taste of Naples.
+          - generic [ref=f5e171]:
+            - text: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+            - generic [ref=f5e172]: Melbourne time
+          - generic [ref=f5e173]:
+            - generic [ref=f5e174]: 28 claims left
+            - button [ref=f5e1578] [cursor=pointer]: View details
+      - article [ref=f5e179]:
+        - button [ref=f5e1579] [cursor=pointer]:
+          - generic [ref=f5e182]:
+            - text: 30%
+            - generic [ref=f5e183]: off food
+          - generic [ref=f5e184]: Indian
+        - generic [ref=f5e185]:
+          - generic [ref=f5e186]:
+            - generic [ref=f5e187]:
+              - heading [level=3] [ref=f5e1581]: Saffron Social
+              - paragraph [ref=f5e189]: Fitzroy Indian
+            - generic [ref=f5e195]: Claim now
+          - paragraph [ref=f5e196]: Comforting curries, fragrant spices and a table worth sharing.
+          - generic [ref=f5e202]:
+            - text: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+            - generic [ref=f5e203]: Melbourne time
+          - generic [ref=f5e204]:
+            - generic [ref=f5e205]: 30 claims left
+            - button [ref=f5e1582] [cursor=pointer]: View details
+      - article [ref=f5e210]:
+        - button [ref=f5e1583] [cursor=pointer]:
+          - generic [ref=f5e213]:
+            - text: 25%
+            - generic [ref=f5e214]: off food
+          - generic [ref=f5e215]: Asian
+        - generic [ref=f5e216]:
+          - generic [ref=f5e217]:
+            - generic [ref=f5e218]:
+              - heading [level=3] [ref=f5e1585]: The Dumpling Room
+              - paragraph [ref=f5e220]: Melbourne CBD Asian
+            - generic [ref=f5e226]: Claim now
+          - paragraph [ref=f5e227]: Hand-folded dumplings and generous bowls, right in the city.
+          - generic [ref=f5e233]:
+            - text: 12 Sept, 9:13 pm - 13 Sept, 10:13 pm
+            - generic [ref=f5e234]: Melbourne time
+          - generic [ref=f5e235]:
+            - generic [ref=f5e236]: 29 claims left
+            - button [ref=f5e1586] [cursor=pointer]: View details
+      - article [ref=f5e241]:
+        - button [ref=f5e1587] [cursor=pointer]:
+          - generic [ref=f5e244]:
+            - text: 10%
+            - generic [ref=f5e245]: off food
+          - generic [ref=f5e246]: indian
+        - generic [ref=f5e247]:
+          - generic [ref=f5e248]:
+            - generic [ref=f5e249]:
+              - heading [level=3] [ref=f5e1589]: vikas.rest
+              - paragraph [ref=f5e251]: clayton indian
+            - generic [ref=f5e257]: Claim now
+          - paragraph [ref=f5e258]: test resto
+          - generic [ref=f5e264]:
+            - text: 12 Sept, 11:46 pm - 19 Sept, 11:46 pm
+            - generic [ref=f5e265]: Melbourne time
+          - generic [ref=f5e266]:
+            - generic [ref=f5e267]: 25 claims left
+            - button [ref=f5e1590] [cursor=pointer]: View details
+      - article [ref=f5e272]:
+        - button [ref=f5e1591] [cursor=pointer]:
+          - generic [ref=f5e275]:
+            - text: 10%
+            - generic [ref=f5e276]: off food
+          - generic [ref=f5e277]: Italian
+        - generic [ref=f5e278]:
+          - generic [ref=f5e279]:
+            - generic [ref=f5e280]:
+              - heading [level=3] [ref=f5e1593]: Readiness 1789228214896-978803
+              - paragraph [ref=f5e282]: Carlton Italian
+            - generic [ref=f5e288]: Claim now
+          - paragraph [ref=f5e289]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e295]:
+            - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+            - generic [ref=f5e296]: Melbourne time
+          - generic [ref=f5e297]:
+            - generic [ref=f5e298]: 1 claim left
+            - button [ref=f5e1594] [cursor=pointer]: View details
+      - article [ref=f5e303]:
+        - button [ref=f5e1595] [cursor=pointer]:
+          - generic [ref=f5e306]:
+            - text: 20%
+            - generic [ref=f5e307]: off food
+          - generic [ref=f5e308]: Italian
+        - generic [ref=f5e309]:
+          - generic [ref=f5e310]:
+            - generic [ref=f5e311]:
+              - heading [level=3] [ref=f5e1597]: Readiness 1789228215404-181486
+              - paragraph [ref=f5e313]: Carlton Italian
+            - generic [ref=f5e319]: Claim now
+          - paragraph [ref=f5e320]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e326]:
+            - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+            - generic [ref=f5e327]: Melbourne time
+          - generic [ref=f5e328]:
+            - generic [ref=f5e329]: 1 claim left
+            - button [ref=f5e1598] [cursor=pointer]: View details
+      - article [ref=f5e334]:
+        - button [ref=f5e1599] [cursor=pointer]:
+          - generic [ref=f5e337]:
+            - text: 10%
+            - generic [ref=f5e338]: off food
+          - generic [ref=f5e339]: Italian
+        - generic [ref=f5e340]:
+          - generic [ref=f5e341]:
+            - generic [ref=f5e342]:
+              - heading [level=3] [ref=f5e1601]: Readiness 1789228314490-40057
+              - paragraph [ref=f5e344]: Carlton Italian
+            - generic [ref=f5e350]: Claim now
+          - paragraph [ref=f5e351]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e357]:
+            - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+            - generic [ref=f5e358]: Melbourne time
+          - generic [ref=f5e359]:
+            - generic [ref=f5e360]: 1 claim left
+            - button [ref=f5e1602] [cursor=pointer]: View details
+      - article [ref=f5e365]:
+        - button [ref=f5e1603] [cursor=pointer]:
+          - generic [ref=f5e368]:
+            - text: 20%
+            - generic [ref=f5e369]: off food
+          - generic [ref=f5e370]: Italian
+        - generic [ref=f5e371]:
+          - generic [ref=f5e372]:
+            - generic [ref=f5e373]:
+              - heading [level=3] [ref=f5e1605]: Readiness 1789228314993-114544
+              - paragraph [ref=f5e375]: Carlton Italian
+            - generic [ref=f5e381]: Claim now
+          - paragraph [ref=f5e382]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e388]:
+            - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+            - generic [ref=f5e389]: Melbourne time
+          - generic [ref=f5e390]:
+            - generic [ref=f5e391]: 1 claim left
+            - button [ref=f5e1606] [cursor=pointer]: View details
+      - article [ref=f5e396]:
+        - button [ref=f5e1607] [cursor=pointer]:
+          - generic [ref=f5e399]:
+            - text: 10%
+            - generic [ref=f5e400]: off food
+          - generic [ref=f5e401]: Italian
+        - generic [ref=f5e402]:
+          - generic [ref=f5e403]:
+            - generic [ref=f5e404]:
+              - heading [level=3] [ref=f5e1609]: Readiness 1789228399215-335448
+              - paragraph [ref=f5e406]: Carlton Italian
+            - generic [ref=f5e412]: Claim now
+          - paragraph [ref=f5e413]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e419]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e420]: Melbourne time
+          - generic [ref=f5e421]:
+            - generic [ref=f5e422]: 1 claim left
+            - button [ref=f5e1610] [cursor=pointer]: View details
+      - article [ref=f5e427]:
+        - button [ref=f5e1611] [cursor=pointer]:
+          - generic [ref=f5e430]:
+            - text: 10%
+            - generic [ref=f5e431]: off food
+          - generic [ref=f5e432]: Italian
+        - generic [ref=f5e433]:
+          - generic [ref=f5e434]:
+            - generic [ref=f5e435]:
+              - heading [level=3] [ref=f5e1613]: Readiness 1789228413879-487862
+              - paragraph [ref=f5e437]: Carlton Italian
+            - generic [ref=f5e443]: Claim now
+          - paragraph [ref=f5e444]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e450]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e451]: Melbourne time
+          - generic [ref=f5e452]:
+            - generic [ref=f5e453]: 1 claim left
+            - button [ref=f5e1614] [cursor=pointer]: View details
+      - article [ref=f5e458]:
+        - button [ref=f5e1615] [cursor=pointer]:
+          - generic [ref=f5e461]:
+            - text: 20%
+            - generic [ref=f5e462]: off food
+          - generic [ref=f5e463]: Italian
+        - generic [ref=f5e464]:
+          - generic [ref=f5e465]:
+            - generic [ref=f5e466]:
+              - heading [level=3] [ref=f5e1617]: Readiness 1789228414488-150950
+              - paragraph [ref=f5e468]: Carlton Italian
+            - generic [ref=f5e474]: Claim now
+          - paragraph [ref=f5e475]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e481]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e482]: Melbourne time
+          - generic [ref=f5e483]:
+            - generic [ref=f5e484]: 1 claim left
+            - button [ref=f5e1618] [cursor=pointer]: View details
+      - article [ref=f5e489]:
+        - button [ref=f5e1619] [cursor=pointer]:
+          - generic [ref=f5e492]:
+            - text: 20%
+            - generic [ref=f5e493]: off food
+          - generic [ref=f5e494]: Italian
+        - generic [ref=f5e495]:
+          - generic [ref=f5e496]:
+            - generic [ref=f5e497]:
+              - heading [level=3] [ref=f5e1621]: Readiness 1789228447474-774318
+              - paragraph [ref=f5e499]: Carlton Italian
+            - generic [ref=f5e505]: Claim now
+          - paragraph [ref=f5e506]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e512]:
+            - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+            - generic [ref=f5e513]: Melbourne time
+          - generic [ref=f5e514]:
+            - generic [ref=f5e515]: 1 claim left
+            - button [ref=f5e1622] [cursor=pointer]: View details
+      - article [ref=f5e520]:
+        - button [ref=f5e1623] [cursor=pointer]:
+          - generic [ref=f5e523]:
+            - text: 10%
+            - generic [ref=f5e524]: off food
+          - generic [ref=f5e525]: Italian
+        - generic [ref=f5e526]:
+          - generic [ref=f5e527]:
+            - generic [ref=f5e528]:
+              - heading [level=3] [ref=f5e1625]: Readiness 1789298669156-280784
+              - paragraph [ref=f5e530]: Carlton Italian
+            - generic [ref=f5e536]: Claim now
+          - paragraph [ref=f5e537]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e543]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e544]: Melbourne time
+          - generic [ref=f5e545]:
+            - generic [ref=f5e546]: 1 claim left
+            - button [ref=f5e1626] [cursor=pointer]: View details
+      - article [ref=f5e551]:
+        - button [ref=f5e1627] [cursor=pointer]:
+          - generic [ref=f5e554]:
+            - text: 25%
+            - generic [ref=f5e555]: off food
+          - generic [ref=f5e556]: Modern Italian
+        - generic [ref=f5e557]:
+          - generic [ref=f5e558]:
+            - generic [ref=f5e559]:
+              - heading [level=3] [ref=f5e1629]: Scope A 1789298669809-702235 Admin Reviewed
+              - paragraph [ref=f5e561]: Carlton North Modern Italian
+            - generic [ref=f5e567]: Claim now
+          - paragraph [ref=f5e568]: Admin-reviewed details
+          - generic [ref=f5e574]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e575]: Melbourne time
+          - generic [ref=f5e576]:
+            - generic [ref=f5e577]: 1 claim left
+            - button [ref=f5e1630] [cursor=pointer]: View details
+      - article [ref=f5e582]:
+        - button [ref=f5e1631] [cursor=pointer]:
+          - generic [ref=f5e585]:
+            - text: 10%
+            - generic [ref=f5e586]: off food
+          - generic [ref=f5e587]: Italian
+        - generic [ref=f5e588]:
+          - generic [ref=f5e589]:
+            - generic [ref=f5e590]:
+              - heading [level=3] [ref=f5e1633]: Race 1789298672488-821880
+              - paragraph [ref=f5e592]: Carlton Italian
+            - generic [ref=f5e598]: Claim now
+          - paragraph [ref=f5e599]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e605]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e606]: Melbourne time
+          - generic [ref=f5e607]:
+            - generic [ref=f5e608]: 1 claim left
+            - button [ref=f5e1634] [cursor=pointer]: View details
+      - article [ref=f5e613]:
+        - button [ref=f5e1635] [cursor=pointer]:
+          - generic [ref=f5e616]:
+            - text: 20%
+            - generic [ref=f5e617]: off food
+          - generic [ref=f5e618]: Italian
+        - generic [ref=f5e619]:
+          - generic [ref=f5e620]:
+            - generic [ref=f5e621]:
+              - heading [level=3] [ref=f5e1637]: Race 1789298672488-821880
+              - paragraph [ref=f5e623]: Carlton Italian
+            - generic [ref=f5e629]: Claim now
+          - paragraph [ref=f5e630]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e636]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e637]: Melbourne time
+          - generic [ref=f5e638]:
+            - generic [ref=f5e639]: 1 claim left
+            - button [ref=f5e1638] [cursor=pointer]: View details
+      - article [ref=f5e644]:
+        - button [ref=f5e1639] [cursor=pointer]:
+          - generic [ref=f5e647]:
+            - text: 20%
+            - generic [ref=f5e648]: off food
+          - generic [ref=f5e649]: Italian
+        - generic [ref=f5e650]:
+          - generic [ref=f5e651]:
+            - generic [ref=f5e652]:
+              - heading [level=3] [ref=f5e1641]: Bill 1789298673499-852965
+              - paragraph [ref=f5e654]: Carlton Italian
+            - generic [ref=f5e660]: Claim now
+          - paragraph [ref=f5e661]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e667]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e668]: Melbourne time
+          - generic [ref=f5e669]:
+            - generic [ref=f5e670]: 1 claim left
+            - button [ref=f5e1642] [cursor=pointer]: View details
+      - article [ref=f5e675]:
+        - button [ref=f5e1643] [cursor=pointer]:
+          - generic [ref=f5e678]:
+            - text: 10%
+            - generic [ref=f5e679]: off food
+          - generic [ref=f5e680]: Italian
+        - generic [ref=f5e681]:
+          - generic [ref=f5e682]:
+            - generic [ref=f5e683]:
+              - heading [level=3] [ref=f5e1645]: Readiness 1789299817056-73698
+              - paragraph [ref=f5e685]: Carlton Italian
+            - generic [ref=f5e691]: Claim now
+          - paragraph [ref=f5e692]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e698]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e699]: Melbourne time
+          - generic [ref=f5e700]:
+            - generic [ref=f5e701]: 1 claim left
+            - button [ref=f5e1646] [cursor=pointer]: View details
+      - article [ref=f5e706]:
+        - button [ref=f5e1647] [cursor=pointer]:
+          - generic [ref=f5e709]:
+            - text: 25%
+            - generic [ref=f5e710]: off food
+          - generic [ref=f5e711]: Modern Italian
+        - generic [ref=f5e712]:
+          - generic [ref=f5e713]:
+            - generic [ref=f5e714]:
+              - heading [level=3] [ref=f5e1649]: Scope A 1789299817834-687649 Admin Reviewed
+              - paragraph [ref=f5e716]: Carlton North Modern Italian
+            - generic [ref=f5e722]: Claim now
+          - paragraph [ref=f5e723]: Admin-reviewed details
+          - generic [ref=f5e729]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e730]: Melbourne time
+          - generic [ref=f5e731]:
+            - generic [ref=f5e732]: 1 claim left
+            - button [ref=f5e1650] [cursor=pointer]: View details
+      - article [ref=f5e737]:
+        - button [ref=f5e1651] [cursor=pointer]:
+          - generic [ref=f5e740]:
+            - text: 10%
+            - generic [ref=f5e741]: off food
+          - generic [ref=f5e742]: Italian
+        - generic [ref=f5e743]:
+          - generic [ref=f5e744]:
+            - generic [ref=f5e745]:
+              - heading [level=3] [ref=f5e1653]: Race 1789299820698-656206
+              - paragraph [ref=f5e747]: Carlton Italian
+            - generic [ref=f5e753]: Claim now
+          - paragraph [ref=f5e754]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e760]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e761]: Melbourne time
+          - generic [ref=f5e762]:
+            - generic [ref=f5e763]: 1 claim left
+            - button [ref=f5e1654] [cursor=pointer]: View details
+      - article [ref=f5e768]:
+        - button [ref=f5e1655] [cursor=pointer]:
+          - generic [ref=f5e771]:
+            - text: 20%
+            - generic [ref=f5e772]: off food
+          - generic [ref=f5e773]: Italian
+        - generic [ref=f5e774]:
+          - generic [ref=f5e775]:
+            - generic [ref=f5e776]:
+              - heading [level=3] [ref=f5e1657]: Race 1789299820698-656206
+              - paragraph [ref=f5e778]: Carlton Italian
+            - generic [ref=f5e784]: Claim now
+          - paragraph [ref=f5e785]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e791]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e792]: Melbourne time
+          - generic [ref=f5e793]:
+            - generic [ref=f5e794]: 1 claim left
+            - button [ref=f5e1658] [cursor=pointer]: View details
+      - article [ref=f5e799]:
+        - button [ref=f5e1659] [cursor=pointer]:
+          - generic [ref=f5e802]:
+            - text: 20%
+            - generic [ref=f5e803]: off food
+          - generic [ref=f5e804]: Italian
+        - generic [ref=f5e805]:
+          - generic [ref=f5e806]:
+            - generic [ref=f5e807]:
+              - heading [level=3] [ref=f5e1661]: Bill 1789299821900-357082
+              - paragraph [ref=f5e809]: Carlton Italian
+            - generic [ref=f5e815]: Claim now
+          - paragraph [ref=f5e816]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e822]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e823]: Melbourne time
+          - generic [ref=f5e824]:
+            - generic [ref=f5e825]: 1 claim left
+            - button [ref=f5e1662] [cursor=pointer]: View details
+      - article [ref=f5e830]:
+        - button [ref=f5e1663] [cursor=pointer]:
+          - generic [ref=f5e833]:
+            - text: 10%
+            - generic [ref=f5e834]: off food
+          - generic [ref=f5e835]: Italian
+        - generic [ref=f5e836]:
+          - generic [ref=f5e837]:
+            - generic [ref=f5e838]:
+              - heading [level=3] [ref=f5e1665]: Readiness 1789300298824-17355
+              - paragraph [ref=f5e840]: Carlton Italian
+            - generic [ref=f5e846]: Claim now
+          - paragraph [ref=f5e847]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e853]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e854]: Melbourne time
+          - generic [ref=f5e855]:
+            - generic [ref=f5e856]: 1 claim left
+            - button [ref=f5e1666] [cursor=pointer]: View details
+      - article [ref=f5e861]:
+        - button [ref=f5e1667] [cursor=pointer]:
+          - generic [ref=f5e864]:
+            - text: 25%
+            - generic [ref=f5e865]: off food
+          - generic [ref=f5e866]: Modern Italian
+        - generic [ref=f5e867]:
+          - generic [ref=f5e868]:
+            - generic [ref=f5e869]:
+              - heading [level=3] [ref=f5e1669]: Scope A 1789300299513-657919 Admin Reviewed
+              - paragraph [ref=f5e871]: Carlton North Modern Italian
+            - generic [ref=f5e877]: Claim now
+          - paragraph [ref=f5e878]: Admin-reviewed details
+          - generic [ref=f5e884]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e885]: Melbourne time
+          - generic [ref=f5e886]:
+            - generic [ref=f5e887]: 1 claim left
+            - button [ref=f5e1670] [cursor=pointer]: View details
+      - article [ref=f5e892]:
+        - button [ref=f5e1671] [cursor=pointer]:
+          - generic [ref=f5e895]:
+            - text: 10%
+            - generic [ref=f5e896]: off food
+          - generic [ref=f5e897]: Italian
+        - generic [ref=f5e898]:
+          - generic [ref=f5e899]:
+            - generic [ref=f5e900]:
+              - heading [level=3] [ref=f5e1673]: Race 1789300302273-470670
+              - paragraph [ref=f5e902]: Carlton Italian
+            - generic [ref=f5e908]: Claim now
+          - paragraph [ref=f5e909]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e915]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e916]: Melbourne time
+          - generic [ref=f5e917]:
+            - generic [ref=f5e918]: 1 claim left
+            - button [ref=f5e1674] [cursor=pointer]: View details
+      - article [ref=f5e923]:
+        - button [ref=f5e1675] [cursor=pointer]:
+          - generic [ref=f5e926]:
+            - text: 20%
+            - generic [ref=f5e927]: off food
+          - generic [ref=f5e928]: Italian
+        - generic [ref=f5e929]:
+          - generic [ref=f5e930]:
+            - generic [ref=f5e931]:
+              - heading [level=3] [ref=f5e1677]: Race 1789300302273-470670
+              - paragraph [ref=f5e933]: Carlton Italian
+            - generic [ref=f5e939]: Claim now
+          - paragraph [ref=f5e940]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e946]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e947]: Melbourne time
+          - generic [ref=f5e948]:
+            - generic [ref=f5e949]: 1 claim left
+            - button [ref=f5e1678] [cursor=pointer]: View details
+      - article [ref=f5e954]:
+        - button [ref=f5e1679] [cursor=pointer]:
+          - generic [ref=f5e957]:
+            - text: 20%
+            - generic [ref=f5e958]: off food
+          - generic [ref=f5e959]: Italian
+        - generic [ref=f5e960]:
+          - generic [ref=f5e961]:
+            - generic [ref=f5e962]:
+              - heading [level=3] [ref=f5e1681]: Bill 1789300303483-989503
+              - paragraph [ref=f5e964]: Carlton Italian
+            - generic [ref=f5e970]: Claim now
+          - paragraph [ref=f5e971]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e977]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e978]: Melbourne time
+          - generic [ref=f5e979]:
+            - generic [ref=f5e980]: 1 claim left
+            - button [ref=f5e1682] [cursor=pointer]: View details
+      - article [ref=f5e985]:
+        - button [ref=f5e1683] [cursor=pointer]:
+          - generic [ref=f5e988]:
+            - text: 20%
+            - generic [ref=f5e989]: off food
+          - generic [ref=f5e990]: Italian
+        - generic [ref=f5e991]:
+          - generic [ref=f5e992]:
+            - generic [ref=f5e993]:
+              - heading [level=3] [ref=f5e1685]: Timezone 1789298668973-468976
+              - paragraph [ref=f5e995]: Carlton Italian
+            - generic [ref=f5e1001]: Upcoming
+          - paragraph [ref=f5e1002]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1008]:
+            - text: 15 June, 11:30 pm - 16 June, 11:30 pm
+            - generic [ref=f5e1009]: Melbourne time
+          - generic [ref=f5e1010]:
+            - generic [ref=f5e1011]: Dining window opens 15 June, 11:30 pm
+            - button [ref=f5e1686] [cursor=pointer]: View details
+      - article [ref=f5e1016]:
+        - button [ref=f5e1687] [cursor=pointer]:
+          - generic [ref=f5e1019]:
+            - text: 20%
+            - generic [ref=f5e1020]: off food
+          - generic [ref=f5e1021]: Italian
+        - generic [ref=f5e1022]:
+          - generic [ref=f5e1023]:
+            - generic [ref=f5e1024]:
+              - heading [level=3] [ref=f5e1689]: Timezone 1789299816813-219161
+              - paragraph [ref=f5e1026]: Carlton Italian
+            - generic [ref=f5e1032]: Upcoming
+          - paragraph [ref=f5e1033]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1039]:
+            - text: 15 June, 11:30 pm - 16 June, 11:30 pm
+            - generic [ref=f5e1040]: Melbourne time
+          - generic [ref=f5e1041]:
+            - generic [ref=f5e1042]: Dining window opens 15 June, 11:30 pm
+            - button [ref=f5e1690] [cursor=pointer]: View details
+      - article [ref=f5e1047]:
+        - button [ref=f5e1691] [cursor=pointer]:
+          - generic [ref=f5e1050]:
+            - text: 20%
+            - generic [ref=f5e1051]: off food
+          - generic [ref=f5e1052]: Italian
+        - generic [ref=f5e1053]:
+          - generic [ref=f5e1054]:
+            - generic [ref=f5e1055]:
+              - heading [level=3] [ref=f5e1693]: Timezone 1789300298658-870335
+              - paragraph [ref=f5e1057]: Carlton Italian
+            - generic [ref=f5e1063]: Upcoming
+          - paragraph [ref=f5e1064]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1070]:
+            - text: 15 June, 11:30 pm - 16 June, 11:30 pm
+            - generic [ref=f5e1071]: Melbourne time
+          - generic [ref=f5e1072]:
+            - generic [ref=f5e1073]: Dining window opens 15 June, 11:30 pm
+            - button [ref=f5e1694] [cursor=pointer]: View details
+      - article [ref=f5e1078]:
+        - button [ref=f5e1695] [cursor=pointer]:
+          - generic [ref=f5e1081]:
+            - text: 50%
+            - generic [ref=f5e1082]: off food
+          - generic [ref=f5e1083]: Asian
+        - generic [ref=f5e1084]:
+          - generic [ref=f5e1085]:
+            - generic [ref=f5e1086]:
+              - heading [level=3] [ref=f5e1697]: The Dumpling Room
+              - paragraph [ref=f5e1088]: Melbourne CBD Asian
+            - generic [ref=f5e1094]: Sold out
+          - paragraph [ref=f5e1095]: Hand-folded dumplings and generous bowls, right in the city.
+          - generic [ref=f5e1101]:
+            - text: 13 Sept, 12:01 am - 16 Sept, 12:01 am
+            - generic [ref=f5e1102]: Melbourne time
+          - generic [ref=f5e1103]:
+            - generic [ref=f5e1104]: All available claims have been taken
+            - button [ref=f5e1698] [cursor=pointer]: View details
+      - article [ref=f5e1109]:
+        - button [ref=f5e1699] [cursor=pointer]:
+          - generic [ref=f5e1112]:
+            - text: 50%
+            - generic [ref=f5e1113]: off food
+          - generic [ref=f5e1114]: Italian
+        - generic [ref=f5e1115]:
+          - generic [ref=f5e1116]:
+            - generic [ref=f5e1117]:
+              - heading [level=3] [ref=f5e1701]: Readiness 1789228214896-978803
+              - paragraph [ref=f5e1119]: Carlton Italian
+            - generic [ref=f5e1125]: Sold out
+          - paragraph [ref=f5e1126]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1132]:
+            - text: 13 Sept, 1:45 am - 14 Sept, 1:50 am
+            - generic [ref=f5e1133]: Melbourne time
+          - generic [ref=f5e1134]:
+            - generic [ref=f5e1135]: All available claims have been taken
+            - button [ref=f5e1702] [cursor=pointer]: View details
+      - article [ref=f5e1140]:
+        - button [ref=f5e1703] [cursor=pointer]:
+          - generic [ref=f5e1143]:
+            - text: 50%
+            - generic [ref=f5e1144]: off food
+          - generic [ref=f5e1145]: Italian
+        - generic [ref=f5e1146]:
+          - generic [ref=f5e1147]:
+            - generic [ref=f5e1148]:
+              - heading [level=3] [ref=f5e1705]: Readiness 1789228314490-40057
+              - paragraph [ref=f5e1150]: Carlton Italian
+            - generic [ref=f5e1156]: Sold out
+          - paragraph [ref=f5e1157]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1163]:
+            - text: 13 Sept, 1:46 am - 14 Sept, 1:51 am
+            - generic [ref=f5e1164]: Melbourne time
+          - generic [ref=f5e1165]:
+            - generic [ref=f5e1166]: All available claims have been taken
+            - button [ref=f5e1706] [cursor=pointer]: View details
+      - article [ref=f5e1171]:
+        - button [ref=f5e1707] [cursor=pointer]:
+          - generic [ref=f5e1174]:
+            - text: 50%
+            - generic [ref=f5e1175]: off food
+          - generic [ref=f5e1176]: Italian
+        - generic [ref=f5e1177]:
+          - generic [ref=f5e1178]:
+            - generic [ref=f5e1179]:
+              - heading [level=3] [ref=f5e1709]: Readiness 1789228399215-335448
+              - paragraph [ref=f5e1181]: Carlton Italian
+            - generic [ref=f5e1187]: Sold out
+          - paragraph [ref=f5e1188]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1194]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e1195]: Melbourne time
+          - generic [ref=f5e1196]:
+            - generic [ref=f5e1197]: All available claims have been taken
+            - button [ref=f5e1710] [cursor=pointer]: View details
+      - article [ref=f5e1202]:
+        - button [ref=f5e1711] [cursor=pointer]:
+          - generic [ref=f5e1205]:
+            - text: 20%
+            - generic [ref=f5e1206]: off food
+          - generic [ref=f5e1207]: Italian
+        - generic [ref=f5e1208]:
+          - generic [ref=f5e1209]:
+            - generic [ref=f5e1210]:
+              - heading [level=3] [ref=f5e1713]: Readiness 1789228399745-526397
+              - paragraph [ref=f5e1212]: Carlton Italian
+            - generic [ref=f5e1218]: Sold out
+          - paragraph [ref=f5e1219]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1225]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e1226]: Melbourne time
+          - generic [ref=f5e1227]:
+            - generic [ref=f5e1228]: All available claims have been taken
+            - button [ref=f5e1714] [cursor=pointer]: View details
+      - article [ref=f5e1233]:
+        - button [ref=f5e1715] [cursor=pointer]:
+          - generic [ref=f5e1236]:
+            - text: 50%
+            - generic [ref=f5e1237]: off food
+          - generic [ref=f5e1238]: Italian
+        - generic [ref=f5e1239]:
+          - generic [ref=f5e1240]:
+            - generic [ref=f5e1241]:
+              - heading [level=3] [ref=f5e1717]: Readiness 1789228413879-487862
+              - paragraph [ref=f5e1243]: Carlton Italian
+            - generic [ref=f5e1249]: Sold out
+          - paragraph [ref=f5e1250]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1256]:
+            - text: 13 Sept, 1:48 am - 14 Sept, 1:53 am
+            - generic [ref=f5e1257]: Melbourne time
+          - generic [ref=f5e1258]:
+            - generic [ref=f5e1259]: All available claims have been taken
+            - button [ref=f5e1718] [cursor=pointer]: View details
+      - article [ref=f5e1264]:
+        - button [ref=f5e1719] [cursor=pointer]:
+          - generic [ref=f5e1267]:
+            - text: 50%
+            - generic [ref=f5e1268]: off food
+          - generic [ref=f5e1269]: Italian
+        - generic [ref=f5e1270]:
+          - generic [ref=f5e1271]:
+            - generic [ref=f5e1272]:
+              - heading [level=3] [ref=f5e1721]: Readiness 1789228446601-634525
+              - paragraph [ref=f5e1274]: Carlton Italian
+            - generic [ref=f5e1280]: Sold out
+          - paragraph [ref=f5e1281]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1287]:
+            - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+            - generic [ref=f5e1288]: Melbourne time
+          - generic [ref=f5e1289]:
+            - generic [ref=f5e1290]: All available claims have been taken
+            - button [ref=f5e1722] [cursor=pointer]: View details
+      - article [ref=f5e1295]:
+        - button [ref=f5e1723] [cursor=pointer]:
+          - generic [ref=f5e1298]:
+            - text: 10%
+            - generic [ref=f5e1299]: off food
+          - generic [ref=f5e1300]: Italian
+        - generic [ref=f5e1301]:
+          - generic [ref=f5e1302]:
+            - generic [ref=f5e1303]:
+              - heading [level=3] [ref=f5e1725]: Readiness 1789228446601-634525
+              - paragraph [ref=f5e1305]: Carlton Italian
+            - generic [ref=f5e1311]: Sold out
+          - paragraph [ref=f5e1312]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1318]:
+            - text: 13 Sept, 1:49 am - 14 Sept, 1:54 am
+            - generic [ref=f5e1319]: Melbourne time
+          - generic [ref=f5e1320]:
+            - generic [ref=f5e1321]: All available claims have been taken
+            - button [ref=f5e1726] [cursor=pointer]: View details
+      - article [ref=f5e1326]:
+        - button [ref=f5e1727] [cursor=pointer]:
+          - generic [ref=f5e1329]:
+            - text: 50%
+            - generic [ref=f5e1330]: off food
+          - generic [ref=f5e1331]: Italian
+        - generic [ref=f5e1332]:
+          - generic [ref=f5e1333]:
+            - generic [ref=f5e1334]:
+              - heading [level=3] [ref=f5e1729]: Readiness 1789298669156-280784
+              - paragraph [ref=f5e1336]: Carlton Italian
+            - generic [ref=f5e1342]: Sold out
+          - paragraph [ref=f5e1343]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1349]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e1350]: Melbourne time
+          - generic [ref=f5e1351]:
+            - generic [ref=f5e1352]: All available claims have been taken
+            - button [ref=f5e1730] [cursor=pointer]: View details
+      - article [ref=f5e1357]:
+        - button [ref=f5e1731] [cursor=pointer]:
+          - generic [ref=f5e1360]:
+            - text: 50%
+            - generic [ref=f5e1361]: off food
+          - generic [ref=f5e1362]: Italian
+        - generic [ref=f5e1363]:
+          - generic [ref=f5e1364]:
+            - generic [ref=f5e1365]:
+              - heading [level=3] [ref=f5e1733]: Race 1789298672488-821880
+              - paragraph [ref=f5e1367]: Carlton Italian
+            - generic [ref=f5e1373]: Sold out
+          - paragraph [ref=f5e1374]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1380]:
+            - text: 13 Sept, 9:19 pm - 14 Sept, 9:24 pm
+            - generic [ref=f5e1381]: Melbourne time
+          - generic [ref=f5e1382]:
+            - generic [ref=f5e1383]: All available claims have been taken
+            - button [ref=f5e1734] [cursor=pointer]: View details
+      - article [ref=f5e1388]:
+        - button [ref=f5e1735] [cursor=pointer]:
+          - generic [ref=f5e1391]:
+            - text: 50%
+            - generic [ref=f5e1392]: off food
+          - generic [ref=f5e1393]: Italian
+        - generic [ref=f5e1394]:
+          - generic [ref=f5e1395]:
+            - generic [ref=f5e1396]:
+              - heading [level=3] [ref=f5e1737]: Readiness 1789299817056-73698
+              - paragraph [ref=f5e1398]: Carlton Italian
+            - generic [ref=f5e1404]: Sold out
+          - paragraph [ref=f5e1405]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1411]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e1412]: Melbourne time
+          - generic [ref=f5e1413]:
+            - generic [ref=f5e1414]: All available claims have been taken
+            - button [ref=f5e1738] [cursor=pointer]: View details
+      - article [ref=f5e1419]:
+        - button [ref=f5e1739] [cursor=pointer]:
+          - generic [ref=f5e1422]:
+            - text: 50%
+            - generic [ref=f5e1423]: off food
+          - generic [ref=f5e1424]: Italian
+        - generic [ref=f5e1425]:
+          - generic [ref=f5e1426]:
+            - generic [ref=f5e1427]:
+              - heading [level=3] [ref=f5e1741]: Race 1789299820698-656206
+              - paragraph [ref=f5e1429]: Carlton Italian
+            - generic [ref=f5e1435]: Sold out
+          - paragraph [ref=f5e1436]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1442]:
+            - text: 13 Sept, 9:38 pm - 14 Sept, 9:43 pm
+            - generic [ref=f5e1443]: Melbourne time
+          - generic [ref=f5e1444]:
+            - generic [ref=f5e1445]: All available claims have been taken
+            - button [ref=f5e1742] [cursor=pointer]: View details
+      - article [ref=f5e1450]:
+        - button [ref=f5e1743] [cursor=pointer]:
+          - generic [ref=f5e1453]:
+            - text: 50%
+            - generic [ref=f5e1454]: off food
+          - generic [ref=f5e1455]: Italian
+        - generic [ref=f5e1456]:
+          - generic [ref=f5e1457]:
+            - generic [ref=f5e1458]:
+              - heading [level=3] [ref=f5e1745]: Readiness 1789300298824-17355
+              - paragraph [ref=f5e1460]: Carlton Italian
+            - generic [ref=f5e1466]: Sold out
+          - paragraph [ref=f5e1467]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1473]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e1474]: Melbourne time
+          - generic [ref=f5e1475]:
+            - generic [ref=f5e1476]: All available claims have been taken
+            - button [ref=f5e1746] [cursor=pointer]: View details
+      - article [ref=f5e1481]:
+        - button [ref=f5e1747] [cursor=pointer]:
+          - generic [ref=f5e1484]:
+            - text: 50%
+            - generic [ref=f5e1485]: off food
+          - generic [ref=f5e1486]: Italian
+        - generic [ref=f5e1487]:
+          - generic [ref=f5e1488]:
+            - generic [ref=f5e1489]:
+              - heading [level=3] [ref=f5e1749]: Race 1789300302273-470670
+              - paragraph [ref=f5e1491]: Carlton Italian
+            - generic [ref=f5e1497]: Sold out
+          - paragraph [ref=f5e1498]: Integration-test restaurant created for readiness verification.
+          - generic [ref=f5e1504]:
+            - text: 13 Sept, 9:46 pm - 14 Sept, 9:51 pm
+            - generic [ref=f5e1505]: Melbourne time
+          - generic [ref=f5e1506]:
+            - generic [ref=f5e1507]: All available claims have been taken
+            - button [ref=f5e1750] [cursor=pointer]: View details
+    - generic [ref=f5e88]:
+      - generic [ref=f5e94]:
+        - heading [level=3] [ref=f5e1751]: Your appetite has its rewards.
+        - paragraph [ref=f5e96]: Earn 1 point per $1 spent. Turn 500 points into $10 dining credit.
+      - button [ref=f5e1752] [cursor=pointer]: Explore rewards
+    - paragraph [ref=f5e101]: Hackathon prototype · Sample restaurants · Simulated verification and payments
+    - generic [ref=f5e102]:
+      - link [ref=f5e1753] [cursor=pointer]:
+        - /url: /
+        - text: offpeak.
+      - generic [ref=f5e104]: Good food is better shared.
+      - generic [ref=f5e105]:
+        - button [ref=f5e1754] [cursor=pointer]: Restaurant partners
+        - button [ref=f5e1755] [cursor=pointer]: Admin
+  - dialog [ref=f5e1756]:
+    - heading "Edit restaurant" [level=2] [ref=f5e1757]
+    - paragraph [ref=f5e1517]: Manage your Offpeak experience.
+    - button "Close" [ref=f5e1527] [cursor=pointer]

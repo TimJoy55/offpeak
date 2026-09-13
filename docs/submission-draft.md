@@ -23,21 +23,22 @@ Offpeak is a Melbourne dining prototype that helps restaurants turn quieter serv
 - Stack: React 19, TypeScript, Vinext/Vite, Tailwind CSS, shadcn/Radix UI, Lucide, Cloudflare Workers, Cloudflare D1, Drizzle ORM, and Wrangler.
 - AI tools: ChatGPT and Codex for planning, implementation, documentation, and pricing research. No AI API is used by the running app.
 - Third-party components: supplied Sites starter and the libraries recorded in `package.json`/`package-lock.json`.
-- Photography: Unsplash candidates are used. Pizza credit: Kouji Tsuru; dumpling credit: Huzaifa Bukhari. Curry photographer attribution and image reuse/provenance verification remain unresolved.
+- Photography: verified Unsplash images marked free to use under the Unsplash License. Pizza: Kouji Tsuru, https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-white-plate-on-a-table-EEw_euikNrw. Curry: Filipp Romanovski, https://unsplash.com/photos/a-table-topped-with-bowls-of-soup-and-rice-ltIJawWqI-w. Dumplings: Huzaifa Bukhari, https://unsplash.com/photos/a-wooden-bowl-filled-with-dumplings-and-vegetables-NxpzvLb0ZWU. Attribution is voluntary; image use still requires consideration of any depicted third-party rights.
 
 ## Known limitations
 
 - Phone verification and payment are simulated; there is no real SMS, payment collection, payout, refund, reservation, geolocation, fraud control, or production rate limiting.
+- Optional offer images are stored inline in D1 and limited to 500 KB; object storage and content moderation are outside this prototype.
 - Current showcase animations still require manual browser confirmation after the latest frontend changes.
-- Demo restaurants are fictional, and photo provenance/reuse verification is incomplete.
+- Demo restaurants are fictional.
 
 ## Required final fields — do not submit unfilled
 
-- Registered team name: **[REQUIRED]**
-- Participant name: **[REQUIRED]**
-- Registered participant email: **[REQUIRED]**
-- Submission contact: **[REQUIRED]**
-- Background IP declaration/confirmation: **[REQUIRED]**
+- Registered team name: **Offpeak**
+- Participant name: **Vikas Pradeep Nambiar**
+- Registered participant email: **vikasnambiar01@gmail.com**
+- Submission contact: **+61 434696079**
+- Background IP declaration/confirmation: **No Background IP declared by participant.**
 - Final commit hash (before deadline): **[REQUIRED]**
 - Organiser repository invitation status: **[CONFIRM — do not claim complete]**
 - Official submission form status: **[CONFIRM — do not claim complete]**
