@@ -1,109 +1,112 @@
 # Offpeak
 
-A Melbourne Hackathon 2026 prototype connecting restaurant capacity with diners seeking off-peak discounts.
+Offpeak is a Melbourne dining prototype that helps restaurants attract diners during quieter service windows. Diners discover time-limited offers, claim a unique code, have the restaurant prepare a bill, review the discount, and complete a simulated payment. Restaurants can apply, manage their venue, create timed offers, and track earnings; administrators approve or reject restaurant applications.
 
-## Status
+## Live project
 
-Application source is written. **Not deployment-ready yet.** Local `npm run typecheck`, `npm run lint`, `npm run build`, local D1 migration, worker startup, and the API-backed integration suite now succeed in this workspace. The app has not been browser-tested end to end in this environment and has not been deployed, so do not describe this revision as a completed submission.
+- Live app: https://offpeak.vikasnambiar01.workers.dev
+- Private source repository: https://github.com/TimJoy55/offpeak
 
-## Team
+Cloudflare Workers and a separate remote D1 database are provisioned, migrated, and deployed. The public app URL is intended for judge access.
 
-Solo participant: Vikas Nambiar. Confirm the exact registered name and email before submission.
+## Core features
 
-## Features implemented in source
+- Separate diner sign-up and login using a simulated phone verification code; no SMS is sent.
+- Interactive Melbourne restaurant discovery with search, cuisine filters, and Melbourne-time filters for available-now and later-today offers.
+- A compact featured-offer carousel that ranks a small set of relevant offers; the catalogue below it retains all matching offers.
+- Time-bounded offers, claim capacity, unique claim codes, claim status, and duplicate-claim protection.
+- Restaurant application, administrator approval/rejection, venue editing, offer creation, and pause/resume controls.
+- Staff bill preparation, diner bill review/correction, simulated declined-payment and successful-payment paths, receipts, and transaction history.
+- Restaurant and administrator dashboards with earnings, activity, and offer-management views.
+- Diner rewards: one point per whole AUD dollar paid; 500 points can be exchanged for $10 dining credit.
 
-- Phone-number and simulated one-time-code diner sign-up/login; profile and rewards.
-- Restaurant discovery, cuisine/search filters, offer details, capacity limits and unique claim codes.
-- Separate restaurant and admin login screens with server-side authorization.
-- Restaurant applications, approval/rejection, detail editing, timed offers and pause/resume.
-- Staff-confirmed bills, diner review, correction requests, simulated successful and failed payments.
-- 10% commission on discounted bill; restaurant earnings and platform activity.
-- $1 paid = 1 point, 500 points = $10 future credit, transaction history.
-- D1-backed accounts, sessions, offers, claims, payments and credit exchanges.
+## Offer-economics planner
 
-## Technology
+The restaurant offer-economics planner is Offpeak's differentiator. An owner supplies a target number of additional diners, an expected original bill, estimated variable cost per diner, and discount percentage. Offpeak transparently calculates the discounted bill, platform commission, restaurant receipts, estimated contribution per diner, and total estimated contribution. It also compares discount options and can prefill a draft offer.
 
-React 19, TypeScript, Vinext, Vite, Tailwind CSS, shadcn/Radix UI, Lucide, Cloudflare Workers, D1 SQLite and Drizzle ORM. Versions are recorded in `package.json` and the supplied lockfile. No payment, SMS, or AI API is required at runtime.
+These are transparent owner-input estimates only. The planner is not AI forecasting, does not use restaurant performance data, and does not promise profit or demand.
 
-## Run locally
+## Judge demo access
 
-Use Node.js 24 (minimum 22.13). npm remains the starter's declared manager.
-
-Fresh-clone verification order:
-
-1. Install dependencies: `npm ci`
-2. Static checks: `npm run typecheck` then `npm run lint`
-3. Build the worker bundle: `npm run build`
-4. Apply the checked-in Drizzle migration to the local D1 database once:
-   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/0000_careful_major_mapleleaf.sql`
-5. Start the local API worker in terminal A: `npm start`
-6. In terminal B, run the integration suite against the live worker:
-   PowerShell: `$env:OFFPEAK_BASE_URL='http://127.0.0.1:8787'; npm test`
-
-The integration tests require the running API from step 5; they are not a pure unit-test suite. The tracked migration set currently consists of `drizzle/0000_careful_major_mapleleaf.sql` plus `drizzle/meta/_journal.json` and `drizzle/meta/0000_snapshot.json`.
-
-Do not apply the same migration repeatedly to the same local state directory. For isolated verification, use a different `--persist-to` path such as `.wrangler/state-readiness-20260913` so your existing development database remains untouched. When schema changes are made, regenerate migrations with `npm run db:generate` and commit the updated `drizzle/` SQL and metadata.
-
-The repository now tracks the logical application binding configuration in `build/hosting-config.ts`. Local `.openai/hosting.json` can still override that metadata for workstation-only Sites tooling, but Cloudflare Git-connected builds no longer require the ignored `.openai/` directory. The built app is a Cloudflare Worker with a D1 binding, so a generic static or Next.js host is not supported.
-
-## Deployment preparation
-
-Do not use `.wrangler/state` or either isolated test state for production. The current production target uses a separate remote D1 database, so no automated-test records are copied from local state.
-
-1. Authenticate Wrangler with a Cloudflare account that can manage Workers and D1, using an interactive login or a secret CI token with only the required account permissions. The app itself has no runtime environment variables or secrets.
-2. Cloudflare build command: `npm run build`
-3. Deployment command, explicitly using the production Worker config with the real D1 binding already recorded in `wrangler.production.jsonc`:
-   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js deploy --config wrangler.production.jsonc`
-4. Open the `workers.dev` URL printed by Wrangler. Its first request initializes the demo accounts, three fictional restaurants, and temporary offers in the already-migrated remote D1 database.
-
-The default Worker URL is public. The GitHub repository can remain private; a public app URL is appropriate for judge access. Do not add Cloudflare Access unless judges are separately provisioned, because it would block unauthenticated diner sign-in.
-
-## Live application
-
-Not deployed. A private Site identity has been reserved; its source repository is not the private GitHub repository required by the hackathon. A judge-accessible deployment and separate private GitHub repository are still needed.
-
-## Judge accounts (temporary demo credentials only)
-
-- Diner: enter any test phone number such as `+61400000001` and a display name. The generated demo verification code is shown in the UI and expires after five minutes. No real SMS is sent.
+- Diner sign-up: choose **Sign up**, enter a test phone number and a display name, then enter the demo code displayed in the app. No real SMS is sent. Use a new test number for a fresh account.
+- Diner login: choose **Log in** and enter a phone number that has already signed up.
 - Restaurant: `owner@offpeak.demo` / `OffpeakDemo26!`
 - Administrator: `admin@offpeak.demo` / `OffpeakAdmin26!`
 
-The initial database seeds three fictional restaurants with temporary offers. They expire 24 hours after the first request initializes the hosted database. For judging after expiry, sign in as the restaurant demo account, open Restaurant dashboard, and create an approved restaurant's new offer with a future device-local start/end window. All timestamps are stored as UTC ISO strings and displayed in Melbourne time; offer form inputs explicitly use the device timezone.
+The seeded demo offers are temporary. If they have expired, sign in with the restaurant demo account, open the Restaurant dashboard, and create a new offer for an approved restaurant with a future start and end time. Times are stored as UTC and shown in Melbourne time; the offer form accepts device-local date/time input and converts it explicitly.
 
-These are intentionally disclosed demo accounts, not production credentials. They must not be reused for a real service. New restaurant passwords use salted PBKDF2. Server sessions use random tokens with only hashes persisted, `HttpOnly` cookies, and expiry. Simulated diner verification intentionally does not establish ownership of a real phone number.
+## Accounting model
 
-## Product and accounting decisions
+Amounts are stored as integer AUD cents. The diner discount is rounded once to cents. The platform commission is 10% of the discounted bill; the restaurant receives the remaining 90% of that discounted amount. Dining credit is platform-funded, so it does not reduce restaurant earnings. Points are earned only on the amount the diner actually pays after any credit is used.
 
-All money is stored in integer AUD cents. Discounted bill is rounded once to cents. Commission is 10% of the discounted bill, before loyalty credit; the restaurant receives the other 90%. Loyalty credit is platform-funded, so it does not reduce restaurant earnings. Gross commission minus funded credit is the platform's net contribution before other costs; it can be negative on a redemption. Points are whole dollars actually paid after credit, rounded down per transaction. No points on credit-funded amounts.
+This is a hackathon accounting model, not a payment, settlement, payout, refund, or tax system.
 
-These credit and rounding policies are prototype assumptions because the guide does not specify them. One claim per diner per offer. Claims can be made before a window starts; staff can only prepare the bill during the window. A claim snapshots its discount and expiry. Pausing an offer stops new claims; existing claims remain redeemable. Payment must complete before expiry.
+## Run locally
 
-Payments are immutable receipts with a unique claim ID. Account balances are derived from transactions and redemption records. Conditional SQL inserts protect capacity, duplicate payment, and loyalty balance checks. Financial operations do not trust client-supplied totals. The diner supplies the last-reviewed bill amount so a changed bill requires review.
+Requirements: Node.js 22.13 or newer (Node 24 used in the hosted build) and npm.
 
-## Main AI tools used
+In PowerShell, use `npm.cmd` because this workstation's execution policy blocks `npm.ps1`:
 
-ChatGPT / Codex for product planning, interface and backend code, documentation, and pricing checks. An AI asset-search assistant located candidate food photography. No prompts need to be submitted under the final instructions.
+```powershell
+npm.cmd ci
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --persist-to .wrangler/state --config dist/server/wrangler.json --file drizzle/0000_careful_major_mapleleaf.sql
+npm.cmd start
+```
 
-## Third-party assets
+In a second PowerShell window, run the API-backed tests against the running local Worker:
 
-Photos are remote Unsplash candidates and require loading and reuse verification before submission:
-- Pizza: Kouji Tsuru, https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-white-plate-on-a-table-EEw_euikNrw
-- Dumplings: Huzaifa Bukhari, https://unsplash.com/photos/a-wooden-bowl-filled-with-dumplings-and-vegetables-NxpzvLb0ZWU
-- Curry: https://images.unsplash.com/photo-1690915475414-9aaecfd3ba74 ; photographer/source attribution still to verify.
+```powershell
+$env:OFFPEAK_BASE_URL='http://127.0.0.1:8787'
+npm.cmd test
+```
 
-Restaurants are fictional sample data, not affiliated with the photographs or real venues.
+Apply the local migration only once per state directory. Do not use local state as production data and do not reapply the checked-in migration to the already migrated remote production database.
 
-## Known limitations / remaining work
+## Deploy
 
-- Browser QA is still required; this workspace verified the API journey and local worker startup, not end-to-end browser interaction.
-- Remote photography was found but could not be downloaded or visually verified here.
-- No real SMS, money movement, payouts, refunds, reservations, geolocation, fraud service, or production rate limiting.
-- Demo admin credentials are publicly documented; this is a judging prototype only.
+The production Worker configuration is `wrangler.production.jsonc` and targets the provisioned remote D1 database. From this repository:
+
+```powershell
+npm.cmd run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js deploy --config wrangler.production.jsonc
+```
+
+For Cloudflare Workers Builds, use `npm run build` as the build command and the same Node/Wrangler command above as the production deploy command. Do not use the generated `dist/server/wrangler.json` for production because it contains the local development binding.
+
+## Technology
+
+- React 19, TypeScript, Vinext, Vite, Tailwind CSS, shadcn/Radix UI, and Lucide.
+- Cloudflare Workers, Cloudflare D1 (SQLite), Drizzle ORM, and Wrangler.
+- No live payment provider, SMS provider, or AI API is required at runtime.
+
+## AI and third-party disclosures
+
+- Main AI tools: ChatGPT and Codex, used for product planning, interface and backend development, documentation, and pricing research.
+- Material third-party components: the supplied Sites starter; React, Vinext/Vite, Tailwind CSS, shadcn/Radix UI, Lucide, Cloudflare Workers/D1, Drizzle ORM, and the dependencies recorded in `package.json` and `package-lock.json`.
+- Photography candidates are remote Unsplash images. Known attribution: Pizza — Kouji Tsuru, https://unsplash.com/photos/a-pizza-sitting-on-top-of-a-white-plate-on-a-table-EEw_euikNrw; Dumplings — Huzaifa Bukhari, https://unsplash.com/photos/a-wooden-bowl-filled-with-dumplings-and-vegetables-NxpzvLb0ZWU. Curry image source: https://images.unsplash.com/photo-1690915475414-9aaecfd3ba74; photographer attribution and reuse/provenance verification remain unresolved.
+
+The restaurants are fictional demo venues and are not affiliated with the photographs.
+
+## Verification status
+
+- **Unit verified:** discovery-filter and offer-economics planner tests, including planner rounding, validation, negative-contribution handling, comparisons, and draft-offer mapping. The mocked wallet lock-release regression is also a unit test.
+- **Previously API verified on the hosted deployment:** homepage/assets, all three role logins, offer claim, a simulated failed payment followed by successful retry, duplicate-claim rejection, and financial totals.
+- **User-reported browser verification:** payment, commission, loyalty redemption, credit use, navigation, and logout.
+- **Unverified for the latest UI:** showcase animations and the final browser presentation after subsequent frontend changes still require a manual browser pass. Earlier API and user-reported checks must not be read as complete verification of the latest UI.
+
+See [hackathon readiness](docs/hackathon-readiness.md) for the evidence classification and final manual checklist.
+
+## Limitations
+
+- Simulated phone verification and payments only; no real SMS, payment collection, payouts, refunds, reservations, geolocation, fraud controls, or production rate limiting.
 - One owner login manages restaurant activity; granular staff invitations are not implemented.
-- Restaurant/admin accounts currently use the `users.phone` field as an email login identifier, and there is no separate restaurant contact-phone field yet.
-- No deployed URL, GitHub organiser invitation, final submission commit, or form submission yet.
-- Optional WebMCP offer filtering is feature-detected; no supported validation context was available.
+- Restaurant and admin email identifiers are stored in the current `users.phone` field; there is no separate restaurant contact-phone field.
+- Showcase animations and final browser UI need manual confirmation; photo provenance/reuse verification is incomplete.
+- Production test/demo records should be reviewed and cleaned before a polished judge presentation.
 
 ## Background IP
 
-No participant-owned pre-existing application was provided. The project uses the supplied Sites starter and third-party open-source libraries; disclose these rather than claiming every file was authored from scratch. Confirm the participant's Background IP declaration before submitting.
+**Confirmation required from participant:** registered team/participant information and the Background IP declaration have not been supplied in this repository. Do not infer ownership or make a declaration without the participant's confirmation.
