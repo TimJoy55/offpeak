@@ -79,6 +79,8 @@ The following was reported as manually tested by the project user. It is recorde
 
 | Area | Status | Notes |
 | --- | --- | --- |
+| Melbourne-after-hours discovery redesign, ambient canvas motion controls, and state-aware offer cards | `Not browser-verified` | Implemented in `app/page.tsx`, `components/discovery-canvas.tsx`, and `app/globals.css`; static checks, build, and integration tests passed locally, but no browser session in this environment confirmed the final visuals, motion feel, or viewport composition. |
+| Restaurant dashboard visual redesign, planner composition visual, and publish drawer prefill flow | `Not browser-verified` | Existing planner arithmetic remains unit-tested and backend/API flows remain integration-tested. The new layout, animated planner composition, drawer focus flow, and mobile usability still need manual browser confirmation. |
 | Restaurant application UI -> admin approval UI -> offer creation UI | `Not browser-verified` | API flow is verified, but no browser session confirmed field labels, validation copy, navigation, or visual success states. |
 | Restaurant planner UI -> publish-form prefill -> explicit publish flow | `Not browser-verified` | The local planner math and prefill helper are unit-tested, but no browser session confirmed the slider, numeric input sync, scroll/jump behaviour, or responsive layout. |
 | Diner discovery/claim/review/payment/rewards UI | `Not browser-verified` | API flow is verified, but not the rendered user journey or mobile layout. |
@@ -115,6 +117,9 @@ Because of that limitation, this audit does not claim browser verification.
 - Restaurant dashboard shows actual summary cards, planner estimates, discount comparison, offer-state buckets, claim queue, and reconciled transaction breakdowns on both desktop and mobile layouts.
 - Planner slider and numeric discount input stay aligned, negative contribution is visually distinct, and the copy still says these are estimates rather than forecasts or guaranteed profit.
 - "Create this offer" copies the selected discount and target diner count into the publish form, then the owner still has to choose the approved restaurant if needed, set timing, review terms, and publish manually.
+- Discovery hero keeps search and the first offer row visible at a typical desktop viewport, the ambient animation can be paused, and reduced-motion behaviour is acceptable on both desktop and mobile.
+- Discovery cards distinguish live, claimed, sold-out, and upcoming states from real data, and an already-claimed diner offer shows "View my offer" instead of inviting a second claim attempt.
+- Restaurant dashboard uses the compact title/action row, planner-first layout, publish drawer, and money-composition visual without obscuring bill preparation, claims, or transaction reconciliation.
 - One restaurant cannot view or act on another restaurant's protected records, and diners cannot view another diner's claims or receipts.
 - As each role, confirm the URL uses `?view=...`, refresh retains its authorized dashboard, Back/Forward restores views, direct protected links resolve after authentication, logout returns to Discover, and toast close buttons work.
 

@@ -8,9 +8,12 @@ import {
   ArrowUpRight,
   Check,
   Clock,
+  Dot,
   Gift,
   LogOut,
   MapPin,
+  Pause,
+  Play,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -25,6 +28,12 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 import {
   InputOTP,
   InputOTPGroup,
@@ -53,6 +62,7 @@ import {
   totals,
 } from "@/lib/business";
 import { localDateTimeToUtcIso } from "@/lib/offer-time";
+import { DiscoveryCanvas } from "@/components/discovery-canvas";
 
 type ApiResult = { error?: string; [key: string]: unknown };
 
@@ -136,6 +146,77 @@ function offerState(offer: any, nowMs: number) {
   };
 }
 
+function discoverOfferState(offer: any, nowMs: number, existingClaim?: any) {
+  const base = offerState(offer, nowMs);
+  const remainingClaims = Math.max(0, Number(offer.capacity) - Number(offer.claimed));
+
+  if (existingClaim) {
+    return {
+      visible: true,
+      key: "claimed",
+      label: existingClaim.transaction_id ? "Paid" : "Your offer",
+      detail: existingClaim.transaction_id
+        ? "Receipt available in My offers"
+        : existingClaim.status === "ready"
+          ? "Bill prepared and awaiting review"
+          : `Claim code ${existingClaim.code}`,
+      cta: "View my offer",
+      ctaMode: "claims",
+      claimable: false,
+    };
+  }
+
+  if (base.key === "paused" || base.key === "expired") {
+    return {
+      visible: false,
+      key: base.key,
+    };
+  }
+
+  if (base.key === "upcoming") {
+    return {
+      visible: true,
+      key: "upcoming",
+      label: "Upcoming",
+      detail: `Dining window opens ${date(offer.start)}`,
+      cta: "View details",
+      ctaMode: "details",
+      claimable: false,
+    };
+  }
+
+  if (remainingClaims <= 0) {
+    return {
+      visible: true,
+      key: "soldout",
+      label: "Sold out",
+      detail: "All available claims have been taken",
+      cta: "View details",
+      ctaMode: "details",
+      claimable: false,
+    };
+  }
+
+  return {
+    visible: true,
+    key: "available",
+    label: "Claim now",
+    detail: `${remainingClaims} claim${remainingClaims === 1 ? "" : "s"} left`,
+    cta: `Claim ${offer.percent}% off`,
+    ctaMode: "details",
+    claimable: true,
+  };
+}
+
+function plannerInputsMatchExample(form: Record<string, string>) {
+  return (
+    form.targetDiners === examplePlannerInputs.targetDiners &&
+    form.originalBill === examplePlannerInputs.originalBill &&
+    form.variableCost === examplePlannerInputs.variableCost &&
+    form.discount === examplePlannerInputs.discount
+  );
+}
+
 function parseBody(text: string) {
   if (!text) return null;
   try {
@@ -181,6 +262,8 @@ export default function Home() {
   const [code, setCode] = useState("");
   const [challenge, setChallenge] = useState<any>(null);
   const [credit, setCredit] = useState(false);
+  const [publishDrawerOpen, setPublishDrawerOpen] = useState(false);
+  const [discoveryAnimationPaused, setDiscoveryAnimationPaused] = useState(false);
   const [billForm, setBillForm] = useState({ code: "", bill: "" });
   const [offerForm, setOfferForm] = useState({
     restaurantId: "",
@@ -451,17 +534,6 @@ export default function Home() {
     );
   }
 
-  const results = data.restaurants.filter(
-    (restaurant: any) =>
-      restaurant.offer_id &&
-      restaurant.active &&
-      new Date(restaurant.end) > new Date() &&
-      (cuisine === "All food" || restaurant.cuisine === cuisine) &&
-      `${restaurant.name} ${restaurant.cuisine} ${restaurant.suburb}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
-
   const sum = (key: string) =>
     data.transactions.reduce(
       (total: number, transaction: any) => total + Number(transaction[key] ?? 0),
@@ -504,6 +576,38 @@ export default function Home() {
   const restaurantOffers = role === "restaurant" ? data.offers : [];
   const restaurantClaims = role === "restaurant" ? data.claims : [];
   const approvedRestaurants = data.managed.filter((restaurant: any) => restaurant.status === "approved");
+  const dinerClaimsByOfferId = new Map(
+    role === "diner" ? data.claims.map((claim: any) => [claim.offer_id, claim]) : [],
+  );
+  const results = data.restaurants
+    .filter(
+      (restaurant: any) =>
+        restaurant.offer_id &&
+      (cuisine === "All food" || restaurant.cuisine === cuisine) &&
+      `${restaurant.name} ${restaurant.cuisine} ${restaurant.suburb}`
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+    )
+    .map((restaurant: any) => ({
+      ...restaurant,
+      discoveryState: discoverOfferState(
+        restaurant,
+        effectiveNowMs,
+        role === "diner" ? dinerClaimsByOfferId.get(restaurant.offer_id) : undefined,
+      ),
+    }))
+    .filter((restaurant: any) => restaurant.discoveryState.visible)
+    .sort((left: any, right: any) => {
+      const priority: Record<string, number> = {
+        claimed: 0,
+        available: 1,
+        upcoming: 2,
+        soldout: 3,
+      };
+      const stateDiff = priority[left.discoveryState.key] - priority[right.discoveryState.key];
+      if (stateDiff !== 0) return stateDiff;
+      return new Date(left.start).getTime() - new Date(right.start).getTime();
+    });
   const activeOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "active");
   const upcomingOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "upcoming");
   const pausedOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "paused");
@@ -527,6 +631,10 @@ export default function Home() {
   const recentTransactions = [...data.transactions].sort(
     (left: any, right: any) => new Date(right.created).getTime() - new Date(left.created).getTime(),
   );
+  const usingPlannerExample = plannerInputsMatchExample(plannerForm);
+  const effectiveNowMs = nowMs || 0;
+  const currentOfferRestaurantId =
+    offerForm.restaurantId || (approvedRestaurants.length === 1 ? approvedRestaurants[0].id : "");
 
   let plannerEstimate: any = null;
   let plannerComparisons: any[] = [];
@@ -539,6 +647,14 @@ export default function Home() {
   } catch (caught) {
     plannerError = (caught as Error).message;
   }
+  const modalOfferState =
+    modal?.type === "offer"
+      ? discoverOfferState(
+          modal.offer,
+          effectiveNowMs,
+          role === "diner" ? dinerClaimsByOfferId.get(modal.offer.offer_id) : undefined,
+        )
+      : null;
 
   const plannerDiscount = Math.min(
     80,
@@ -550,6 +666,7 @@ export default function Home() {
     try {
       const payload = {
         ...offerForm,
+        restaurantId: currentOfferRestaurantId,
         percent: Number(offerForm.percent),
         capacity: Number(offerForm.capacity),
         start: localDateTimeToUtcIso(offerForm.start),
@@ -585,9 +702,9 @@ export default function Home() {
       ...draft,
       restaurantId: offerForm.restaurantId || draft.restaurantId,
     });
-    scrollToSection("publish-offer");
+    setPublishDrawerOpen(true);
     toast.success(
-      "Planner values copied. Choose an approved restaurant, set the dining window and terms, then publish when ready.",
+      "Planner values copied. Review the restaurant, dining window and terms in the publish drawer before you publish.",
     );
   }
 
@@ -668,52 +785,67 @@ export default function Home() {
 
         {view === "discover" ? (
           <>
-            <section className="discovery-heading">
-              <div>
-                <p className="eyebrow">GOOD FOOD. BETTER TIMING.</p>
+            <section className="discovery-stage">
+              <div className="discovery-copy">
+                <p className="eyebrow">MELBOURNE AFTER HOURS</p>
                 <h1>
-                  Your next favourite table.
+                  Good food.
                   <br />
-                  <span>For a little less.</span>
+                  Better after hours.
                 </h1>
-                <p className="muted">Discover Melbourne dining deals outside the rush.</p>
+                <p className="discovery-intro">Find Melbourne dining offers outside the rush.</p>
+                <div className="searchbar">
+                  <Search size={21} />
+                  <input
+                    aria-label="Search restaurants"
+                    placeholder="A cuisine, a neighbourhood, a craving..."
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                  <span className="search-location">
+                    <MapPin size={16} /> Melbourne
+                  </span>
+                </div>
+
+                <Tabs value={cuisine} onValueChange={setCuisine}>
+                  <TabsList className="cuisine-list">
+                    {["All food", "Italian", "Indian", "Asian"].map((item) => (
+                      <TabsTrigger key={item} value={item}>
+                        {item}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
               </div>
-              <div className="stamp">
-                <span>MORE TASTE</span>
-                <Utensils size={25} />
-                <span>LESS SPEND</span>
+
+              <div className="discovery-visual-panel">
+                <DiscoveryCanvas paused={discoveryAnimationPaused} />
+                <div className="visual-panel-copy">
+                  <div>
+                    <p className="visual-label">Atmosphere</p>
+                    <p className="muted">
+                      Warm table lights gathering before service. Decorative only, with reduced-motion and pause
+                      controls built in.
+                    </p>
+                  </div>
+                  <button
+                    className="secondary small"
+                    aria-pressed={discoveryAnimationPaused}
+                    onClick={() => setDiscoveryAnimationPaused((current) => !current)}
+                  >
+                    {discoveryAnimationPaused ? <Play size={15} /> : <Pause size={15} />}
+                    {discoveryAnimationPaused ? "Resume motion" : "Pause motion"}
+                  </button>
+                </div>
               </div>
             </section>
 
-            <div className="searchbar">
-              <Search size={21} />
-              <input
-                aria-label="Search restaurants"
-                placeholder="A cuisine, a neighbourhood, a craving..."
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              <span className="search-location">
-                <MapPin size={16} /> Melbourne
-              </span>
-            </div>
-
-            <Tabs value={cuisine} onValueChange={setCuisine}>
-              <TabsList className="cuisine-list">
-                {["All food", "Italian", "Indian", "Asian"].map((item) => (
-                  <TabsTrigger key={item} value={item}>
-                    {item}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-
-            <div className="section-heading">
+            <div className="section-heading discovery-results-heading">
               <div>
-                <h2>Good things come off-peak</h2>
-                <p className="muted">Claim a deal. Bring your appetite.</p>
+                <h2>Tonight&apos;s off-peak openings</h2>
+                <p className="muted">Real offer windows, real capacity, and state cues driven by live data.</p>
               </div>
-              <span className="muted">{results.length} offers</span>
+              <span className="muted">{results.length} visible offers</span>
             </div>
 
             {loading ? (
@@ -741,26 +873,45 @@ export default function Home() {
                     </button>
                     <div className="card-body">
                       <div className="row">
-                        <h3>{restaurant.name}</h3>
-                        <ArrowUpRight size={20} />
-                      </div>
-                      <p className="muted location">
-                        <MapPin size={14} />
-                        {restaurant.suburb} <span>&middot;</span> {restaurant.cuisine}
-                      </p>
-                      <p className="card-description">{restaurant.description}</p>
-                      <div className="time-line">
-                        <Clock size={15} />
-                        <span>
-                          {date(restaurant.start)} - {date(restaurant.end)}
-                          <small>Melbourne time</small>
+                        <div>
+                          <h3>{restaurant.name}</h3>
+                          <p className="muted location">
+                            <MapPin size={14} />
+                            {restaurant.suburb} <Dot size={14} /> {restaurant.cuisine}
+                          </p>
+                        </div>
+                        <span className={`pill offer-pill ${restaurant.discoveryState.key}`}>
+                          {restaurant.discoveryState.label}
                         </span>
                       </div>
+                      <p className="card-description">{restaurant.description}</p>
+                      <div className="offer-meta-grid">
+                        <div className="time-line">
+                          <Clock size={15} />
+                          <span>
+                            {date(restaurant.start)} - {date(restaurant.end)}
+                            <small>Melbourne time</small>
+                          </span>
+                        </div>
+                        <div className="offer-terms">
+                          <strong>Terms</strong>
+                          <p>{restaurant.terms}</p>
+                        </div>
+                      </div>
                       <div className="card-bottom">
-                        <span>{Math.max(0, restaurant.capacity - restaurant.claimed)} claims left</span>
-                        <button onClick={() => open({ type: "offer", offer: restaurant })}>
-                          View offer <ArrowRight size={16} />
-                        </button>
+                        <div>
+                          <span>{restaurant.discoveryState.detail}</span>
+                          <small>{restaurant.claimed} claimed so far</small>
+                        </div>
+                        {restaurant.discoveryState.ctaMode === "claims" ? (
+                          <button onClick={() => navigate("claims")}>
+                            View my offer <ArrowRight size={16} />
+                          </button>
+                        ) : (
+                          <button onClick={() => open({ type: "offer", offer: restaurant })}>
+                            View details <ArrowRight size={16} />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -783,18 +934,20 @@ export default function Home() {
               </div>
             )}
 
-            <section className="loyalty-banner">
-              <div className="reward-icon">
-                <Gift size={28} />
-              </div>
-              <div>
-                <h3>Your appetite has its rewards.</h3>
-                <p>Earn 1 point per $1 spent. Turn 500 points into $10 dining credit.</p>
-              </div>
-              <button onClick={() => go("wallet")}>
-                Explore rewards <ArrowUpRight size={18} />
-              </button>
-            </section>
+            {!role || role === "diner" ? (
+              <section className="loyalty-banner">
+                <div className="reward-icon">
+                  <Gift size={28} />
+                </div>
+                <div>
+                  <h3>Your appetite has its rewards.</h3>
+                  <p>Earn 1 point per $1 spent. Turn 500 points into $10 dining credit.</p>
+                </div>
+                <button onClick={() => go("wallet")}>
+                  Explore rewards <ArrowUpRight size={18} />
+                </button>
+              </section>
+            ) : null}
 
             <p className="demo-note">Hackathon prototype · Sample restaurants · Simulated verification and payments</p>
           </>
@@ -889,21 +1042,21 @@ export default function Home() {
 
         {view === "restaurant" && user?.role === "restaurant" ? (
           <section className="restaurant-dashboard">
-            <div className="dashboard-hero">
+            <div className="dashboard-titlebar">
               <div>
                 <p className="eyebrow">RESTAURANT DASHBOARD</p>
-                <h1>Your quieter hours, planned with intent.</h1>
+                <h1>Service planning for the quieter window.</h1>
                 <p className="muted">
-                  Build an offer around transparent unit economics, then publish it only after choosing the restaurant,
-                  dining window and terms.
+                  Use the planner to test offer economics, then publish only after reviewing the real dining window,
+                  restaurant and terms.
                 </p>
               </div>
               <div className="dashboard-actions">
                 <button className="primary" onClick={() => scrollToSection("offer-planner")}>
                   Plan an offer <ArrowRight size={16} />
                 </button>
-                <button className="secondary" onClick={() => scrollToSection("publish-offer")}>
-                  Publish manually
+                <button className="secondary" onClick={() => setPublishDrawerOpen(true)}>
+                  Create manually
                 </button>
                 <button className="secondary" onClick={() => scrollToSection("bill-preparation")}>
                   Prepare a bill
@@ -939,7 +1092,7 @@ export default function Home() {
                 <div className="planner-header">
                   <div>
                     <p className="eyebrow">OFFER ECONOMICS PLANNER</p>
-                    <h2>Plan the offer before you publish it</h2>
+                    <h2>Model one additional diner at a time, then scale it up carefully</h2>
                   </div>
                   <button className="text-button" onClick={() => setPlannerForm(examplePlannerInputs)}>
                     Use example inputs
@@ -949,90 +1102,106 @@ export default function Home() {
                   Estimates based on your inputs. Contribution excludes fixed costs and assumes these diners are
                   additional business. Target diners are not a forecast.
                 </p>
-                <p className="notice subtle">
-                  Example inputs only, not restaurant data. This prototype maps one claim to one diner; it is not a
-                  reservation or party-size system.
-                </p>
+                {usingPlannerExample ? (
+                  <p className="notice subtle">
+                    Example inputs only, not restaurant data. This prototype maps one claim to one diner; it is not a
+                    reservation or party-size system.
+                  </p>
+                ) : null}
 
-                <div className="planner-form-grid">
-                  {plannerInput(
-                    "Target number of additional diners",
-                    "targetDiners",
-                    "number",
-                    "10",
-                    "Used only for planning and as a suggested claim capacity.",
-                  )}
-                  {plannerInput(
-                    "Expected original food bill per diner (AUD)",
-                    "originalBill",
-                    "number",
-                    "50.00",
-                  )}
-                  {plannerInput(
-                    "Estimated variable cost per diner (AUD)",
-                    "variableCost",
-                    "number",
-                    "15.00",
-                    "For ingredients and other costs caused by serving that diner.",
-                  )}
-                  <label className="field field-span">
-                    <span>Discount percentage</span>
-                    <div className="planner-discount-row">
-                      <Slider
-                        min={1}
-                        max={80}
-                        step={1}
-                        value={[plannerDiscount]}
-                        onValueChange={([value]) =>
-                          setPlannerForm({
-                            ...plannerForm,
-                            discount: String(value),
-                          })
-                        }
-                        aria-label="Discount percentage"
-                        className="planner-slider"
-                      />
-                      <input
-                        type="number"
-                        min="1"
-                        max="80"
-                        step="1"
-                        value={plannerForm.discount}
-                        onChange={(event) =>
-                          setPlannerForm({
-                            ...plannerForm,
-                            discount: event.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                    <small className="field-note">The same 1-80% rule as live offers.</small>
-                  </label>
-                </div>
+                <div className="planner-workspace">
+                  <div className="planner-form-grid">
+                    {plannerInput(
+                      "Target number of additional diners",
+                      "targetDiners",
+                      "number",
+                      "10",
+                      "Used only for planning and as a suggested claim capacity.",
+                    )}
+                    {plannerInput(
+                      "Expected original food bill per diner (AUD)",
+                      "originalBill",
+                      "number",
+                      "50.00",
+                    )}
+                    {plannerInput(
+                      "Estimated variable cost per diner (AUD)",
+                      "variableCost",
+                      "number",
+                      "15.00",
+                      "For ingredients and other costs caused by serving that diner.",
+                    )}
+                    <label className="field field-span">
+                      <span>Discount percentage</span>
+                      <div className="planner-discount-row">
+                        <Slider
+                          min={1}
+                          max={80}
+                          step={1}
+                          value={[plannerDiscount]}
+                          onValueChange={([value]) =>
+                            setPlannerForm({
+                              ...plannerForm,
+                              discount: String(value),
+                            })
+                          }
+                          aria-label="Discount percentage"
+                          className="planner-slider"
+                        />
+                        <input
+                          type="number"
+                          min="1"
+                          max="80"
+                          step="1"
+                          value={plannerForm.discount}
+                          onChange={(event) =>
+                            setPlannerForm({
+                              ...plannerForm,
+                              discount: event.target.value,
+                            })
+                          }
+                        />
+                      </div>
+                      <small className="field-note">The same 1-80% rule as live offers.</small>
+                    </label>
+                  </div>
 
-                {plannerError ? <p className="planner-error">{plannerError}</p> : null}
+                  <div className="planner-outputs">
+                    {plannerError ? (
+                      <p className="planner-error">{plannerError}</p>
+                    ) : (
+                      <>
+                        <div className="planner-kpi">
+                          <span>Estimated total contribution</span>
+                          <strong>{money(plannerEstimate?.totalContribution ?? 0)}</strong>
+                          <small>
+                            Assuming {plannerEstimate?.targetDiners ?? 0} additional diners all attend and spend the
+                            expected amount.
+                          </small>
+                        </div>
 
-                <div className="planner-estimate-grid">
-                  <EstimateCard label="Diner bill after discount" value={money(plannerEstimate?.discounted ?? 0)} />
-                  <EstimateCard label="Platform commission" value={money(plannerEstimate?.commission ?? 0)} />
-                  <EstimateCard label="Restaurant receipts" value={money(plannerEstimate?.restaurantNet ?? 0)} />
-                  <EstimateCard
-                    label="Contribution per additional diner"
-                    value={money(plannerEstimate?.contributionPerDiner ?? 0)}
-                    tone={plannerEstimate?.negativeContribution ? "negative" : "default"}
-                  />
-                  <EstimateCard
-                    label="Estimated total contribution"
-                    value={money(plannerEstimate?.totalContribution ?? 0)}
-                    tone={plannerEstimate?.negativeContribution ? "negative" : "default"}
-                  />
+                        <PlannerComposition estimate={plannerEstimate} />
+
+                        <div className="planner-estimate-grid">
+                          <EstimateCard label="Diner bill after discount" value={money(plannerEstimate?.discounted ?? 0)} />
+                          <EstimateCard label="Platform commission" value={money(plannerEstimate?.commission ?? 0)} />
+                          <EstimateCard label="Restaurant receipts" value={money(plannerEstimate?.restaurantNet ?? 0)} />
+                          <EstimateCard
+                            label="Contribution per additional diner"
+                            value={money(plannerEstimate?.contributionPerDiner ?? 0)}
+                            tone={plannerEstimate?.negativeContribution ? "negative" : "default"}
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className="planner-comparison">
                   <div className="section-heading compact">
                     <div>
-                      <h3>Compare a few discount options</h3>
-                      <p className="muted">Same bill, same cost assumptions, different trade-offs.</p>
+                      <h3>Discount comparison</h3>
+                      <p className="muted">Same assumptions, different diner price and contribution trade-offs.</p>
                     </div>
                   </div>
                   <div className="planner-comparison-grid">
@@ -1058,8 +1227,8 @@ export default function Home() {
                           <strong>{money(comparison.discounted)}</strong>
                         </div>
                         <div className="comparison-metric">
-                          <span>Restaurant receipts</span>
-                          <strong>{money(comparison.restaurantNet)}</strong>
+                          <span>Commission</span>
+                          <strong>{money(comparison.commission)}</strong>
                         </div>
                         <div className="comparison-metric">
                           <span>Contribution per diner</span>
@@ -1075,69 +1244,74 @@ export default function Home() {
                     Create this offer <ArrowRight size={16} />
                   </button>
                   <p className="muted">
-                    Planning stays local to this page. Nothing is published until you review the form below and publish
-                    explicitly.
+                    Planning stays local to this page. The publish drawer only prefills discount and capacity; you
+                    still choose an approved restaurant, a dining window and final terms before publishing.
                   </p>
                 </div>
               </section>
 
-              <section id="publish-offer" className="panel publish-panel">
-                <div className="section-heading compact">
-                  <div>
-                    <p className="eyebrow">PUBLISH OFFER</p>
-                    <h2>Review and publish</h2>
-                  </div>
-                </div>
-                <form onSubmit={submitOffer}>
-                  <label className="field">
-                    <span>Restaurant</span>
-                    <Select
-                      required
-                      value={offerForm.restaurantId}
-                      onValueChange={(value) =>
-                        setOfferForm({
-                          ...offerForm,
-                          restaurantId: value,
-                        })
-                      }
-                    >
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Choose an approved restaurant" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {approvedRestaurants.map((restaurant: any) => (
-                          <SelectItem key={restaurant.id} value={restaurant.id}>
-                            {restaurant.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </label>
-                  {offerInput("Discount percent (1-80)", "percent", "number", "30")}
-                  {offerInput("Maximum claims", "capacity", "number", "20")}
-                  {offerInput("Starts (device-local time)", "start", "datetime-local")}
-                  {offerInput("Ends (device-local time)", "end", "datetime-local")}
-                  <label className="field">
-                    <span>Offer terms</span>
-                    <Textarea
-                      value={offerForm.terms}
-                      onChange={(event) =>
-                        setOfferForm({
-                          ...offerForm,
-                          terms: event.target.value,
-                        })
-                      }
-                    />
-                  </label>
-                  <p className="notice">
-                    We convert your device-local times to UTC. Diners see them in Melbourne time. One claim maps to one
-                    diner in this prototype; it is not a reservation or party-size system.
+              <aside className="restaurant-side-panel">
+                <section className="panel side-action-panel">
+                  <p className="eyebrow">NEXT STEPS</p>
+                  <h2>Move from planning to service</h2>
+                  <p className="muted">
+                    Keep the planner in view, then open the publish drawer only when the economics, timing and terms
+                    feel right.
                   </p>
-                  <button className="primary full" disabled={busy}>
-                    Publish offer
-                  </button>
-                </form>
-              </section>
+                  <div className="dashboard-action-stack">
+                    <button className="primary full" onClick={() => setPublishDrawerOpen(true)}>
+                      Open publish drawer
+                    </button>
+                    <button className="secondary full" onClick={() => scrollToSection("bill-preparation")}>
+                      Go to bill preparation
+                    </button>
+                  </div>
+                </section>
+
+                <section className="panel side-action-panel">
+                  <div className="section-heading compact">
+                    <div>
+                      <h2>Offer states</h2>
+                      <p className="muted">Actual statuses come from live timing, pause state and claim counts.</p>
+                    </div>
+                  </div>
+                  <div className="offer-state-grid compact-states">
+                    <OfferStateColumn
+                      title="Active"
+                      count={activeOffers.length}
+                      emptyText="No live offers right now."
+                      offers={activeOffers}
+                      busy={busy}
+                      onToggle={(id: string) => act("toggleOffer", { id }, false)}
+                    />
+                    <OfferStateColumn
+                      title="Upcoming"
+                      count={upcomingOffers.length}
+                      emptyText="No upcoming offers yet."
+                      offers={upcomingOffers}
+                      busy={busy}
+                      onToggle={(id: string) => act("toggleOffer", { id }, false)}
+                    />
+                    <OfferStateColumn
+                      title="Paused"
+                      count={pausedOffers.length}
+                      emptyText="No paused offers."
+                      offers={pausedOffers}
+                      busy={busy}
+                      onToggle={(id: string) => act("toggleOffer", { id }, false)}
+                    />
+                    <OfferStateColumn
+                      title="Expired"
+                      count={expiredOffers.length}
+                      emptyText="No expired offers yet."
+                      offers={expiredOffers}
+                      busy={busy}
+                      onToggle={(id: string) => act("toggleOffer", { id }, false)}
+                      disableToggle
+                    />
+                  </div>
+                </section>
+              </aside>
             </div>
 
             <div className="restaurant-workbench">
@@ -1232,50 +1406,6 @@ export default function Home() {
                 )}
               </section>
             </div>
-
-            <section className="offer-state-board">
-              <div className="section-heading">
-                <div>
-                  <h2>Offer states</h2>
-                  <p className="muted">Actual statuses come from live timing, pause state and claim counts.</p>
-                </div>
-              </div>
-              <div className="offer-state-grid">
-                <OfferStateColumn
-                  title="Active"
-                  count={activeOffers.length}
-                  emptyText="No live offers right now."
-                  offers={activeOffers}
-                  busy={busy}
-                  onToggle={(id: string) => act("toggleOffer", { id }, false)}
-                />
-                <OfferStateColumn
-                  title="Upcoming"
-                  count={upcomingOffers.length}
-                  emptyText="No upcoming offers yet."
-                  offers={upcomingOffers}
-                  busy={busy}
-                  onToggle={(id: string) => act("toggleOffer", { id }, false)}
-                />
-                <OfferStateColumn
-                  title="Paused"
-                  count={pausedOffers.length}
-                  emptyText="No paused offers."
-                  offers={pausedOffers}
-                  busy={busy}
-                  onToggle={(id: string) => act("toggleOffer", { id }, false)}
-                />
-                <OfferStateColumn
-                  title="Expired"
-                  count={expiredOffers.length}
-                  emptyText="No expired offers yet."
-                  offers={expiredOffers}
-                  busy={busy}
-                  onToggle={(id: string) => act("toggleOffer", { id }, false)}
-                  disableToggle
-                />
-              </div>
-            </section>
 
             <section className="panel">
               <div className="section-heading compact">
@@ -1395,6 +1525,72 @@ export default function Home() {
           </div>
         </footer>
       </main>
+
+      <Drawer direction="right" open={publishDrawerOpen} onOpenChange={setPublishDrawerOpen}>
+        <DrawerContent className="publish-drawer">
+          <div className="publish-drawer-inner">
+            <DrawerTitle>Publish offer</DrawerTitle>
+            <DrawerDescription>
+              Review the approved restaurant, dining window and terms before publishing. Prefill never publishes
+              automatically.
+            </DrawerDescription>
+            <form id="publish-offer" onSubmit={submitOffer}>
+              <label className="field">
+                <span>Restaurant</span>
+                <Select
+                  required
+                  value={currentOfferRestaurantId}
+                  onValueChange={(value) =>
+                    setOfferForm({
+                      ...offerForm,
+                      restaurantId: value,
+                    })
+                  }
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Choose an approved restaurant" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {approvedRestaurants.map((restaurant: any) => (
+                      <SelectItem key={restaurant.id} value={restaurant.id}>
+                        {restaurant.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+              {offerInput("Discount percent (1-80)", "percent", "number", "30")}
+              {offerInput("Maximum claims", "capacity", "number", "20")}
+              {offerInput("Starts (device-local time)", "start", "datetime-local")}
+              {offerInput("Ends (device-local time)", "end", "datetime-local")}
+              <label className="field">
+                <span>Offer terms</span>
+                <Textarea
+                  value={offerForm.terms}
+                  onChange={(event) =>
+                    setOfferForm({
+                      ...offerForm,
+                      terms: event.target.value,
+                    })
+                  }
+                />
+              </label>
+              <p className="notice">
+                We convert your device-local times to UTC. Diners see them in Melbourne time. One claim maps to one
+                diner in this prototype; it is not a reservation or party-size system.
+              </p>
+              <div className="drawer-actions">
+                <button type="button" className="secondary" onClick={() => setPublishDrawerOpen(false)}>
+                  Keep planning
+                </button>
+                <button className="primary" disabled={busy}>
+                  Publish offer
+                </button>
+              </div>
+            </form>
+          </div>
+        </DrawerContent>
+      </Drawer>
 
       <Dialog
         open={!!modal}
@@ -1546,10 +1742,18 @@ export default function Home() {
                 {date(modal.offer.start)} - {date(modal.offer.end)} (Melbourne)
               </p>
               <p className="notice">{modal.offer.terms}</p>
+              <p className="muted">{modalOfferState?.detail}</p>
               <button
                 className="primary full"
-                disabled={busy || modal.offer.claimed >= modal.offer.capacity}
+                disabled={busy || (!modalOfferState || (modalOfferState.ctaMode !== "claims" && !modalOfferState.claimable))}
                 onClick={async () => {
+                  const state = modalOfferState;
+                  if (!state) return;
+                  if (state.ctaMode === "claims") {
+                    setModal(null);
+                    navigate("claims");
+                    return;
+                  }
                   if (!user) {
                     open({ type: "login" });
                     return;
@@ -1557,9 +1761,11 @@ export default function Home() {
                   if (await act("claim", { id: modal.offer.offer_id })) navigate("claims");
                 }}
               >
-                {modal.offer.claimed >= modal.offer.capacity
-                  ? "Fully claimed"
-                  : `Claim ${modal.offer.percent}% off`}
+                {modalOfferState?.ctaMode === "claims"
+                  ? modalOfferState.cta
+                  : !modalOfferState?.claimable
+                    ? modalOfferState?.label
+                    : `Claim ${modal.offer.percent}% off`}
               </button>
             </>
           ) : null}
@@ -1672,6 +1878,60 @@ function EstimateCard({ label, value, tone = "default" }: any) {
       <span>{label}</span>
       <strong>{value}</strong>
     </article>
+  );
+}
+
+function PlannerComposition({ estimate }: any) {
+  if (!estimate) return null;
+
+  const discounted = Math.max(1, estimate.discounted);
+  const variableCostCovered = Math.min(estimate.variableCost, estimate.restaurantNet);
+  const shortfall = Math.max(0, estimate.variableCost - estimate.restaurantNet);
+  const positiveContribution = Math.max(0, estimate.contributionPerDiner);
+
+  return (
+    <section className="planner-visual" aria-label="Planner composition">
+      <div className="section-heading compact">
+        <div>
+          <h3>Discounted bill composition</h3>
+          <p className="muted">
+            Discounted bill split into platform commission, estimated variable cost and estimated contribution.
+          </p>
+        </div>
+      </div>
+      <div className="planner-visual-bar" aria-hidden="true">
+        <span
+          className="planner-segment commission"
+          style={{ width: `${(estimate.commission / discounted) * 100}%` }}
+        />
+        <span
+          className="planner-segment variable"
+          style={{ width: `${(variableCostCovered / discounted) * 100}%` }}
+        />
+        {positiveContribution > 0 ? (
+          <span
+            className="planner-segment contribution"
+            style={{ width: `${(positiveContribution / discounted) * 100}%` }}
+          />
+        ) : null}
+      </div>
+      <div className="planner-visual-legend">
+        <Metric label="Commission" value={money(estimate.commission)} />
+        <Metric label="Estimated variable cost" value={money(estimate.variableCost)} />
+        <Metric
+          label={estimate.negativeContribution ? "Contribution per diner" : "Estimated contribution"}
+          value={money(estimate.contributionPerDiner)}
+        />
+      </div>
+      {shortfall > 0 ? (
+        <div className="planner-shortfall">
+          <strong>Estimated shortfall {money(shortfall)}</strong>
+          <p className="muted">
+            Variable cost exceeds estimated restaurant receipts for this diner, so the shortfall is shown separately.
+          </p>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
