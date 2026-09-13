@@ -64,6 +64,8 @@ import {
 } from "@/lib/discovery-core.js";
 import { localDateTimeToUtcIso } from "@/lib/offer-time";
 import { DiscoveryShowcase } from "@/components/discovery-showcase";
+import { AnimatedNumber } from "@/components/animated-number";
+import { AmbientBackdrop } from "@/components/ambient-backdrop";
 
 type ApiResult = { error?: string; [key: string]: unknown };
 
@@ -110,6 +112,7 @@ const date = (value: string) =>
     hour: "numeric",
     minute: "2-digit",
   });
+const wholeNumber = (value: number) => Math.round(value).toLocaleString("en-AU");
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -751,6 +754,7 @@ export default function Home() {
 
   return (
     <>
+      <AmbientBackdrop />
       <Toaster position="top-center" richColors closeButton />
       <header className="topbar">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
@@ -1023,7 +1027,7 @@ export default function Home() {
             )}
 
             {!role || role === "diner" ? (
-              <section className="loyalty-banner">
+              <section className="loyalty-banner spotlight-panel page-reveal">
                 <div className="reward-icon">
                   <Gift size={28} />
                 </div>
@@ -1097,11 +1101,11 @@ export default function Home() {
               text={`${user?.name ?? "Your"}'s dining wallet`}
             />
             <div className="wallet-grid">
-              <section className="wallet-main">
+              <section className="wallet-main spotlight-panel page-reveal">
                 <Gift size={30} />
                 <p>Loyalty balance</p>
                 <h2>
-                  {data.balance.points}
+                  <AnimatedNumber value={data.balance.points} format={wholeNumber} />
                   <span> points</span>
                 </h2>
                 <Progress value={Math.min(100, data.balance.points / 5)} className="reward-progress" />
@@ -1114,10 +1118,12 @@ export default function Home() {
                   Exchange 500 points for $10
                 </button>
               </section>
-              <section className="panel">
+              <section className="panel spotlight-panel page-reveal">
                 <Wallet />
                 <h3>Available dining credit</h3>
-                <div className="big-number">{money(data.balance.credit)}</div>
+                <div className="big-number">
+                  <AnimatedNumber value={data.balance.credit} format={money} />
+                </div>
                 <p className="muted">
                   Apply your credit when paying your next bill. Points are earned on the amount you pay after credit.
                 </p>
@@ -1154,29 +1160,33 @@ export default function Home() {
 
             <div className="restaurant-summary-grid">
               <SummaryCard
-                value={money(sum("restaurant_net"))}
+                value={sum("restaurant_net")}
+                format={money}
                 label="Net restaurant earnings"
                 detail="Completed payments after the 10% platform commission."
               />
               <SummaryCard
                 value={data.transactions.length}
+                format={wholeNumber}
                 label="Completed payments"
                 detail="Receipts recorded for your restaurant accounts."
               />
               <SummaryCard
                 value={availableClaims}
+                format={wholeNumber}
                 label="Available claims on live offers"
                 detail="Remaining claim slots across currently valid active offers."
               />
               <SummaryCard
                 value={awaitingBillClaims.length}
+                format={wholeNumber}
                 label="Unpaid claims awaiting bill prep"
                 detail="Claimed diners who still need a bill prepared by staff."
               />
             </div>
 
             <div className="restaurant-dashboard-grid">
-              <section id="offer-planner" className="panel planner-panel">
+              <section id="offer-planner" className="panel planner-panel spotlight-panel page-reveal">
                 <div className="planner-header">
                   <div>
                     <p className="eyebrow">OFFER ECONOMICS PLANNER</p>
@@ -1339,7 +1349,7 @@ export default function Home() {
               </section>
 
               <aside className="restaurant-side-panel">
-                <section className="panel side-action-panel">
+                <section className="panel side-action-panel spotlight-panel page-reveal">
                   <p className="eyebrow">NEXT STEPS</p>
                   <h2>Move from planning to service</h2>
                   <p className="muted">
@@ -1356,7 +1366,7 @@ export default function Home() {
                   </div>
                 </section>
 
-                <section className="panel side-action-panel">
+                <section className="panel side-action-panel spotlight-panel page-reveal">
                   <div className="section-heading compact">
                     <div>
                       <h2>Offer states</h2>
@@ -1403,7 +1413,7 @@ export default function Home() {
             </div>
 
             <div className="restaurant-workbench">
-              <section id="bill-preparation" className="panel">
+              <section id="bill-preparation" className="panel spotlight-panel page-reveal">
                 <div className="section-heading compact">
                   <div>
                     <h2>Bill preparation</h2>
@@ -1447,7 +1457,7 @@ export default function Home() {
                 </form>
               </section>
 
-              <section className="panel">
+              <section className="panel spotlight-panel page-reveal">
                 <div className="section-heading compact">
                   <div>
                     <h2>Claim queue</h2>
@@ -1495,7 +1505,7 @@ export default function Home() {
               </section>
             </div>
 
-            <section className="panel">
+            <section className="panel spotlight-panel page-reveal">
               <div className="section-heading compact">
                 <div>
                   <h2>Partner restaurants</h2>
@@ -1521,7 +1531,7 @@ export default function Home() {
               </div>
             </section>
 
-            <section className="panel">
+            <section className="panel spotlight-panel page-reveal">
               <div className="section-heading compact">
                 <div>
                   <h2>Transactions</h2>
@@ -1545,13 +1555,14 @@ export default function Home() {
             />
             <Stats
               items={[
-                [
-                  data.managed.filter((restaurant: any) => restaurant.status === "approved").length,
-                  "Approved restaurants",
-                ],
-                [money(sum("paid")), "Diner payments"],
-                [money(sum("commission")), "Gross commission"],
-                [money(sum("credit")), "Platform credit funded"],
+                {
+                  value: data.managed.filter((restaurant: any) => restaurant.status === "approved").length,
+                  format: wholeNumber,
+                  label: "Approved restaurants",
+                },
+                { value: sum("paid"), format: money, label: "Diner payments" },
+                { value: sum("commission"), format: money, label: "Gross commission" },
+                { value: sum("credit"), format: money, label: "Platform credit funded" },
               ]}
             />
             <h2 className="spaced">Restaurant applications & partners</h2>
@@ -1948,7 +1959,7 @@ function RestaurantFields({ modalInput }: any) {
 
 function PageTitle({ eyebrow, title, text }: any) {
   return (
-    <div className="page-heading">
+    <div className="page-heading page-reveal">
       <p className="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
       <p className="muted">{text}</p>
@@ -1958,7 +1969,7 @@ function PageTitle({ eyebrow, title, text }: any) {
 
 function Empty({ text, action }: any) {
   return (
-    <div className="empty-state">
+    <div className="empty-state spotlight-panel page-reveal">
       <Ticket />
       <h3>Nothing here just yet</h3>
       <p>{text}</p>
@@ -1972,20 +1983,24 @@ function Empty({ text, action }: any) {
 function Stats({ items }: any) {
   return (
     <div className="stats">
-      {items.map(([value, label]: any) => (
-        <div className="panel" key={label}>
-          <div className="big-number">{value}</div>
-          <p className="muted">{label}</p>
+      {items.map((item: any) => (
+        <div className="panel spotlight-panel stat-card" key={item.label}>
+          <div className="big-number">
+            <AnimatedNumber value={item.value} format={item.format} />
+          </div>
+          <p className="muted">{item.label}</p>
         </div>
       ))}
     </div>
   );
 }
 
-function SummaryCard({ value, label, detail }: any) {
+function SummaryCard({ value, format, label, detail }: any) {
   return (
-    <article className="panel summary-card">
-      <div className="big-number">{value}</div>
+    <article className="panel spotlight-panel summary-card">
+      <div className="big-number">
+        <AnimatedNumber value={value} format={format} />
+      </div>
       <h3>{label}</h3>
       <p className="muted">{detail}</p>
     </article>

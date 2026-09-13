@@ -32,6 +32,7 @@ const TRANSITION_MS = 300;
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
 
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
 
@@ -147,6 +148,7 @@ export function DiscoveryShowcase({
       timeoutRef.current = null;
     }, TRANSITION_MS);
   }, [prefersReducedMotion, selectedOffer]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const visibleOffer = transitionState.currentOffer;
   const leavingOffer = transitionState.outgoingOffer;
