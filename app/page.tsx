@@ -572,6 +572,7 @@ export default function Home() {
           ];
 
   const nowMs = data.serverTime ? new Date(data.serverTime).getTime() : 0;
+  const effectiveNowMs = nowMs || 0;
   const restaurantOffers = role === "restaurant" ? data.offers : [];
   const restaurantClaims = role === "restaurant" ? data.claims : [];
   const approvedRestaurants = data.managed.filter((restaurant: any) => restaurant.status === "approved");
@@ -631,7 +632,6 @@ export default function Home() {
     (left: any, right: any) => new Date(right.created).getTime() - new Date(left.created).getTime(),
   );
   const usingPlannerExample = plannerInputsMatchExample(plannerForm);
-  const effectiveNowMs = nowMs || 0;
   const currentOfferRestaurantId =
     offerForm.restaurantId || (approvedRestaurants.length === 1 ? approvedRestaurants[0].id : "");
 
