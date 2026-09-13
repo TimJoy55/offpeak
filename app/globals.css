@@ -840,7 +840,8 @@ p {
   align-items: start;
   justify-content: space-between;
   padding: 18px;
-  z-index: 2;
+  /* Keep the visible navigation controls above the full-card offer overlay. */
+  z-index: 3;
   pointer-events: none;
 }
 
