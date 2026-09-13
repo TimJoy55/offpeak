@@ -44,21 +44,17 @@ The integration tests require the running API from step 5; they are not a pure u
 
 Do not apply the same migration repeatedly to the same local state directory. For isolated verification, use a different `--persist-to` path such as `.wrangler/state-readiness-20260913` so your existing development database remains untouched. When schema changes are made, regenerate migrations with `npm run db:generate` and commit the updated `drizzle/` SQL and metadata.
 
-`.openai/hosting.json` declares the logical `DB` binding for the reserved Sites project. The built app is a Cloudflare Worker with a D1 binding, so a generic static or Next.js host is not supported. Use the production Worker template, `wrangler.production.jsonc`, after creating a separate remote D1 database.
+The repository now tracks the logical application binding configuration in `build/hosting-config.ts`. Local `.openai/hosting.json` can still override that metadata for workstation-only Sites tooling, but Cloudflare Git-connected builds no longer require the ignored `.openai/` directory. The built app is a Cloudflare Worker with a D1 binding, so a generic static or Next.js host is not supported.
 
 ## Deployment preparation
 
-Do not use `.wrangler/state` or either isolated test state for production. A new remote D1 database starts empty, so no automated-test records are copied.
+Do not use `.wrangler/state` or either isolated test state for production. The current production target uses a separate remote D1 database, so no automated-test records are copied from local state.
 
 1. Authenticate Wrangler with a Cloudflare account that can manage Workers and D1, using an interactive login or a secret CI token with only the required account permissions. The app itself has no runtime environment variables or secrets.
-2. Build: `npm run build`
-3. Create a new Oceania-hosted D1 database and add its binding to the production template. Choose a unique database name if the example is already taken:
-   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 create offpeak-production --location oc --binding DB --update-config --config wrangler.production.jsonc`
-4. Apply the checked-in migration to that new remote database exactly once:
-   `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute offpeak-production --remote --file drizzle/0000_careful_major_mapleleaf.sql`
-5. Deploy the built Worker and static assets:
+2. Cloudflare build command: `npm run build`
+3. Deployment command, explicitly using the production Worker config with the real D1 binding already recorded in `wrangler.production.jsonc`:
    `node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js deploy --config wrangler.production.jsonc`
-6. Open the `workers.dev` URL printed by Wrangler. Its first request initializes the demo accounts, three fictional restaurants, and temporary offers in the new remote D1 database.
+4. Open the `workers.dev` URL printed by Wrangler. Its first request initializes the demo accounts, three fictional restaurants, and temporary offers in the already-migrated remote D1 database.
 
 The default Worker URL is public. The GitHub repository can remain private; a public app URL is appropriate for judge access. Do not add Cloudflare Access unless judges are separately provisioned, because it would block unauthenticated diner sign-in.
 

@@ -1,8 +1,18 @@
 {
-  "name": "offpeak-melbourne-2026",
-  "main": "./dist/server/index.js",
-  "compatibility_date": "2026-05-15",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": { "directory": "./dist/client" },
-  "d1_databases": []
+	"name": "offpeak-melbourne-2026",
+	"main": "./dist/server/index.js",
+	"compatibility_date": "2026-05-15",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": "./dist/client"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "offpeak-production",
+			"database_id": "37b51f13-8299-4d67-a731-90cc0e106d92"
+		}
+	]
 }
