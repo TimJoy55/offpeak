@@ -56,45 +56,101 @@ export function DiscoveryShowcase({
   const showcaseRef = useRef<HTMLDivElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
   const timeoutRef = useRef<number | null>(null);
+  const transitionTokenRef = useRef(0);
+  const currentOfferRef = useRef<DiscoveryOffer | null>(selectedOfferId ? offers.find((offer) => offer.offer_id === selectedOfferId) ?? null : null);
   const selectedIndex = Math.max(0, offers.findIndex((offer) => offer.offer_id === selectedOfferId));
   const selectedOffer = offers[selectedIndex] ?? null;
-  const [visibleOffer, setVisibleOffer] = useState<DiscoveryOffer | null>(selectedOffer);
-  const [leavingOffer, setLeavingOffer] = useState<DiscoveryOffer | null>(null);
-  const [transitioning, setTransitioning] = useState(false);
+  const [transitionState, setTransitionState] = useState<{
+    currentOffer: DiscoveryOffer | null;
+    outgoingOffer: DiscoveryOffer | null;
+    transitioning: boolean;
+  }>({
+    currentOffer: selectedOffer,
+    outgoingOffer: null,
+    transitioning: false,
+  });
+
+  function clearTransitionTimer() {
+    if (timeoutRef.current) {
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    transitionTokenRef.current += 1;
+  }
 
   useEffect(() => {
     return () => {
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
+      clearTransitionTimer();
     };
   }, []);
 
-  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!selectedOffer) {
-      setVisibleOffer(null);
-      setLeavingOffer(null);
-      setTransitioning(false);
+      clearTransitionTimer();
+      currentOfferRef.current = null;
+      setTransitionState({
+        currentOffer: null,
+        outgoingOffer: null,
+        transitioning: false,
+      });
       return;
     }
 
-    if (!visibleOffer || prefersReducedMotion || visibleOffer.offer_id === selectedOffer.offer_id) {
-      setVisibleOffer(selectedOffer);
-      setLeavingOffer(null);
-      setTransitioning(false);
+    if (prefersReducedMotion) {
+      clearTransitionTimer();
+      currentOfferRef.current = selectedOffer;
+      setTransitionState({
+        currentOffer: selectedOffer,
+        outgoingOffer: null,
+        transitioning: false,
+      });
       return;
     }
 
-    if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-    setLeavingOffer(visibleOffer);
-    setVisibleOffer(selectedOffer);
-    setTransitioning(true);
+    const currentOffer = currentOfferRef.current;
+
+    if (!currentOffer) {
+      currentOfferRef.current = selectedOffer;
+      setTransitionState({
+        currentOffer: selectedOffer,
+        outgoingOffer: null,
+        transitioning: false,
+      });
+      return;
+    }
+
+    if (currentOffer.offer_id === selectedOffer.offer_id) {
+      currentOfferRef.current = selectedOffer;
+      setTransitionState((state) => ({
+        currentOffer: selectedOffer,
+        outgoingOffer: state.outgoingOffer,
+        transitioning: state.transitioning,
+      }));
+      return;
+    }
+
+    clearTransitionTimer();
+    currentOfferRef.current = selectedOffer;
+    const token = transitionTokenRef.current;
+    setTransitionState({
+      currentOffer: selectedOffer,
+      outgoingOffer: currentOffer,
+      transitioning: true,
+    });
     timeoutRef.current = window.setTimeout(() => {
-      setLeavingOffer(null);
-      setTransitioning(false);
+      if (transitionTokenRef.current !== token) return;
+      setTransitionState((latest) => ({
+        currentOffer: latest.currentOffer,
+        outgoingOffer: null,
+        transitioning: false,
+      }));
       timeoutRef.current = null;
     }, TRANSITION_MS);
-  }, [prefersReducedMotion, selectedOffer, visibleOffer]);
-  /* eslint-enable react-hooks/set-state-in-effect */
+  }, [prefersReducedMotion, selectedOffer]);
+
+  const visibleOffer = transitionState.currentOffer;
+  const leavingOffer = transitionState.outgoingOffer;
+  const transitioning = transitionState.transitioning;
 
   function shiftSelection(direction: -1 | 1) {
     if (offers.length <= 1) return;
@@ -181,11 +237,14 @@ export function DiscoveryShowcase({
         </div>
 
         <div className="showcase-overlay-stack">
-          {leavingOffer ? <ShowcaseOverlay offer={leavingOffer} onOpenOffer={onOpenOffer} state="leaving" /> : null}
+          {leavingOffer ? (
+            <ShowcaseOverlay offer={leavingOffer} onOpenOffer={onOpenOffer} state="leaving" interactive={false} />
+          ) : null}
           <ShowcaseOverlay
             offer={visibleOffer}
             onOpenOffer={onOpenOffer}
             state={transitioning ? "entering" : "current"}
+            interactive
           />
         </div>
       </div>
@@ -238,13 +297,19 @@ function ShowcaseOverlay({
   offer,
   onOpenOffer,
   state,
+  interactive,
 }: {
   offer: DiscoveryOffer;
   onOpenOffer: (offer: DiscoveryOffer) => void;
   state: string;
+  interactive: boolean;
 }) {
   return (
-    <div className={`showcase-overlay ${state}`}>
+    <div
+      className={`showcase-overlay ${state}`}
+      aria-hidden={interactive ? undefined : true}
+      style={interactive ? undefined : { pointerEvents: "none" }}
+    >
       <div className="showcase-copy">
         <span className={`pill offer-pill ${offer.discoveryState.key}`}>{offer.discoveryState.label}</span>
         <h2>{offer.name}</h2>
@@ -270,9 +335,11 @@ function ShowcaseOverlay({
           })}
         </small>
       </div>
-      <button type="button" className="primary small showcase-action" onClick={() => onOpenOffer(offer)}>
-        {offer.discoveryState.ctaMode === "claims" ? "View my offer" : "View details"}
-      </button>
+      {interactive ? (
+        <button type="button" className="primary small showcase-action" onClick={() => onOpenOffer(offer)}>
+          {offer.discoveryState.ctaMode === "claims" ? "View my offer" : "View details"}
+        </button>
+      ) : null}
     </div>
   );
 }
