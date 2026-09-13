@@ -60,9 +60,10 @@ import {
 } from "@/lib/business";
 import {
   discoveryWindowMatches,
-  pickFeaturedDiscoveryOffer,
+  resolveSelectedDiscoveryOfferId,
 } from "@/lib/discovery-core.js";
 import { localDateTimeToUtcIso } from "@/lib/offer-time";
+import { DiscoveryShowcase } from "@/components/discovery-showcase";
 
 type ApiResult = { error?: string; [key: string]: unknown };
 
@@ -146,7 +147,7 @@ function offerState(offer: any, nowMs: number) {
   };
 }
 
-function discoverOfferState(offer: any, nowMs: number, existingClaim?: any) {
+function discoverOfferState(offer: any, nowMs: number, existingClaim?: any, viewerRole?: string) {
   const base = offerState(offer, nowMs);
   const remainingClaims = Math.max(0, Number(offer.capacity) - Number(offer.claimed));
 
@@ -191,6 +192,18 @@ function discoverOfferState(offer: any, nowMs: number, existingClaim?: any) {
       key: "soldout",
       label: "Sold out",
       detail: "All available claims have been taken",
+      cta: "View details",
+      ctaMode: "details",
+      claimable: false,
+    };
+  }
+
+  if (viewerRole && viewerRole !== "diner") {
+    return {
+      visible: true,
+      key: "restricted",
+      label: "Diner only",
+      detail: "Claiming requires a diner account.",
       cta: "View details",
       ctaMode: "details",
       claimable: false,
@@ -258,6 +271,10 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [cuisine, setCuisine] = useState("All food");
   const [serviceWindow, setServiceWindow] = useState<"all" | "available-now" | "later-today">("all");
+  const [filterMotionTick, setFilterMotionTick] = useState(0);
+  const [selectedOfferId, setSelectedOfferId] = useState("");
+  const [showTimeHelp, setShowTimeHelp] = useState(false);
+  const [claimSuccessOfferId, setClaimSuccessOfferId] = useState("");
   const [modal, setModal] = useState<any>(null);
   const [modalForm, setModalForm] = useState<Record<string, string>>({});
   const [code, setCode] = useState("");
@@ -429,6 +446,7 @@ export default function Home() {
     setChallenge(null);
     setCode("");
     setCredit(false);
+    setClaimSuccessOfferId("");
 
     if (nextModal.type === "login") {
       setModalForm({ name: "", phone: "" });
@@ -595,6 +613,7 @@ export default function Home() {
         restaurant,
         effectiveNowMs,
         role === "diner" ? dinerClaimsByOfferId.get(restaurant.offer_id) : undefined,
+        role,
       ),
     }))
     .filter((restaurant: any) => restaurant.discoveryState.visible)
@@ -610,7 +629,16 @@ export default function Home() {
       if (stateDiff !== 0) return stateDiff;
       return new Date(left.start).getTime() - new Date(right.start).getTime();
     })) as any[];
-  const featuredOffer = pickFeaturedDiscoveryOffer(discoveryResults) as any;
+  const resolvedSelectedOfferId = resolveSelectedDiscoveryOfferId(discoveryResults, selectedOfferId);
+  const selectedOffer =
+    discoveryResults.find((restaurant: any) => restaurant.offer_id === resolvedSelectedOfferId) ?? null;
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (resolvedSelectedOfferId !== selectedOfferId) {
+      setSelectedOfferId(resolvedSelectedOfferId);
+    }
+  }, [resolvedSelectedOfferId, selectedOfferId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   const activeOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "active");
   const upcomingOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "upcoming");
   const pausedOffers = restaurantOffers.filter((offer: any) => offerState(offer, nowMs).key === "paused");
@@ -655,8 +683,11 @@ export default function Home() {
           modal.offer,
           effectiveNowMs,
           role === "diner" ? dinerClaimsByOfferId.get(modal.offer.offer_id) : undefined,
+          role,
         )
       : null;
+  const claimJustSucceeded =
+    modal?.type === "offer" && claimSuccessOfferId === modal.offer.offer_id && modalOfferState?.ctaMode === "claims";
 
   const plannerDiscount = Math.min(
     80,
@@ -790,13 +821,26 @@ export default function Home() {
           <>
             <section className="discovery-stage">
               <div className="discovery-copy">
-                <p className="eyebrow">MELBOURNE AFTER HOURS</p>
-                <h1>
-                  Good food.
-                  <br />
-                  Better after hours.
-                </h1>
-                <p className="discovery-intro">Find Melbourne dining offers outside the rush.</p>
+                <div className="discovery-title-row">
+                  <div>
+                    <p className="eyebrow">MELBOURNE AFTER HOURS</p>
+                    <h1>Good food. Better after hours.</h1>
+                    <p className="discovery-intro">Find Melbourne dining offers outside the rush.</p>
+                  </div>
+                  <div className="discovery-meta">
+                    <span className="discovery-time-label">Melbourne time</span>
+                    <button
+                      type="button"
+                      className="time-help-button"
+                      aria-expanded={showTimeHelp}
+                      aria-controls="discover-time-help"
+                      onClick={() => setShowTimeHelp((current) => !current)}
+                    >
+                      What do these filters mean?
+                    </button>
+                  </div>
+                </div>
+
                 <div className="searchbar">
                   <Search size={21} />
                   <input
@@ -813,7 +857,13 @@ export default function Home() {
                 <div className="discovery-filter-stack">
                   <div className="filter-group">
                     <span className="filter-label">Cuisine</span>
-                    <Tabs value={cuisine} onValueChange={setCuisine}>
+                    <Tabs
+                      value={cuisine}
+                      onValueChange={(value) => {
+                        setCuisine(value);
+                        setFilterMotionTick((current) => current + 1);
+                      }}
+                    >
                       <TabsList className="cuisine-list">
                         {["All food", "Italian", "Indian", "Asian"].map((item) => (
                           <TabsTrigger key={item} value={item}>
@@ -827,9 +877,10 @@ export default function Home() {
                     <span className="filter-label">Timing</span>
                     <Tabs
                       value={serviceWindow}
-                      onValueChange={(value) =>
-                        setServiceWindow(value as "all" | "available-now" | "later-today")
-                      }
+                      onValueChange={(value) => {
+                        setServiceWindow(value as "all" | "available-now" | "later-today");
+                        setFilterMotionTick((current) => current + 1);
+                      }}
                     >
                       <TabsList className="cuisine-list service-window-list">
                         <TabsTrigger value="all">All windows</TabsTrigger>
@@ -839,100 +890,41 @@ export default function Home() {
                     </Tabs>
                   </div>
                 </div>
-                <p className="muted discovery-filter-note">
-                  Filters use Melbourne time. Available now means the dining window is currently open. Later today
-                  means it starts later on the same Melbourne calendar day.
-                </p>
+
+                {showTimeHelp ? (
+                  <p id="discover-time-help" className="muted discovery-filter-note">
+                    Available now means the dining window is already open. Later today means it begins later on the
+                    same Melbourne calendar day.
+                  </p>
+                ) : null}
               </div>
 
-              <aside className="featured-offer-panel" aria-labelledby="featured-offer-title">
-                {featuredOffer ? (
-                  <>
-                    <button
-                      className="featured-offer-media"
-                      onClick={() => open({ type: "offer", offer: featuredOffer })}
-                      aria-label={`View featured offer at ${featuredOffer.name}`}
-                    >
-                      <img
-                        src={images[featuredOffer.image]}
-                        alt={`${featuredOffer.cuisine} food at demo restaurant ${featuredOffer.name}`}
-                        onError={(event) => {
-                          event.currentTarget.style.display = "none";
-                        }}
-                      />
-                      <span className="discount">
-                        {featuredOffer.percent}% <small>off food</small>
-                      </span>
-                      <span className="photo-label">{featuredOffer.cuisine}</span>
-                    </button>
-                    <div className="featured-offer-body">
-                      <div className="row">
-                        <div>
-                          <p className="eyebrow">Featured offer</p>
-                          <h2 id="featured-offer-title">{featuredOffer.name}</h2>
-                          <p className="muted location">
-                            <MapPin size={14} />
-                            {featuredOffer.suburb} <Dot size={14} /> {featuredOffer.cuisine}
-                          </p>
-                        </div>
-                        <span className={`pill offer-pill ${featuredOffer.discoveryState.key}`}>
-                          {featuredOffer.discoveryState.label}
-                        </span>
-                      </div>
-                      <p className="featured-offer-lede">{featuredOffer.description}</p>
-                      <div className="featured-offer-stats">
-                        <div>
-                          <span>Dining window</span>
-                          <strong>
-                            {date(featuredOffer.start)} - {date(featuredOffer.end)}
-                          </strong>
-                        </div>
-                        <div>
-                          <span>Remaining claims</span>
-                          <strong>{Math.max(0, Number(featuredOffer.capacity) - Number(featuredOffer.claimed))}</strong>
-                        </div>
-                        <div>
-                          <span>Terms</span>
-                          <strong>{featuredOffer.terms}</strong>
-                        </div>
-                      </div>
-                      <div className="card-bottom">
-                        <div>
-                          <span>{featuredOffer.discoveryState.detail}</span>
-                          <small>One claim maps to one diner in this prototype.</small>
-                        </div>
-                        {featuredOffer.discoveryState.ctaMode === "claims" ? (
-                          <button onClick={() => navigate("claims")}>
-                            View my offer <ArrowRight size={16} />
-                          </button>
-                        ) : (
-                          <button onClick={() => open({ type: "offer", offer: featuredOffer })}>
-                            {featuredOffer.discoveryState.cta} <ArrowRight size={16} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </>
-                ) : (
-                  <div className="featured-offer-empty">
-                    <p className="eyebrow">Featured offer</p>
-                    <h2 id="featured-offer-title">No matching offers right now</h2>
-                    <p className="muted">
-                      Try another cuisine or timing filter, or check back when more Melbourne dining windows go live.
-                    </p>
-                    <button
-                      className="secondary small"
-                      onClick={() => {
-                        setQuery("");
-                        setCuisine("All food");
-                        setServiceWindow("all");
-                      }}
-                    >
-                      Clear filters
-                    </button>
-                  </div>
-                )}
-              </aside>
+              {selectedOffer ? (
+                <DiscoveryShowcase
+                  offers={discoveryResults}
+                  selectedOfferId={resolvedSelectedOfferId}
+                  onSelectOffer={setSelectedOfferId}
+                  onOpenOffer={(offer) => open({ type: "offer", offer })}
+                  images={images}
+                />
+              ) : (
+                <div className="featured-offer-empty">
+                  <p className="eyebrow">Discover</p>
+                  <h2>No matching offers right now</h2>
+                  <p className="muted">Try another cuisine, adjust the timing filter, or check back a little later.</p>
+                  <button
+                    className="secondary small"
+                    onClick={() => {
+                      setQuery("");
+                      setCuisine("All food");
+                      setServiceWindow("all");
+                      setFilterMotionTick((current) => current + 1);
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              )}
             </section>
 
             <div className="section-heading discovery-results-heading">
@@ -948,7 +940,11 @@ export default function Home() {
             ) : discoveryResults.length ? (
               <div className="restaurant-grid">
                 {discoveryResults.map((restaurant: any) => (
-                  <article className="restaurant-card" key={restaurant.offer_id}>
+                  <article
+                    className="restaurant-card"
+                    key={restaurant.offer_id}
+                    data-filter-motion={filterMotionTick % 2 === 0 ? "even" : "odd"}
+                  >
                     <button
                       className="photo-button"
                       onClick={() => open({ type: "offer", offer: restaurant })}
@@ -980,7 +976,7 @@ export default function Home() {
                         </span>
                       </div>
                       <p className="card-description">{restaurant.description}</p>
-                      <div className="offer-meta-grid">
+                      <div className="offer-meta-grid compact">
                         <div className="time-line">
                           <Clock size={15} />
                           <span>
@@ -988,22 +984,17 @@ export default function Home() {
                             <small>Melbourne time</small>
                           </span>
                         </div>
-                        <div className="offer-terms">
-                          <strong>Terms</strong>
-                          <p>{restaurant.terms}</p>
-                        </div>
                       </div>
-                      <div className="card-bottom">
+                      <div className="card-bottom card-action-row">
                         <div>
                           <span>{restaurant.discoveryState.detail}</span>
-                          <small>{restaurant.claimed} claimed so far</small>
                         </div>
                         {restaurant.discoveryState.ctaMode === "claims" ? (
-                          <button onClick={() => navigate("claims")}>
+                          <button className="card-action" onClick={() => navigate("claims")}>
                             View my offer <ArrowRight size={16} />
                           </button>
                         ) : (
-                          <button onClick={() => open({ type: "offer", offer: restaurant })}>
+                          <button className="card-action" onClick={() => open({ type: "offer", offer: restaurant })}>
                             View details <ArrowRight size={16} />
                           </button>
                         )}
@@ -1023,6 +1014,7 @@ export default function Home() {
                     setQuery("");
                     setCuisine("All food");
                     setServiceWindow("all");
+                    setFilterMotionTick((current) => current + 1);
                   }}
                 >
                   Clear filters
@@ -1692,7 +1684,10 @@ export default function Home() {
       <Dialog
         open={!!modal}
         onOpenChange={(openState) => {
-          if (!openState) setModal(null);
+          if (!openState) {
+            setModal(null);
+            setClaimSuccessOfferId("");
+          }
         }}
       >
         <DialogContent className="offpeak-dialog">
@@ -1839,6 +1834,21 @@ export default function Home() {
                 {date(modal.offer.start)} - {date(modal.offer.end)} (Melbourne)
               </p>
               <p className="notice">{modal.offer.terms}</p>
+              {role && role !== "diner" && modalOfferState?.key === "restricted" ? (
+                <p className="notice subtle">
+                  Claiming is available only to diner accounts. You can review the offer details here without changing
+                  your current session.
+                </p>
+              ) : null}
+              {claimJustSucceeded ? (
+                <div className="success claim-success-panel">
+                  <Check size={18} />
+                  <div>
+                    <strong>Offer claimed.</strong>
+                    <p className="muted">Your claim code is ready in My offers.</p>
+                  </div>
+                </div>
+              ) : null}
               <p className="muted">{modalOfferState?.detail}</p>
               <button
                 className="primary full"
@@ -1855,7 +1865,9 @@ export default function Home() {
                     open({ type: "login" });
                     return;
                   }
-                  if (await act("claim", { id: modal.offer.offer_id })) navigate("claims");
+                  if (await act("claim", { id: modal.offer.offer_id }, false)) {
+                    setClaimSuccessOfferId(modal.offer.offer_id);
+                  }
                 }}
               >
                 {modalOfferState?.ctaMode === "claims"
@@ -1864,6 +1876,17 @@ export default function Home() {
                     ? modalOfferState?.label
                     : `Claim ${modal.offer.percent}% off`}
               </button>
+              {claimJustSucceeded ? (
+                <button
+                  className="secondary full"
+                  onClick={() => {
+                    setModal(null);
+                    navigate("claims");
+                  }}
+                >
+                  View my offer
+                </button>
+              ) : null}
             </>
           ) : null}
 

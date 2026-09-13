@@ -4,6 +4,7 @@ import {
   discoveryWindowMatches,
   melbourneDayKey,
   pickFeaturedDiscoveryOffer,
+  resolveSelectedDiscoveryOfferId,
 } from "../lib/discovery-core.js";
 
 test("discovery window filter matches offers available now", () => {
@@ -83,4 +84,17 @@ test("featured offer prefers an actionable claimed or claimable result", () => {
   ]);
 
   assert.equal(featured?.name, "Claimed");
+});
+
+test("selected showcase offer stays stable when still present and falls back sensibly", () => {
+  const offers = [
+    { offer_id: "o-1", discoveryState: { key: "soldout", ctaMode: "details", claimable: false } },
+    { offer_id: "o-2", discoveryState: { key: "available", ctaMode: "details", claimable: true } },
+    { offer_id: "o-3", discoveryState: { key: "upcoming", ctaMode: "details", claimable: false } },
+  ];
+
+  assert.equal(resolveSelectedDiscoveryOfferId(offers, "o-3"), "o-3");
+  assert.equal(resolveSelectedDiscoveryOfferId(offers, "missing"), "o-2");
+  assert.equal(resolveSelectedDiscoveryOfferId([{ offer_id: "only", discoveryState: { claimable: true } }], ""), "only");
+  assert.equal(resolveSelectedDiscoveryOfferId([], "anything"), "");
 });
