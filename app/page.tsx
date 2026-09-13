@@ -60,6 +60,7 @@ import {
 } from "@/lib/business";
 import {
   discoveryWindowMatches,
+  rankFeaturedDiscoveryOffers,
   resolveSelectedDiscoveryOfferId,
 } from "@/lib/discovery-core.js";
 import { localDateTimeToUtcIso } from "@/lib/offer-time";
@@ -632,9 +633,11 @@ export default function Home() {
       if (stateDiff !== 0) return stateDiff;
       return new Date(left.start).getTime() - new Date(right.start).getTime();
     })) as any[];
-  const resolvedSelectedOfferId = resolveSelectedDiscoveryOfferId(discoveryResults, selectedOfferId);
+  // Keep the hero deliberately short; the full, filterable catalogue remains below it.
+  const featuredOffers = rankFeaturedDiscoveryOffers(discoveryResults).slice(0, 5) as any[];
+  const resolvedSelectedOfferId = resolveSelectedDiscoveryOfferId(featuredOffers, selectedOfferId);
   const selectedOffer =
-    discoveryResults.find((restaurant: any) => restaurant.offer_id === resolvedSelectedOfferId) ?? null;
+    featuredOffers.find((restaurant: any) => restaurant.offer_id === resolvedSelectedOfferId) ?? null;
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (resolvedSelectedOfferId !== selectedOfferId) {
@@ -905,7 +908,7 @@ export default function Home() {
 
               {selectedOffer ? (
                 <DiscoveryShowcase
-                  offers={discoveryResults}
+                  offers={featuredOffers}
                   selectedOfferId={resolvedSelectedOfferId}
                   onSelectOffer={setSelectedOfferId}
                   onOpenOffer={(offer) => open({ type: "offer", offer })}

@@ -4,6 +4,7 @@ import {
   discoveryWindowMatches,
   melbourneDayKey,
   pickFeaturedDiscoveryOffer,
+  rankFeaturedDiscoveryOffers,
   resolveSelectedDiscoveryOfferId,
 } from "../lib/discovery-core.js";
 
@@ -97,4 +98,16 @@ test("selected showcase offer stays stable when still present and falls back sen
   assert.equal(resolveSelectedDiscoveryOfferId(offers, "missing"), "o-2");
   assert.equal(resolveSelectedDiscoveryOfferId([{ offer_id: "only", discoveryState: { claimable: true } }], ""), "only");
   assert.equal(resolveSelectedDiscoveryOfferId([], "anything"), "");
+});
+
+test("featured carousel ranks actionable savings and stays compact", () => {
+  const ranked = rankFeaturedDiscoveryOffers([
+    { name: "Later", percent: 60, end: "2026-09-13T12:00:00.000Z", capacity: 1, claimed: 0, discoveryState: { key: "upcoming" } },
+    { name: "Lower saving", percent: 20, end: "2026-09-13T08:00:00.000Z", capacity: 1, claimed: 0, discoveryState: { key: "available" } },
+    { name: "Urgent saving", percent: 40, end: "2026-09-13T07:00:00.000Z", capacity: 2, claimed: 1, discoveryState: { key: "available" } },
+    { name: "Claimed", percent: 10, end: "2026-09-13T09:00:00.000Z", capacity: 3, claimed: 1, discoveryState: { key: "claimed" } },
+  ]);
+
+  assert.deepEqual(ranked.map((offer) => offer.name), ["Claimed", "Urgent saving", "Lower saving", "Later"]);
+  assert.equal(ranked.slice(0, 5).length, 4);
 });
