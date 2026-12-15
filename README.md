@@ -80,6 +80,22 @@ The `0001_add_offer_image.sql` migration is required before deploying the image-
 
 For Cloudflare Workers Builds, use `npm run build` as the build command and the same Node/Wrangler command above as the production deploy command. Do not use the generated `dist/server/wrangler.json` for production because it contains the local development binding.
 
+## Reset demo data
+
+The integration tests create restaurants, diners, offers and payments. If they were run against the production Worker, those records show up in discovery. `scripts/demo-data/` holds two SQL files for clearing them:
+
+- `preview-test-data.sql` is read-only. It counts what would be removed and lists the restaurants that would be deleted and kept.
+- `reset-demo-data.sql` deletes restaurants whose owner email ends in `@example.com` (every test restaurant), diners named the way the tests name them (for example `Primary Diner 1234`), and everything that hangs off them. It then gives Little Naples, Saffron Social and The Dumpling Room a fresh 30-day offer if they have no open one. The demo owner and admin accounts are kept. Running it twice changes nothing the second time.
+
+Always run the preview first and check the list of restaurants to delete:
+
+```powershell
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --remote --config wrangler.production.jsonc --file scripts/demo-data/preview-test-data.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --remote --config wrangler.production.jsonc --file scripts/demo-data/reset-demo-data.sql
+```
+
+Swap `--remote --config wrangler.production.jsonc` for `--local --persist-to .wrangler/state --config dist/server/wrangler.json` to try it on local data. Deletes cannot be undone, so take a D1 backup first (`wrangler d1 time-travel info offpeak-production` shows the restore point). Point integration tests at a local Worker, not production, to keep the live data clean.
+
 ## Technology
 
 - React 19, TypeScript, Vinext, Vite, Tailwind CSS, shadcn/Radix UI, and Lucide.

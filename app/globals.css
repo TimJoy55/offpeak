@@ -776,6 +776,7 @@ p {
 
 .showcase-frame {
   position: relative;
+  display: grid;
   min-height: clamp(310px, 40vw, 430px);
   border: 1px solid rgba(233, 222, 204, 0.08);
   border-radius: 30px;
@@ -890,9 +891,18 @@ p {
 }
 
 .showcase-overlay-stack {
-  position: absolute;
-  inset: 0;
+  /* In normal flow so the card grows to fit long names instead of clipping the action button. */
+  position: relative;
+  display: grid;
   z-index: 2;
+}
+
+.showcase-overlay-stack > .showcase-overlay {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  /* Leave room for the position badge and carousel controls along the top edge. */
+  padding-top: 76px;
 }
 
 .showcase-overlay {
@@ -918,6 +928,10 @@ p {
   display: grid;
   gap: 10px;
   max-width: 28rem;
+}
+
+.showcase-copy .offer-pill {
+  justify-self: start;
 }
 
 .showcase-copy h2 {
@@ -2327,7 +2341,12 @@ footer div {
   .showcase-overlay {
     flex-direction: column;
     align-items: start;
+    justify-content: end;
     padding: 18px;
+  }
+
+  .showcase-overlay-stack > .showcase-overlay {
+    padding-top: 68px;
   }
 
   .showcase-copy {
