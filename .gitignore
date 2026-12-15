@@ -53,3 +53,6 @@ next-env.d.ts
 /.openai/
 /outputs/
 /work/
+
+# Playwright MCP session logs
+/.playwright-mcp/
