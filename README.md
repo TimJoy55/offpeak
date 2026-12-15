@@ -68,7 +68,14 @@ Apply each local migration only once per state directory. Do not use local state
 
 ## Deploy
 
-The production Worker configuration is `wrangler.production.jsonc` and targets the provisioned remote D1 database. From this repository:
+Deploys are automatic. Cloudflare Workers Builds is connected to this repository, and every push to `main` builds and deploys two Workers that share the `offpeak-production` D1 database:
+
+- `offpeak`, the public URL https://offpeak.vikasnambiar01.workers.dev
+- `offpeak-melbourne-2026`, which also builds a preview for every pull request. Previews use the production database too, so anything done on a preview writes to live data.
+
+Database migrations are not applied by the build. Run any new migration against the remote database (below) before merging the code that needs it.
+
+To deploy by hand instead: the production Worker configuration is `wrangler.production.jsonc` and targets the provisioned remote D1 database. From this repository:
 
 ```powershell
 npm.cmd run build
